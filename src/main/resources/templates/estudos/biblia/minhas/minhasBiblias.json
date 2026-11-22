@@ -7838,6 +7838,444 @@
 			]
 		},
 		{
+			"codigo": "BSEF2012",
+			"nome": "Bíblia Sagrada Edição da Família",
+			"volumes": [
+				{
+					"editoras": [
+						"Vozes"
+					],
+					"edicao": "51ª",
+					"publicacao": "2012",
+					"idiomas": [
+						"pt-br"
+					],
+					"isbn": "978-85-326-0298-5",
+					"formato": "fisico",
+					"primeiraEdicao": {
+						"publicacao": "1996?",
+						"referencia": "p. 2"
+					},
+					"aprovacoes": [
+						{
+							"tipo": "Imprimatur",
+							"nome": "Dom Lucas Cardeal Moreira Neves",
+							"link": "https://www.catholic-hierarchy.org/bishop/bmorn.html",
+							"data": "1996-12-17",
+							"referencia": "p. 2"
+						}
+					],
+					"livros": [
+						{
+							"nome": "Gênesis",
+							"sigla": "Gn",
+							"pagina": 22
+						},
+						{
+							"nome": "Êxodo",
+							"sigla": "Ex",
+							"pagina": 80
+						},
+						{
+							"nome": "Levítico",
+							"sigla": "Lv",
+							"pagina": 125
+						},
+						{
+							"nome": "Números",
+							"sigla": "Nm",
+							"pagina": 156
+						},
+						{
+							"nome": "Deuteronômio",
+							"sigla": "Dt",
+							"pagina": 200
+						},
+						{
+							"nome": "Josué",
+							"sigla": "Js",
+							"pagina": 239
+						},
+						{
+							"nome": "Juízes",
+							"sigla": "Jz",
+							"pagina": 268
+						},
+						{
+							"nome": "Rute",
+							"sigla": "Rt",
+							"pagina": 294
+						},
+						{
+							"nome": "Primeiro Livro de Samuel",
+							"sigla": "1Sm",
+							"pagina": 301
+						},
+						{
+							"nome": "Segundo Livro de Samuel",
+							"sigla": "2Sm",
+							"pagina": 340
+						},
+						{
+							"nome": "Primeiro Livro dos Reis",
+							"sigla": "1Rs",
+							"pagina": 374
+						},
+						{
+							"nome": "Segundo Livro dos Reis",
+							"sigla": "2Rs",
+							"pagina": 415
+						},
+						{
+							"nome": "Primeiro Livro das Crônicas",
+							"sigla": "1Cr",
+							"pagina": 453
+						},
+						{
+							"nome": "Segundo Livro das Crônicas",
+							"sigla": "2Cr",
+							"pagina": 481
+						},
+						{
+							"nome": "Esdras",
+							"sigla": "Esd",
+							"pagina": 517
+						},
+						{
+							"nome": "Neemias",
+							"sigla": "Ne",
+							"pagina": 529
+						},
+						{
+							"nome": "Tobias",
+							"sigla": "Tb",
+							"pagina": 545
+						},
+						{
+							"nome": "Judite",
+							"sigla": "Jt",
+							"pagina": 560
+						},
+						{
+							"nome": "Ester",
+							"sigla": "Est",
+							"pagina": 578
+						},
+						{
+							"nome": "Primeiro Livro dos Macabeus",
+							"sigla": "1Mc",
+							"pagina": 593
+						},
+						{
+							"nome": "Segundo Livro dos Macabeus",
+							"sigla": "2Mc",
+							"pagina": 626
+						},
+						{
+							"nome": "Jó",
+							"sigla": "Jó",
+							"pagina": 651
+						},
+						{
+							"nome": "Salmos",
+							"sigla": "Sl",
+							"pagina": 681
+						},
+						{
+							"nome": "Provérbios",
+							"sigla": "Pr",
+							"pagina": 776
+						},
+						{
+							"nome": "Eclesiastes (ou Coélet)",
+							"sigla": "Ecl",
+							"pagina": 802
+						},
+						{
+							"nome": "Cântico dos Cânticos",
+							"sigla": "Ct",
+							"pagina": 814
+						},
+						{
+							"nome": "Sabedoria",
+							"sigla": "Sb",
+							"pagina": 825
+						},
+						{
+							"nome": "Eclesiástico (ou Sirácida)",
+							"sigla": "Eclo",
+							"pagina": 843
+						},
+						{
+							"nome": "Isaías",
+							"sigla": "Is",
+							"pagina": 889
+						},
+						{
+							"nome": "Jeremias",
+							"sigla": "Jr",
+							"pagina": 943
+						},
+						{
+							"nome": "Lamentações",
+							"sigla": "Lm",
+							"pagina": 998
+						},
+						{
+							"nome": "Baruc",
+							"sigla": "Br",
+							"pagina": 1007
+						},
+						{
+							"nome": "Ezequiel",
+							"sigla": "Ez",
+							"pagina": 1017
+						},
+						{
+							"nome": "Daniel",
+							"sigla": "Dn",
+							"pagina": 1071
+						},
+						{
+							"nome": "Oseias",
+							"sigla": "Os",
+							"pagina": 1099
+						},
+						{
+							"nome": "Joel",
+							"sigla": "Jl",
+							"pagina": 1108
+						},
+						{
+							"nome": "Amós",
+							"sigla": "Am",
+							"pagina": 1111
+						},
+						{
+							"nome": "Abdias",
+							"sigla": "Ab",
+							"pagina": 1118
+						},
+						{
+							"nome": "Jonas",
+							"sigla": "Jn",
+							"pagina": 1120
+						},
+						{
+							"nome": "Miqueias",
+							"sigla": "Mq",
+							"pagina": 1122
+						},
+						{
+							"nome": "Naum",
+							"sigla": "Na",
+							"pagina": 1127
+						},
+						{
+							"nome": "Habacuc",
+							"sigla": "Hab",
+							"pagina": 1130
+						},
+						{
+							"nome": "Sofonias",
+							"sigla": "Sf",
+							"pagina": 1133
+						},
+						{
+							"nome": "Ageu",
+							"sigla": "Ag",
+							"pagina": 1136
+						},
+						{
+							"nome": "Zacarias",
+							"sigla": "Zc",
+							"pagina": 1138
+						},
+						{
+							"nome": "Malaquias",
+							"sigla": "Ml",
+							"pagina": 1148
+						},
+						{
+							"nome": "Evangelho Segundo São Mateus",
+							"sigla": "Mt",
+							"pagina": 1156
+						},
+						{
+							"nome": "Evangelho Segundo São Marcos",
+							"sigla": "Mc",
+							"pagina": 1194
+						},
+						{
+							"nome": "Evangelho Segundo São Lucas",
+							"sigla": "Lc",
+							"pagina": 1217
+						},
+						{
+							"nome": "Evangelho Segundo São João",
+							"sigla": "Jo",
+							"pagina": 1256
+						},
+						{
+							"nome": "Atos dos Apóstolos",
+							"sigla": "At",
+							"pagina": 1287
+						},
+						{
+							"nome": "Epístola aos Romanos",
+							"sigla": "Rm",
+							"pagina": 1328
+						},
+						{
+							"nome": "1ª Epístola aos Coríntios",
+							"sigla": "1Cor",
+							"pagina": 1344
+						},
+						{
+							"nome": "2ª Epístola aos Coríntios",
+							"sigla": "2Cor",
+							"pagina": 1359
+						},
+						{
+							"nome": "Epístola aos Gálatas",
+							"sigla": "Gl",
+							"pagina": 1369
+						},
+						{
+							"nome": "Epístola aos Efésios",
+							"sigla": "Ef",
+							"pagina": 1375
+						},
+						{
+							"nome": "Epístola aos Filipenses",
+							"sigla": "Fl",
+							"pagina": 1381
+						},
+						{
+							"nome": "Epístola aos Colossenses",
+							"sigla": "Cl",
+							"pagina": 1386
+						},
+						{
+							"nome": "1ª Epístola aos Tessalonicenses",
+							"sigla": "1Ts",
+							"pagina": 1391
+						},
+						{
+							"nome": "2ª Epístola aos Tessalonicenses",
+							"sigla": "2Ts",
+							"pagina": 1394
+						},
+						{
+							"nome": "1ª Epístola a Timóteo",
+							"sigla": "1Tm",
+							"pagina": 1398
+						},
+						{
+							"nome": "2ª Epístola a Timóteo",
+							"sigla": "2Tm",
+							"pagina": 1402
+						},
+						{
+							"nome": "Epístola a Tito",
+							"sigla": "Tt",
+							"pagina": 1404
+						},
+						{
+							"nome": "Epístola a Filêmon",
+							"sigla": "Fm",
+							"pagina": 1406
+						},
+						{
+							"nome": "Epístola aos Hebreus",
+							"sigla": "Hb",
+							"pagina": 1407
+						},
+						{
+							"nome": "Epístola de São Tiago",
+							"sigla": "Tg",
+							"pagina": 1419
+						},
+						{
+							"nome": "1ª Epístola de São Pedro",
+							"sigla": "1Pd",
+							"pagina": 1425
+						},
+						{
+							"nome": "2ª Epístola de São Pedro",
+							"sigla": "2Pd",
+							"pagina": 1429
+						},
+						{
+							"nome": "1ª Epístola de São João",
+							"sigla": "1Jo",
+							"pagina": 1433
+						},
+						{
+							"nome": "2ª Epístola de São João",
+							"sigla": "2Jo",
+							"pagina": 1437
+						},
+						{
+							"nome": "3ª Epístola de São João",
+							"sigla": "3Jo",
+							"pagina": 1438
+						},
+						{
+							"nome": "Epístola de São Judas",
+							"sigla": "Jd",
+							"pagina": 1438
+						},
+						{
+							"nome": "Apocalipse",
+							"sigla": "Ap",
+							"pagina": 1440
+						}
+					]
+				}
+			],
+			"fontes": [
+				{
+					"codigo": "GNT",
+					"citacao": "Para a revisão exegética do Novo Testamento usou-se a edição crítica oficial das Sociedades Bíblicas Uniudas, The Greek New Testament, Stutgart, 1975, que equivale ao agora publicado Nestle-Asland, 26ª edição, 1979.",
+					"referencia": "p. 9"
+				},
+				{
+					"codigo": "BH",
+					"citacao": "Para os originais hebraicos recorreu-se à nova edição crítica da Bíblia Hebraica, Stuttgart 1977. Para os deuterocanônicos do Antigo Testamento foi utilizada a nova edição crítica de Goettingen. Aos tradutores deixou-se, porém, a liberdade de recorrer às antigas versões caso julgassem necessário.",
+					"referencia": "p. 9"
+				}
+			],
+			"citacaoGrupos": [
+				{
+					"nome": "Numeração",
+					"citacoes": [
+						{
+							"citacao": "Os Salmos são citados segundo a numeração do texto hebraico, diversa daquela do texto grego dos Setenta, seguida esta última também pelo texto latino da Vulgata. No livro dos Salmos a numeração latina aparece entre parênteses.",
+							"referencia": "p. 8"
+						}
+					]
+				},
+				{
+					"nome": "Tradução",
+					"citacoes": [
+						{
+							"citacao": "Esta nova versão brasileira da Bíblia começa com uma profunda revisão exegética e literária da tradução do Novo Testamento, feita diretamente do grego e publicada pela Editora Vozes desde 1956.",
+							"referencia": "p. 9"
+						},
+						{
+							"citacao": "A intenção primeira que a guiou foi a de\"ser fiel ao texto original e ao mesmo tempo fiel às pessoas de hoje\".",
+							"referencia": "p. 9"
+						},
+						{
+							"citacao": "[...] uma equipe de exegetas iniciou a tradução de todo o Antigo Testamento diretamente dos originais hebraico, aramaico e grego.",
+							"referencia": "p. 9"
+						}
+					]
+				}
+			]
+		},
+		{
 			"codigo": "BMD2016",
 			"nome": "Bíblia Mensagem de Deus",
 			"volumes": [
@@ -7905,24 +8343,6 @@
 						"pt-br"
 					],
 					"isbn": "978-85-15-03016-3",
-					"formato": "fisico"
-				}
-			]
-		},
-		{
-			"codigo": "BSEF2012",
-			"nome": "Bíblia Sagrada Edição da Família",
-			"volumes": [
-				{
-					"editoras": [
-						"Vozes"
-					],
-					"edicao": "51ª",
-					"publicacao": "2012",
-					"idiomas": [
-						"pt-br"
-					],
-					"isbn": "9788532602985",
 					"formato": "fisico"
 				}
 			]

@@ -8289,7 +8289,424 @@
 						"pt-br"
 					],
 					"isbn": "978-85-15-02449-0",
-					"formato": "fisico"
+					"formato": "fisico",
+					"primeiraEdicao": {
+						"publicacao": "1976",
+						"referencia": "p. 13"
+					},
+					"aprovacoes": [
+						{
+							"tipo": "Imprimi potest",
+							"nome": "P. João A. Mac Dowell, S.J.",
+							"link": "https://pt.wikipedia.org/wiki/Jo%C3%A3o_Mac_Dowell_(padre)",
+							"referencia": "p. 4"
+						},
+						{
+							"tipo": "Nihil obstat",
+							"nome": "D. João Mehlmann, O.S.B.",
+							"referencia": "p. 4"
+						},
+						{
+							"tipo": "Imprimatur",
+							"nome": "Celso",
+							"link": "https://www.catholic-hierarchy.org/bishop/bqueiroz.html",
+							"data": "1983-07-31",
+							"referencia": "p. 4"
+						}
+					],
+					"livros": [
+						{
+							"nome": "Gênesis",
+							"sigla": "Gn",
+							"pagina": 31
+						},
+						{
+							"nome": "Êxodo",
+							"sigla": "Ex",
+							"pagina": 89
+						},
+						{
+							"nome": "Levítico",
+							"sigla": "Lv",
+							"pagina": 139
+						},
+						{
+							"nome": "Números",
+							"sigla": "Nm",
+							"pagina": 172
+						},
+						{
+							"nome": "Deuteronômio",
+							"sigla": "Dt",
+							"pagina": 216
+						},
+						{
+							"nome": "Josué",
+							"sigla": "Js",
+							"pagina": 261
+						},
+						{
+							"nome": "Juízes",
+							"sigla": "Jz",
+							"pagina": 287
+						},
+						{
+							"nome": "Rute",
+							"sigla": "Rt",
+							"pagina": 314
+						},
+						{
+							"nome": "Primeiro livro de Samuel",
+							"sigla": "1Sm",
+							"pagina": 318
+						},
+						{
+							"nome": "Segundo livro de Samuel",
+							"sigla": "2Sm",
+							"pagina": 352
+						},
+						{
+							"nome": "Primeiro livro dos Reis",
+							"sigla": "1Rs",
+							"pagina": 381
+						},
+						{
+							"nome": "Segundo livro dos Reis",
+							"sigla": "2Rs",
+							"pagina": 415
+						},
+						{
+							"nome": "Primeiro livro das Crônicas",
+							"sigla": "1Cr",
+							"pagina": 450
+						},
+						{
+							"nome": "Segundo livro das Crônicas",
+							"sigla": "2Cr",
+							"pagina": 478
+						},
+						{
+							"nome": "Livro de Esdras",
+							"sigla": "Esd",
+							"pagina": 513
+						},
+						{
+							"nome": "Livro de Neemias",
+							"sigla": "Ne",
+							"pagina": 524
+						},
+						{
+							"nome": "Tobias",
+							"sigla": "Tb",
+							"pagina": 543
+						},
+						{
+							"nome": "Judite",
+							"sigla": "Jt",
+							"pagina": 558
+						},
+						{
+							"nome": "Ester",
+							"sigla": "Est",
+							"pagina": 576
+						},
+						{
+							"nome": "Primeiro livro dos Macabeus",
+							"sigla": "1Mc",
+							"pagina": 592
+						},
+						{
+							"nome": "Segundo livro dos Macabeus",
+							"sigla": "2Mc",
+							"pagina": 626
+						},
+						{
+							"nome": "Jó",
+							"sigla": "Jó",
+							"pagina": 656
+						},
+						{
+							"nome": "Salmos",
+							"sigla": "Sl",
+							"pagina": 698
+						},
+						{
+							"nome": "Provérbios",
+							"sigla": "Pr",
+							"pagina": 784
+						},
+						{
+							"nome": "Eclesiastes",
+							"sigla": "Ecl",
+							"pagina": 815
+						},
+						{
+							"nome": "Cântico dos Cânticos",
+							"sigla": "Ct",
+							"pagina": 824
+						},
+						{
+							"nome": "Sabedoria",
+							"sigla": "Sb",
+							"pagina": 831
+						},
+						{
+							"nome": "Sirácida",
+							"sigla": "Sr",
+							"pagina": 855
+						},
+						{
+							"nome": "Isaías",
+							"sigla": "Is",
+							"pagina": 920
+						},
+						{
+							"nome": "Jeremias",
+							"sigla": "Jr",
+							"pagina": 988
+						},
+						{
+							"nome": "Lamentações",
+							"sigla": "Lm",
+							"pagina": 1057
+						},
+						{
+							"nome": "Baruc",
+							"sigla": "Br",
+							"pagina": 1066
+						},
+						{
+							"nome": "Ezequiel",
+							"sigla": "Ez",
+							"pagina": 1074
+						},
+						{
+							"nome": "Daniel",
+							"sigla": "Dn",
+							"pagina": 1130
+						},
+						{
+							"nome": "Oseias",
+							"sigla": "Os",
+							"pagina": 1154
+						},
+						{
+							"nome": "Joel",
+							"sigla": "Jl",
+							"pagina": 1168
+						},
+						{
+							"nome": "Amós",
+							"sigla": "Am",
+							"pagina": 1174
+						},
+						{
+							"nome": "Abdias",
+							"sigla": "Ab",
+							"pagina": 1185
+						},
+						{
+							"nome": "Jonas",
+							"sigla": "Jn",
+							"pagina": 1187
+						},
+						{
+							"nome": "Miqueias",
+							"sigla": "Mq",
+							"pagina": 1191
+						},
+						{
+							"nome": "Naum",
+							"sigla": "Na",
+							"pagina": 1198
+						},
+						{
+							"nome": "Habacuc",
+							"sigla": "Hab",
+							"pagina": 1201
+						},
+						{
+							"nome": "Sofonias",
+							"sigla": "Sf",
+							"pagina": 1205
+						},
+						{
+							"nome": "Ageu",
+							"sigla": "Ag",
+							"pagina": 1209
+						},
+						{
+							"nome": "Zacarias",
+							"sigla": "Zc",
+							"pagina": 1212
+						},
+						{
+							"nome": "Malaquias",
+							"sigla": "Ml",
+							"pagina": 1223
+						},
+						{
+							"nome": "Evangelho segundo São Mateus",
+							"sigla": "Mt",
+							"pagina": 1233
+						},
+						{
+							"nome": "Evangelho segundo São Marcos",
+							"sigla": "Mc",
+							"pagina": 1276
+						},
+						{
+							"nome": "Evangelho segundo São Lucas",
+							"sigla": "Lc",
+							"pagina": 1276
+						},
+						{
+							"nome": "Evangelho segundo São João",
+							"sigla": "Jo",
+							"pagina": 1349
+						},
+						{
+							"nome": "Atos dos Apóstolos",
+							"sigla": "At",
+							"pagina": 1382
+						},
+						{
+							"nome": "Carta aos Romanos",
+							"sigla": "Rm",
+							"pagina": 1424
+						},
+						{
+							"nome": "Primeira Carta aos Coríntios",
+							"sigla": "1Cor",
+							"pagina": 1444
+						},
+						{
+							"nome": "Segunda Carta aos Coríntios",
+							"sigla": "2Cor",
+							"pagina": 1462
+						},
+						{
+							"nome": "Carta aos Gálatas",
+							"sigla": "Gl",
+							"pagina": 1474
+						},
+						{
+							"nome": "Carta aos Efésios",
+							"sigla": "Ef",
+							"pagina": 1482
+						},
+						{
+							"nome": "Carta aos Filipenses",
+							"sigla": "Fl",
+							"pagina": 1488
+						},
+						{
+							"nome": "Carta aos Colossenses",
+							"sigla": "Cl",
+							"pagina": 1494
+						},
+						{
+							"nome": "Primeira Carta aos Tessalonicenses",
+							"sigla": "1Ts",
+							"pagina": 1500
+						},
+						{
+							"nome": "Segunda Carta aos Tessalonicenses",
+							"sigla": "2Ts",
+							"pagina": 1506
+						},
+						{
+							"nome": "Primeira Carta a Timóteo",
+							"sigla": "1Tm",
+							"pagina": 1510
+						},
+						{
+							"nome": "Segunda Carta a Timóteo",
+							"sigla": "2Tm",
+							"pagina": 1516
+						},
+						{
+							"nome": "Carta a Tito",
+							"sigla": "Tt",
+							"pagina": 1522
+						},
+						{
+							"nome": "Carta a Filêmon",
+							"sigla": "Fm",
+							"pagina": 1526
+						},
+						{
+							"nome": "Carta aos Hebreus",
+							"sigla": "Hb",
+							"pagina": 1528
+						},
+						{
+							"nome": "Carta de São Tiago",
+							"sigla": "Tg",
+							"pagina": 1542
+						},
+						{
+							"nome": "Primeira Carta de São Pedro",
+							"sigla": "1Pd",
+							"pagina": 1548
+						},
+						{
+							"nome": "Segunda Carta de São Pedro",
+							"sigla": "2Pd",
+							"pagina": 1554
+						},
+						{
+							"nome": "Primeira Carta de São João",
+							"sigla": "1Jo",
+							"pagina": 1558
+						},
+						{
+							"nome": "Segunda Carta de São João",
+							"sigla": "2Jo",
+							"pagina": 1563
+						},
+						{
+							"nome": "Terceira Carta de São João",
+							"sigla": "3Jo",
+							"pagina": 1564
+						},
+						{
+							"nome": "Carta de São Judas",
+							"sigla": "Jd",
+							"pagina": 1566
+						},
+						{
+							"nome": "Apocalipse de São João",
+							"sigla": "Ap",
+							"pagina": 1570
+						}
+					]
+				}
+			],
+			"fontes": [
+				{
+					"codigo": "TEB2015",
+					"citacao": "[...] optamos por substituir apenas as introduções à Bíblia e ao Pentateuco por textos correspondentes e adaptados [...] da Tradução Ecumênica da Bíblia - 10ª edição, 2015, [...].",
+					"referencia": "p. 13"
+				}
+			],
+			"citacaoGrupos": [
+				{
+					"nome": "Tradução",
+					"citacoes": [
+						{
+							"citacao": "A tradução da Bíblia em português diretamente dos originais hebraicos e gregos [...]",
+							"referencia": "p. 13"
+						},
+						{
+							"citacao": "Bíblia, Antigo e Novo Testamento é a primeira tradução católica em português diretamente dos originais [...].",
+							"referencia": "p. 13"
+						},
+						{
+							"citacao": "São características desta edição a fidelidade ao texto original hebraico, aramaico e grevo, [...].",
+							"referencia": "p. 13"
+						}
+					]
 				}
 			]
 		},

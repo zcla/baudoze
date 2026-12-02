@@ -9626,7 +9626,7 @@
 		},
 		{
 			"codigo": "TEB2020",
-			"nome": "Bíblia TEB: notas integrais tradução ecumênica",
+			"nome": "Bíblia TEB: Notas integrais tradução ecumênica",
 			"volumes": [
 				{
 					"editoras": [
@@ -9638,12 +9638,495 @@
 						"pt-br"
 					],
 					"isbn": "978-85-15-03016-3",
-					"formato": "fisico"
+					"formato": "fisico",
+					"livros": [
+						{
+							"nome": "Gênesis",
+							"sigla": "Gn",
+							"pagina": 29
+						},
+						{
+							"nome": "Êxodo",
+							"sigla": "Ex",
+							"pagina": 99
+						},
+						{
+							"nome": "Levítico",
+							"sigla": "Lv",
+							"pagina": 153
+						},
+						{
+							"nome": "Números",
+							"sigla": "Nm",
+							"pagina": 193
+						},
+						{
+							"nome": "Deuteronômio",
+							"sigla": "Dt",
+							"pagina": 251
+						},
+						{
+							"nome": "Josué",
+							"sigla": "Js",
+							"pagina": 305
+						},
+						{
+							"nome": "Juízes",
+							"sigla": "Jz",
+							"pagina": 339
+						},
+						{
+							"nome": "1 Samuel",
+							"sigla": "1Sm",
+							"pagina": 379
+						},
+						{
+							"nome": "2 Samuel",
+							"sigla": "2Sm",
+							"pagina": 419
+						},
+						{
+							"nome": "1 Reis",
+							"sigla": "1Rs",
+							"pagina": 463
+						},
+						{
+							"nome": "2 Reis",
+							"sigla": "2Rs",
+							"pagina": 501
+						},
+						{
+							"nome": "Isaías",
+							"sigla": "Is",
+							"pagina": 551
+						},
+						{
+							"nome": "Jeremias",
+							"sigla": "Jr",
+							"pagina": 663
+						},
+						{
+							"nome": "Ezequiel",
+							"sigla": "Ez",
+							"pagina": 751
+						},
+						{
+							"nome": "Oseias",
+							"sigla": "Os",
+							"pagina": 817
+						},
+						{
+							"nome": "Joel",
+							"sigla": "Jl",
+							"pagina": 837
+						},
+						{
+							"nome": "Amós",
+							"sigla": "Am",
+							"pagina": 847
+						},
+						{
+							"nome": "Abdias",
+							"sigla": "Ab",
+							"pagina": 863
+						},
+						{
+							"nome": "Jonas",
+							"sigla": "Jn",
+							"pagina": 867
+						},
+						{
+							"nome": "Miqueias",
+							"sigla": "Mq",
+							"pagina": 873
+						},
+						{
+							"nome": "Naum",
+							"sigla": "Na",
+							"pagina": 881
+						},
+						{
+							"nome": "Habacuc",
+							"sigla": "Hab",
+							"pagina": 891
+						},
+						{
+							"nome": "Sofonias",
+							"sigla": "Sf",
+							"pagina": 899
+						},
+						{
+							"nome": "Ageu",
+							"sigla": "Ag",
+							"pagina": 907
+						},
+						{
+							"nome": "Zacarias",
+							"sigla": "Zc",
+							"pagina": 915
+						},
+						{
+							"nome": "Malaquias",
+							"sigla": "Ml",
+							"pagina": 931
+						},
+						{
+							"nome": "Salmos",
+							"sigla": "Sl",
+							"pagina": 947
+						},
+						{
+							"nome": "Jó",
+							"sigla": "Jó",
+							"pagina": 1117
+						},
+						{
+							"nome": "Provérbios",
+							"sigla": "Pr",
+							"pagina": 1157
+						},
+						{
+							"nome": "Rute",
+							"sigla": "Rt",
+							"pagina": 1201
+						},
+						{
+							"nome": "Cântico dos Cânticos",
+							"sigla": "Ct",
+							"pagina": 1209
+						},
+						{
+							"nome": "Eclesiastes ou Qohélet",
+							"sigla": "Ecl",
+							"pagina": 1221
+						},
+						{
+							"nome": "Lamentações",
+							"sigla": "Lm",
+							"pagina": 1237
+						},
+						{
+							"nome": "Ester",
+							"sigla": "Est",
+							"pagina": 1249
+						},
+						{
+							"nome": "Daniel",
+							"sigla": "Dn",
+							"pagina": 1265
+						},
+						{
+							"nome": "Esdras",
+							"sigla": "Esd",
+							"pagina": 1303
+						},
+						{
+							"nome": "Neemias",
+							"sigla": "Ne",
+							"pagina": 1317
+						},
+						{
+							"nome": "1 Crônicas",
+							"sigla": "1Cr",
+							"pagina": 1341
+						},
+						{
+							"nome": "2 Crônicas",
+							"sigla": "2Cr",
+							"pagina": 1379
+						},
+						{
+							"nome": "Ester (grego)",
+							"sigla": "Est gr",
+							"pagina": 1443
+						},
+						{
+							"nome": "Judite",
+							"sigla": "Jt",
+							"pagina": 1463
+						},
+						{
+							"nome": "Tobit",
+							"sigla": "Tb",
+							"pagina": 1483
+						},
+						{
+							"nome": "1 Macabeus",
+							"sigla": "1Mc",
+							"pagina": 1503
+						},
+						{
+							"nome": "2 Macabeus",
+							"sigla": "2Mc",
+							"pagina": 1539
+						},
+						{
+							"nome": "Sabedoria",
+							"sigla": "Sb",
+							"pagina": 1571
+						},
+						{
+							"nome": "Sirácida",
+							"sigla": "Sr",
+							"pagina": 1603
+						},
+						{
+							"nome": "Baruc",
+							"sigla": "Br",
+							"pagina": 1683
+						},
+						{
+							"nome": "Epístola de Jeremias",
+							"sigla": "EpJr",
+							"pagina": 1693
+						},
+						{
+							"nome": "3 Esdras",
+							"sigla": "3Esd",
+							"pagina": 1703
+						},
+						{
+							"nome": "4 Esdras",
+							"sigla": "4Esd",
+							"pagina": 1725
+						},
+						{
+							"nome": "3 Macabeus",
+							"sigla": "3Mc",
+							"pagina": 1759
+						},
+						{
+							"nome": "4 Macabeus",
+							"sigla": "4Mc",
+							"pagina": 1777
+						},
+						{
+							"nome": "Oração de Manassés",
+							"sigla": "Mn",
+							"pagina": 1795
+						},
+						{
+							"nome": "Salmo 151",
+							"sigla": "Sl 151",
+							"pagina": 1799
+						},
+						{
+							"nome": "Mateus",
+							"sigla": "Mt",
+							"pagina": 1827
+						},
+						{
+							"nome": "Marcos",
+							"sigla": "Mc",
+							"pagina": 1887
+						},
+						{
+							"nome": "Lucas",
+							"sigla": "Lc",
+							"pagina": 1927
+						},
+						{
+							"nome": "João",
+							"sigla": "Jo",
+							"pagina": 1997
+						},
+						{
+							"nome": "Atos dos Apóstolos",
+							"sigla": "At",
+							"pagina": 2051
+						},
+						{
+							"nome": "Epístola aos Romanos",
+							"sigla": "Rm",
+							"pagina": 2113
+						},
+						{
+							"nome": "1 Coríntios",
+							"sigla": "1Cor",
+							"pagina": 2145
+						},
+						{
+							"nome": "2 Coríntios",
+							"sigla": "2Cor",
+							"pagina": 2169
+						},
+						{
+							"nome": "Gálatas",
+							"sigla": "Gl",
+							"pagina": 2187
+						},
+						{
+							"nome": "Efésios",
+							"sigla": "Ef",
+							"pagina": 2201
+						},
+						{
+							"nome": "Filipenses",
+							"sigla": "Fl",
+							"pagina": 2213
+						},
+						{
+							"nome": "Colossenses",
+							"sigla": "Cl",
+							"pagina": 2225
+						},
+						{
+							"nome": "1 Tessalonicenses",
+							"sigla": "1Ts",
+							"pagina": 2239
+						},
+						{
+							"nome": "2 Tessalonicenses",
+							"sigla": "2Ts",
+							"pagina": 2245
+						},
+						{
+							"nome": "1 Timóteo",
+							"sigla": "1Tm",
+							"pagina": 2255
+						},
+						{
+							"nome": "2 Timóteo",
+							"sigla": "2Tm",
+							"pagina": 2261
+						},
+						{
+							"nome": "Tito",
+							"sigla": "Tt",
+							"pagina": 2265
+						},
+						{
+							"nome": "Filêmon",
+							"sigla": "Fm",
+							"pagina": 2271
+						},
+						{
+							"nome": "Hebreus",
+							"sigla": "Hb",
+							"pagina": 2279
+						},
+						{
+							"nome": "Tiago",
+							"sigla": "Tg",
+							"pagina": 2301
+						},
+						{
+							"nome": "1 Pedro",
+							"sigla": "1Pd",
+							"pagina": 2309
+						},
+						{
+							"nome": "2 Pedro",
+							"sigla": "2Pd",
+							"pagina": 2327
+						},
+						{
+							"nome": "1 João",
+							"sigla": "1Jo",
+							"pagina": 2337
+						},
+						{
+							"nome": "2 João",
+							"sigla": "2Jo",
+							"pagina": 2347
+						},
+						{
+							"nome": "3 João",
+							"sigla": "3Jo",
+							"pagina": 2349
+						},
+						{
+							"nome": "Judas",
+							"sigla": "Jd",
+							"pagina": 2353
+						},
+						{
+							"nome": "Apocalipse",
+							"sigla": "Ap",
+							"pagina": 2361
+						}
+					]
+				}
+			],
+			"fontes": [
+				{
+					"codigo": "fr",
+					"citacao": "La Bible - Traduction Oecuménique de la Bible © Éditions du Cerf et Bibli'O - Societé Biblique Française, 2010",
+					"referencia": "p. IV"
+				},
+				{
+					"codigo": "BH",
+					"citacao": "Para os textos hebraicos e aramaicos do Antigo Testamento, a Bíblia hebraica editada em 1937 por R. Kittel.",
+					"referencia": "pp. V; X; XXII"
+				},
+				{
+					"codigo": "LXX",
+					"citacao": "Para os textos gregos do Antigo Testamento, a Septuaginta editada em 1935 por A. Rahlfs.",
+					"referencia": "pp. V; X; XXII"
+				},
+				{
+					"codigo": "Vg",
+					"citacao": "Para o texto latino de 4 Esdras, a Bíblia Sacra Vulgata de R. Weber, 4ª edição, 1994.",
+					"referencia": "pp. V; X"
+				},
+				{
+					"codigo": "GNT",
+					"citacao": "Para o Novo Testamento, o texto de Nestle-Alande, 25ª edição, 1962 ou a edição da Alliance biblique universelle, conhecida por Greek New Testament (GNT), 1966.",
+					"referencia": "pp. V; X; XXII"
+				},
+				{
+					"codigo": "fr",
+					"citacao": "Traduction Oecuménique de la Bible (TOB, 12ª ed., Paris: Éditions du Cerf; Bibli'O, Societé Biblique Française, 2012",
+					"referencia": "p. IX"
+				}
+			],
+			"citacaoGrupos": [
+				{
+					"nome": "Tradução",
+					"citacoes": [
+						{
+							"citacao": "A Bíblia: Tradução Ecumênica baseia-se nos textos originais [...]",
+							"referencia": "p. IX"
+						},
+						{
+							"citacao": "A versão em língua portuguesa segue a edição francesa, não só nas Introduções e Notas, mas também no texto bíblico propriamente. Contudo, por ter sido cuidadosamente cotejada com os originais hebraicos, aramaicos e gregos, nossa tradução pode ser considerada \"tradução dos originais\".",
+							"referencia": "pp. IX-X"
+						},
+						{
+							"citacao": "A Tradução Ecumênica da Bíblia (TEB) foi estabelecida com base nas melhores edições críticas dos textos originais [...].",
+							"referencia": "p. X"
+						},
+						{
+							"citacao": "[...] uma tradução nova, baseada nas melhores edições críticas dos textos originais",
+							"referencia": "p. XXII"
+						},
+						{
+							"citacao": "O Antigo Testamento foi traduzido com base no texto massorético, o texto hebraico da tradição judaica.",
+							"referencia": "p. XXII"
+						}
+					]
+				},
+				{
+					"nome": "Ordem dos livros",
+					"citacoes": [
+						{
+							"citacao": "Como a versão francesa, também a nossa tradução traz os livros do Antigo Testamento na ordem tradicional da Bíblia hebraica, a TANAK [...].",
+							"referencia": "p. IX"
+						},
+						{
+							"citacao": "Os livros que não foram acolhidos na Bíblia hebraica, mas constam da Septuaginta encontram-se, na Bíblia: Tradução Ecumênica, numa seção específica, marcando por assim dizer a transição da \"Primeira\" (Antiga) à \"Nova\" Aliança, [...]",
+							"referencia": "p. IX"
+						},
+						{
+							"citacao": "Para os livros considerados canônicos por todas as Igrejas cristãs, a TOB segue a ordem das Bíblias hebraicas atuais, mesmo que a nova disposição mude os hábitos de leitores protestantes, católicos ou ortodoxos. Em seguida foram postos os livros que os católicos e os ortodoxos classificam de \"deuterocanônicos\" e os protestantes, de \"apócrifos\".",
+							"referencia": "p. XXII"
+						}
+					]
 				}
 			]
 		},
 		{
-			"codigo": "Y2017",
+			"codigo": "Y2024",
 			"nome": "Bíblia Jovem",
 			"volumes": [
 				{
@@ -9656,7 +10139,385 @@
 						"pt-br"
 					],
 					"isbn": "978-85-349-4569-1",
-					"formato": "fisico"
+					"formato": "fisico",
+					"primeiraEdicao": {
+						"publicacao": "2017",
+						"referencia": "p. 4"
+					},
+					"livros": [
+						{
+							"nome": "O livro de Gênesis",
+							"sigla": "Gn",
+							"pagina": 20
+						},
+						{
+							"nome": "O livro de Êxodo",
+							"sigla": "Ex",
+							"pagina": 36
+						},
+						{
+							"nome": "O livro de Levítico",
+							"sigla": "Lv",
+							"pagina": 50
+						},
+						{
+							"nome": "O livro de Números",
+							"sigla": "Nm",
+							"pagina": 56
+						},
+						{
+							"nome": "O livro do Deuteronômio",
+							"sigla": "Dt",
+							"pagina": 64
+						},
+						{
+							"nome": "O livro de Josué",
+							"sigla": "Js",
+							"pagina": 77
+						},
+						{
+							"nome": "O livro dos Juízes",
+							"sigla": "Jz",
+							"pagina": 80
+						},
+						{
+							"nome": "O livro de Rute",
+							"sigla": "Rt",
+							"pagina": 85
+						},
+						{
+							"nome": "Primeiro livro de Samuel",
+							"sigla": "1Sm",
+							"pagina": 92
+						},
+						{
+							"nome": "Segundo livro de Samuel",
+							"sigla": "2Sm",
+							"pagina": 99
+						},
+						{
+							"nome": "Primeiro livro dos Reis",
+							"sigla": "1Rs",
+							"pagina": 106
+						},
+						{
+							"nome": "Segundo livro dos Reis",
+							"sigla": "2Rs",
+							"pagina": 112
+						},
+						{
+							"nome": "Primeiro livro das Crônicas",
+							"sigla": "1Cr",
+							"pagina": 118
+						},
+						{
+							"nome": "Segundo livro das Crônicas",
+							"sigla": "2Cr",
+							"pagina": 119
+						},
+						{
+							"nome": "Esdras",
+							"sigla": "Esd",
+							"pagina": 124
+						},
+						{
+							"nome": "Neemias",
+							"sigla": "Ne",
+							"pagina": 124
+						},
+						{
+							"nome": "O livro de Tobias",
+							"sigla": "Tb",
+							"pagina": 129
+						},
+						{
+							"nome": "O livro de Judite",
+							"sigla": "Jt",
+							"pagina": 132
+						},
+						{
+							"nome": "O livro de Ester",
+							"sigla": "Est",
+							"pagina": 134
+						},
+						{
+							"nome": "Primeiro livro dos Macabeus",
+							"sigla": "1Mc",
+							"pagina": 137
+						},
+						{
+							"nome": "Segundo livro dos Macabeus",
+							"sigla": "2Mc",
+							"pagina": 138
+						},
+						{
+							"nome": "O livro de Jó",
+							"sigla": "Jó",
+							"pagina": 144
+						},
+						{
+							"nome": "O livro dos Salmos",
+							"sigla": "Sl",
+							"pagina": 152
+						},
+						{
+							"nome": "O livro dos Provérbios",
+							"sigla": "Pr",
+							"pagina": 169
+						},
+						{
+							"nome": "O livro de Eclesiastes",
+							"sigla": "Ecl",
+							"pagina": 172
+						},
+						{
+							"nome": "O Cântico dos Cânticos",
+							"sigla": "Ct",
+							"pagina": 176
+						},
+						{
+							"nome": "O livro da Sabedoria",
+							"sigla": "Sb",
+							"pagina": 180
+						},
+						{
+							"nome": "O livro de Eclesiástico",
+							"sigla": "Eclo",
+							"pagina": 184
+						},
+						{
+							"nome": "O livro de Isaías",
+							"sigla": "Is",
+							"pagina": 192
+						},
+						{
+							"nome": "O livro de Jeremias",
+							"sigla": "Jr",
+							"pagina": 208
+						},
+						{
+							"nome": "O livro das Lamentações",
+							"sigla": "Lm",
+							"pagina": 218
+						},
+						{
+							"nome": "O livro de Baruc",
+							"sigla": "(Br)",
+							"pagina": 219
+						},
+						{
+							"nome": "O livro de Ezequiel",
+							"sigla": "Ez",
+							"pagina": 222
+						},
+						{
+							"nome": "O livro de Daniel",
+							"sigla": "Dn",
+							"pagina": 229
+						},
+						{
+							"nome": "Oseias",
+							"sigla": "Os",
+							"pagina": 236
+						},
+						{
+							"nome": "Joel",
+							"sigla": "Jl",
+							"pagina": 236
+						},
+						{
+							"nome": "Amós",
+							"sigla": "Am",
+							"pagina": 237
+						},
+						{
+							"nome": "Abdias",
+							"sigla": "Ab",
+							"pagina": 238
+						},
+						{
+							"nome": "Jonas",
+							"sigla": "Jn",
+							"pagina": 238
+						},
+						{
+							"nome": "Miqueias",
+							"sigla": "Mq",
+							"pagina": 241
+						},
+						{
+							"nome": "Naum",
+							"sigla": "Na",
+							"pagina": 242
+						},
+						{
+							"nome": "Habacuc",
+							"sigla": "Hab",
+							"pagina": 243
+						},
+						{
+							"nome": "Sofonias",
+							"sigla": "Sf",
+							"pagina": 244
+						},
+						{
+							"nome": "Ageu",
+							"sigla": "Ag",
+							"pagina": 245
+						},
+						{
+							"nome": "Zacarias",
+							"sigla": "Zc",
+							"pagina": 246
+						},
+						{
+							"nome": "Malaquias",
+							"sigla": "Ml",
+							"pagina": 247
+						},
+						{
+							"nome": "O Evangelho segundo Mateus",
+							"sigla": "Mt",
+							"pagina": 254
+						},
+						{
+							"nome": "O Evangelho segundo Marcos",
+							"sigla": "Mc",
+							"pagina": 287
+						},
+						{
+							"nome": "O Evangelho segundo Lucas",
+							"sigla": "Lc",
+							"pagina": 294
+						},
+						{
+							"nome": "O Evangelho segundo João",
+							"sigla": "Jo",
+							"pagina": 310
+						},
+						{
+							"nome": "Os Atos dos Apóstolos",
+							"sigla": "At",
+							"pagina": 328
+						},
+						{
+							"nome": "A carta aos Romanos",
+							"sigla": "Rm",
+							"pagina": 354
+						},
+						{
+							"nome": "A primeira carta aos Coríntios",
+							"sigla": "1Cor",
+							"pagina": 359
+						},
+						{
+							"nome": "A segunda carta aos Coríntios",
+							"sigla": "2Cor",
+							"pagina": 362
+						},
+						{
+							"nome": "A carta aos Gálatas",
+							"sigla": "Gl",
+							"pagina": 364
+						},
+						{
+							"nome": "A carta aos Efésios",
+							"sigla": "Ef",
+							"pagina": 366
+						},
+						{
+							"nome": "A carta aos Filipenses",
+							"sigla": "Fl",
+							"pagina": 368
+						},
+						{
+							"nome": "A carta aos Colossenses",
+							"sigla": "Cl",
+							"pagina": 374
+						},
+						{
+							"nome": "A primeira carta aos Tessalonicenses",
+							"sigla": "1Ts",
+							"pagina": 376
+						},
+						{
+							"nome": "A segunda carta aos Tessalonicenses",
+							"sigla": "2Ts",
+							"pagina": 377
+						},
+						{
+							"nome": "A primeira carta a Timóteo",
+							"sigla": "1Tm",
+							"pagina": 378
+						},
+						{
+							"nome": "A segunda carta a Timóteo",
+							"sigla": "2Tm",
+							"pagina": 379
+						},
+						{
+							"nome": "A carta a Tito",
+							"sigla": "Tt",
+							"pagina": 380
+						},
+						{
+							"nome": "A carta a Filêmon",
+							"sigla": "Fm",
+							"pagina": 381
+						},
+						{
+							"nome": "A carta aos Hebreus",
+							"sigla": "Hb",
+							"pagina": 382
+						},
+						{
+							"nome": "A carta de Tiago",
+							"sigla": "Tg",
+							"pagina": 386
+						},
+						{
+							"nome": "A primeira carta de Pedro",
+							"sigla": "1Pd",
+							"pagina": 387
+						},
+						{
+							"nome": "A segunda carta de Pedro",
+							"sigla": "2Pd",
+							"pagina": 394
+						},
+						{
+							"nome": "A primeira carta de João",
+							"sigla": "1Jo",
+							"pagina": 395
+						},
+						{
+							"nome": "A segunda carta de João",
+							"sigla": "2Jo",
+							"pagina": 398
+						},
+						{
+							"nome": "A terceira carta de João",
+							"sigla": "3Jo",
+							"pagina": 398
+						},
+						{
+							"nome": "A carta de Judas",
+							"sigla": "Jd",
+							"pagina": 399
+						},
+						{
+							"nome": "O Apocalipse de João",
+							"sigla": "Ap",
+							"pagina": 401
+						}
+					]
+				}
+			],
+			"fontes": [
+				{
+					"codigo": "BPas2014",
+					"citacao": "Texto bíblico: Nova Bíblia Pastoral, 2014 © PAULUS",
+					"referencia": "p. 4"
 				}
 			]
 		},

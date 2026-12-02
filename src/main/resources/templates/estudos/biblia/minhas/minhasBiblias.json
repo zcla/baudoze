@@ -5781,20 +5781,6 @@
 					},
 					"aprovacoes": [
 						{
-							"tipo": "Imprimi potest",
-							"nome": "",
-							"link": "",
-							"data": "",
-							"referencia": ""
-						},
-						{
-							"tipo": "Nihil obstat",
-							"nome": "",
-							"link": "",
-							"data": "",
-							"referencia": ""
-						},
-						{
 							"tipo": "Imprimatur",
 							"nome": "Luciano Mendes de Almeida",
 							"link": "https://www.catholic-hierarchy.org/bishop/bmenalm.html",
@@ -6171,13 +6157,6 @@
 					]
 				}
 			],
-			"fontes": [
-				{
-					"codigo": "",
-					"citacao": "",
-					"referencia": ""
-				}
-			],
 			"citacaoGrupos": [
 				{
 					"nome": "Tradução",
@@ -6185,15 +6164,6 @@
 						{
 							"citacao": "Conservando a fidelidade aos textos originais, [...]",
 							"referencia": "p. 5"
-						}
-					]
-				},
-				{
-					"nome": "",
-					"citacoes": [
-						{
-							"citacao": "",
-							"referencia": ""
 						}
 					]
 				}

@@ -10505,8 +10505,50 @@
 						"pt-pt",
 						"la-va"
 					],
-					"isbn": "9788574652108",
-					"formato": "fisico"
+					"isbn": "978-85-7465-210-8",
+					"formato": "fisico",
+					"primeiraEdicao": {
+						"publicacao": "1985",
+						"referencia": "p. 14"
+					},
+					"aprovacoes": [
+						{
+							"tipo": "Nihil obstat",
+							"nome": "Doutor Pio Gonçalo Alves de Sousa",
+							"link": "https://www.catholic-hierarchy.org/bishop/balvdsp.html",
+							"data": "",
+							"referencia": "p. 4"
+						},
+						{
+							"tipo": "Imprimatur",
+							"nome": "D. Eurico Dias Nogueira",
+							"link": "https://www.catholic-hierarchy.org/bishop/bdino.html",
+							"data": "1985-10-07",
+							"referencia": "p. 4"
+						}
+					],
+					"livros": [
+						{
+							"nome": "Evangelho de Nosso Senhor Jesus Cristo segundo São Mateus",
+							"sigla": "Mt",
+							"pagina": 109
+						},
+						{
+							"nome": "Evangelho de Nosso Senhor Jesus Cristo segundo São Marcos",
+							"sigla": "Mc",
+							"pagina": 463
+						},
+						{
+							"nome": "Evangelho de Nosso Senhor Jesus Cristo segundo São Lucas",
+							"sigla": "Lc",
+							"pagina": 697
+						},
+						{
+							"nome": "Evangelho de Nosso Senhor Jesus Cristo segundo São João",
+							"sigla": "Ioh",
+							"pagina": 1115
+						}
+					]
 				},
 				{
 					"nome": "Actos dos Apóstolos / Epístolas de São Paulo (1)",
@@ -10518,8 +10560,74 @@
 						"pt-pt",
 						"la-va"
 					],
-					"isbn": "9788574652115",
-					"formato": "fisico"
+					"isbn": "978-85-7465-211-5",
+					"formato": "fisico",
+					"primeiraEdicao": {
+						"publicacao": "1990",
+						"referencia": "p. 24"
+					},
+					"aprovacoes": [
+						{
+							"tipo": "Nihil obstat",
+							"nome": "Doutor Pio Gonçalo Alves de Sousa",
+							"link": "https://www.catholic-hierarchy.org/bishop/balvdsp.html",
+							"referencia": "p. 4"
+						},
+						{
+							"tipo": "Imprimatur",
+							"nome": "D. Eurico Dias Nogueira",
+							"link": "https://www.catholic-hierarchy.org/bishop/balvdsp.html",
+							"data": "1990-10-07",
+							"referencia": "p. 4"
+						}
+					],
+					"livros": [
+						{
+							"nome": "Actos dos Apóstolos",
+							"sigla": "Act",
+							"pagina": 47
+						},
+						{
+							"nome": "Epístola aos Romanos",
+							"sigla": "Rom",
+							"pagina": 501
+						},
+						{
+							"nome": "Epístola aos Gálatas",
+							"sigla": "Gal",
+							"pagina": 659
+						},
+						{
+							"nome": "Primeira Epístola aos Coríntios",
+							"sigla": "1 Cor",
+							"pagina": 765
+						},
+						{
+							"nome": "Segunda Epístola aos Coríntios",
+							"sigla": "2 Cor",
+							"pagina": 959
+						},
+						{
+							"nome": "Epístola aos Efésios",
+							"sigla": "Eph",
+							"pagina": 1107
+						},
+						{
+							"nome": "Epístola aos Filipenses",
+							"sigla": "Phil",
+							"pagina": 1221
+						},
+						{
+							"nome": "Epístola aos Colosseses",
+							"sigla": "Col",
+							"pagina": 1293
+						},
+						{
+							"nome": "Epístola a Filémon",
+							"sigla": "Philm",
+							"pagina": 1349
+						}
+					]
 				},
 				{
 					"nome": "Epístolas de São Paulo (2) / Epístolas aos Hebreus / Epístolas Católicas / Apocalipse",
@@ -10531,8 +10639,135 @@
 						"pt-pt",
 						"la-va"
 					],
-					"isbn": "9788574652122",
-					"formato": "fisico"
+					"isbn": "978-85-7465-212-2",
+					"formato": "fisico",
+					"primeiraEdicao": {
+						"publicacao": "1993",
+						"referencia": "p. 22"
+					},
+					"aprovacoes": [
+						{
+							"tipo": "Nihil obstat",
+							"nome": "Doutor Pio Gonçalo Alves de Sousa",
+							"link": "https://www.catholic-hierarchy.org/bishop/balvdsp.html",
+							"referencia": "p. 4"
+						},
+						{
+							"tipo": "Imprimatur",
+							"nome": "D. Eurico Dias Nogueira",
+							"link": "https://www.catholic-hierarchy.org/bishop/balvdsp.html",
+							"data": "1991-12-08",
+							"referencia": "p. 4"
+						}
+					],
+					"livros": [
+						{
+							"nome": "Primeira Epístola aos Tessalonicenses",
+							"sigla": "1 Thes",
+							"pagina": 49
+						},
+						{
+							"nome": "Segunda Epístola aos Tessalonicenses",
+							"sigla": "2 Thes",
+							"pagina": 93
+						},
+						{
+							"nome": "Primeira Epístola a Timóteo",
+							"sigla": "1 Tim",
+							"pagina": 131
+						},
+						{
+							"nome": "Segunda Epístola a Timóteo",
+							"sigla": "2 Tim",
+							"pagina": 187
+						},
+						{
+							"nome": "Epístola a Tito",
+							"sigla": "Tit",
+							"pagina": 221
+						},
+						{
+							"nome": "Epístola aos Hebreus",
+							"sigla": "Heb",
+							"pagina": 299
+						},
+						{
+							"nome": "Epístola de São Tiago",
+							"sigla": "Iac",
+							"pagina": 527
+						},
+						{
+							"nome": "Primeira Epístola de São Pedro",
+							"sigla": "1 Pet",
+							"pagina": 597
+						},
+						{
+							"nome": "Segunda Epístola de São Pedro",
+							"sigla": "2 Pet",
+							"pagina": 653
+						},
+						{
+							"nome": "Primeira Epístola de São João",
+							"sigla": "1 Ioh",
+							"pagina": 701
+						},
+						{
+							"nome": "Segunda Epístola de São João",
+							"sigla": "2 Ioh",
+							"pagina": 765
+						},
+						{
+							"nome": "Terceira Epístola de São João",
+							"sigla": "3 Ioh",
+							"pagina": 775
+						},
+						{
+							"nome": "Epístola de São Judas",
+							"sigla": "Ids",
+							"pagina": 789
+						},
+						{
+							"nome": "Apocalipse",
+							"sigla": "Apc",
+							"pagina": 833
+						}
+					]
+				}
+			],
+			"citacaoGrupos": [
+				{
+					"nome": "Tradução",
+					"citacoes": [
+						{
+							"citacao": "A nossa tradução castelhana está elaborada sobre os textos originais da Sagrada Escritura (grego ou hebraico, segundo os casos) e com atenção constante ao texto latino oficial da Igreja, actualmente o da Nova Bíblia Vulgata ou Neo-vulgata, revisão da venerável Vulgata latina de São Jerónimo.",
+							"referencia": "v. 1, p. 10"
+						},
+						{
+							"citacao": "Este texto latino [o da Neo-vulgata] imprimimo-lo em coluna paralela à nossa versão castelhana.",
+							"referencia": "v. 1, p. 10"
+						},
+						{
+							"citacao": "Na impossibilidade de fazermos uma nova versão portuguesa a partir dos textos originais para esta edição, transcrevemos a da Bíblia Ilustrada da Editorial Universus, editada a partir de 1957.",
+							"referencia": "v. 1, p. 10"
+						},
+						{
+							"citacao": "Ao contrário do que fez a Faculdade de Teologia da Universidade de Navarra, não fizemos uma tradução do texto original dos Evangelhos própria da nossa edição. Com a autorização da Editorial Universus, transcrevemos a sua tradução portuguesa do texto original dos Evangelhos da autoria do Padre Luis Gonzaga da Fonseca (São Mateus e São Marcos) e do Cónego José Falcão (São Lucas e São João), publicada na Bíblia Ilustrada.",
+							"referencia": "v. 1, p. 13"
+						},
+						{
+							"citacao": "Também no presente volume nos servimos, com a devida autorização, da tradução portuguesa do texto original do Novo Testamento da Bíblia ilustrada da Editorial Universus.",
+							"referencia": "v. 2, p. 24; v. 3, p. 21"
+						}
+					]
+				},
+				{
+					"nome": "Ordem dos livros",
+					"citacoes": [
+						{
+							"citacao": "[...] a ordem dos livros do Novo Testamento seguida não é a tradicional. Obedeceu a outros critérios. Depois do livro dos Actos dos Apóstolos, vêm as Epístolas de São Paulo aos Romanos e aos Gálatas. Em terceiro lugar, publicam-se as duas Cartas do Apóstolo das Gentes aos Coríntios. Finalmente, o presente volume da Bíblia Sagrada de Navarra fica completo com a inserção das chamadas Epístolas do Cativeiro: Efésios, Filipenses, Colosseses e a Filémon.",
+							"referencia": "p. 23"
+						}
+					]
 				}
 			]
 		},
@@ -10548,7 +10783,7 @@
 					"idiomas": [
 						"es-es"
 					],
-					"isbn": "9788431355630",
+					"isbn": "978-84-313-5563-0",
 					"formato": "kindle"
 				}
 			]

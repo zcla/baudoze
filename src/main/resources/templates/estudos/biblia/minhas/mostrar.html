@@ -28,72 +28,74 @@
 			</h1>
 			<div id="anotacoes" class="mb-3">
 				<div class="row">
-					<div th:each="volume : ${data.biblia.volumes}" class="col">
-						<div class="card">
-							<div class="card-header">
-								<h5 th:if="${volume.nome != null}" class="card-title" th:text="${volume.nome}"></h5>
-								<h5 th:if="${volume.nome == null}" class="card-title">Detalhes</h5>
-							</div>
-							<div class="card-body">
-								<table class="table table-sm table-borderless table-hover">
-									<tbody>
-										<tr>
-											<th>Editoras</th>
-											<td>
-												<div th:each="editora : ${volume.editoras}">
-													<span th:text="${editora}"></span>
-												</div>
-											</td>
-										</tr>
-										<tr th:if="${volume.edicao}">
-											<th>Edição</th>
-											<td th:text="${volume.edicao}"></td>
-										</tr>
-										<tr>
-											<th>Publicação</th>
-											<td th:text="${volume.publicacao}"></td>
-										</tr>
-										<tr>
-											<th>Idiomas</th>
-											<td>
-												<div th:each="idioma : ${volume.idiomas}">
-													<span th:class="|fi fi-${#strings.arraySplit(idioma, '-')[1]}|"></span>
-													<span th:text="${idioma}"></span>
-												</div>
-											</td>
-										</tr>
-										<tr th:if="${volume.isbn}">
-											<th>ISBN</th>
-											<td th:text="${volume.isbn}"></td>
-										</tr>
-										<tr>
-											<th>Formato</th>
-											<td th:text="${volume.formatoDisplay}"></td>
-										</tr>
-										<tr th:if="${volume.primeiraEdicao}">
-											<th>Primeira edição</th>
-											<td>
-												<span th:text="${volume.primeiraEdicao.publicacao}"></span>
-												<i th:if="${volume.primeiraEdicao.referencia}">
-													<span th:text="|(${volume.primeiraEdicao.referencia})|"></span>
-												</i>
-											</td>
-										</tr>
-										<th:block th:if="${volume.aprovacoes}">
-											<tr th:each="aprovacao : ${volume.aprovacoes}">
-												<th th:text="${aprovacao.tipo}"></th>
+					<div class="col">
+						<div th:each="volume : ${data.biblia.volumes}" class="mb-4">
+							<div class="card">
+								<div class="card-header">
+									<h5 th:if="${volume.nome != null}" class="card-title" th:text="${volume.nome}"></h5>
+									<h5 th:if="${volume.nome == null}" class="card-title">Detalhes</h5>
+								</div>
+								<div class="card-body">
+									<table class="table table-sm table-borderless table-hover">
+										<tbody>
+											<tr>
+												<th>Editoras</th>
 												<td>
-													<span th:if="${aprovacao.data != null}" th:text="${aprovacao.data + ' &bull; '}"></span>
-													<a th:if="${aprovacao.link != null}" th:href="${aprovacao.link}" target="_blank" th:text="${aprovacao.nome}"></a>
-													<span th:if="${aprovacao.link == null}" th:text="${aprovacao.nome}"></span>
-													<i th:if="${aprovacao.referencia}">
-														<span th:text="|(${aprovacao.referencia})|"></span>
+													<div th:each="editora : ${volume.editoras}">
+														<span th:text="${editora}"></span>
+													</div>
+												</td>
+											</tr>
+											<tr th:if="${volume.edicao}">
+												<th>Edição</th>
+												<td th:text="${volume.edicao}"></td>
+											</tr>
+											<tr>
+												<th>Publicação</th>
+												<td th:text="${volume.publicacao}"></td>
+											</tr>
+											<tr>
+												<th>Idiomas</th>
+												<td>
+													<div th:each="idioma : ${volume.idiomas}">
+														<span th:class="|fi fi-${#strings.arraySplit(idioma, '-')[1]}|"></span>
+														<span th:text="${idioma}"></span>
+													</div>
+												</td>
+											</tr>
+											<tr th:if="${volume.isbn}">
+												<th>ISBN</th>
+												<td th:text="${volume.isbn}"></td>
+											</tr>
+											<tr>
+												<th>Formato</th>
+												<td th:text="${volume.formatoDisplay}"></td>
+											</tr>
+											<tr th:if="${volume.primeiraEdicao}">
+												<th>Primeira edição</th>
+												<td>
+													<span th:text="${volume.primeiraEdicao.publicacao}"></span>
+													<i th:if="${volume.primeiraEdicao.referencia}">
+														<span th:text="|(${volume.primeiraEdicao.referencia})|"></span>
 													</i>
 												</td>
 											</tr>
-										</th:block>
-									</tbody>
-								</table>
+											<th:block th:if="${volume.aprovacoes}">
+												<tr th:each="aprovacao : ${volume.aprovacoes}">
+													<th th:text="${aprovacao.tipo}"></th>
+													<td>
+														<span th:if="${aprovacao.data != null}" th:text="${aprovacao.data + ' &bull; '}"></span>
+														<a th:if="${aprovacao.link != null}" th:href="${aprovacao.link}" target="_blank" th:text="${aprovacao.nome}"></a>
+														<span th:if="${aprovacao.link == null}" th:text="${aprovacao.nome}"></span>
+														<i th:if="${aprovacao.referencia}">
+															<span th:text="|(${aprovacao.referencia})|"></span>
+														</i>
+													</td>
+												</tr>
+											</th:block>
+										</tbody>
+									</table>
+								</div>
 							</div>
 						</div>
 					</div>
@@ -130,36 +132,43 @@
 							</div>
 						</div>
 					</th:block>
-					<div th:each="volume : ${data.biblia.volumes}" class="col">
-						<div th:if="${volume.livros != null}" class="card">
-							<div th:if="${volume.nome == null}" class="card-header">
-								<h5 class="card-title">Livros</h5>
-							</div>
-							<div th:if="${volume.nome != null}" class="card-header">
-								<h5 th:text="${volume.nome != null}" class="card-title"></h5>
-							</div>
-							<div th:if="${volume.livros != null}"  class="card-body">
-								<table class="table table-sm table-borderless table-hover">
-									<thead>
-										<tr>
-											<th>Nome</th>
-											<th>Sigla</th>
-											<th>Página</th>
-										</tr>
-									<tbody>
-										<tr th:each="livro : ${volume.livros}">
-											<td th:text="${livro.nome}"></td>
-											<td th:text="${livro.sigla}"></td>
-											<td th:text="${livro.pagina}" class="text-end"></td>
-										</tr>
-									</tbody>
-								</table>
+					<div class="col">
+						<div th:each="volume : ${data.biblia.volumes}" class="mb-4">
+							<div th:if="${volume.livros != null}" class="card">
+								<div th:if="${volume.nome == null}" class="card-header">
+									<h5 class="card-title">Livros</h5>
+								</div>
+								<div th:if="${volume.nome != null}" class="card-header">
+									<h5 th:if="${volume.nome != null}" th:text="${volume.nome}" class="card-title"></h5>
+								</div>
+								<div th:if="${volume.livros != null}"  class="card-body">
+									<table class="table table-sm table-borderless table-hover">
+										<thead>
+											<tr>
+												<th>Nome</th>
+												<th>Sigla</th>
+												<th>Página</th>
+											</tr>
+										<tbody>
+											<tr th:each="livro : ${volume.livros}">
+												<td th:text="${livro.nome}"></td>
+												<td th:text="${livro.sigla}"></td>
+												<td th:text="${livro.pagina}" class="text-end"></td>
+											</tr>
+										</tbody>
+									</table>
+								</div>
 							</div>
 						</div>
 					</div>
-					<div class="col-auto">
+					<div th:if="${data.biblia.volumes.size == 1}" class="col-auto">
 						<div class="card">
 							<img th:src="|/estudos/biblia/minhas/img/${data.biblia.codigo}.jpg|">
+						</div>
+					</div>
+					<div th:if="${data.biblia.volumes.size > 1}" class="col-auto">
+						<div class="card" th:each="volume, iter : ${data.biblia.volumes}">
+							<img th:src="|/estudos/biblia/minhas/img/${data.biblia.codigo}.v${iter.index + 1}.jpg|">
 						</div>
 					</div>
 				</div>

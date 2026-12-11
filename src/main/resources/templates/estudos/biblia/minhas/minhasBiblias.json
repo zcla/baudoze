@@ -10773,7 +10773,7 @@
 		},
 		{
 			"codigo": "BN2016",
-			"nome": "Sagrada Biblia Universidad de Navarra",
+			"nome": "Sagrada Biblia Universidad de Navarra - Edición Latinoamericana",
 			"volumes": [
 				{
 					"editoras": [
@@ -10784,7 +10784,416 @@
 						"es-es"
 					],
 					"isbn": "978-84-313-5563-0",
-					"formato": "kindle"
+					"formato": "kindle",
+					"primeiraEdicao": {
+						"publicacao": "2016",
+						"referencia": "p. 11437"
+					},
+					"livros": [
+						{
+							"nome": "Génesis",
+							"sigla": "Gn",
+							"pagina": 8
+						},
+						{
+							"nome": "Éxodo",
+							"sigla": "Ex",
+							"pagina": 145
+						},
+						{
+							"nome": "Levítico",
+							"sigla": "Lv",
+							"pagina": 257
+						},
+						{
+							"nome": "Números",
+							"sigla": "Nm",
+							"pagina": 335
+						},
+						{
+							"nome": "Deuteronomio",
+							"sigla": "Dt",
+							"pagina": 445
+						},
+						{
+							"nome": "Josué",
+							"sigla": "Jos",
+							"pagina": 541
+						},
+						{
+							"nome": "Jueces",
+							"sigla": "Jc",
+							"pagina": 603
+						},
+						{
+							"nome": "Rut",
+							"sigla": "Rt",
+							"pagina": 672
+						},
+						{
+							"nome": "Primer Libro de Samuel",
+							"sigla": "1 S",
+							"pagina": 683
+						},
+						{
+							"nome": "Segundo Libro de Samuel",
+							"sigla": "2 S",
+							"pagina": 771
+						},
+						{
+							"nome": "Primer Libro de los Reyes",
+							"sigla": "1 R",
+							"pagina": 845
+						},
+						{
+							"nome": "Segundo Libro de los Reyes",
+							"sigla": "2 R",
+							"pagina": 929
+						},
+						{
+							"nome": "Primer Libro de las Crónicas",
+							"sigla": "1 Cro",
+							"pagina": 1014
+						},
+						{
+							"nome": "Segundo Libro de las Crónicas",
+							"sigla": "2 Cro",
+							"pagina": 1084
+						},
+						{
+							"nome": "Esdras",
+							"sigla": "Esd",
+							"pagina": 1172
+						},
+						{
+							"nome": "Nehemías",
+							"sigla": "Ne",
+							"pagina": 1199
+						},
+						{
+							"nome": "Tobías",
+							"sigla": "Tb",
+							"pagina": 1238
+						},
+						{
+							"nome": "Judit",
+							"sigla": "Jdt",
+							"pagina": 1273
+						},
+						{
+							"nome": "Ester",
+							"sigla": "Est",
+							"pagina": 1312
+						},
+						{
+							"nome": "Primer Libro de los Macabeos",
+							"sigla": "1 M",
+							"pagina": 1344
+						},
+						{
+							"nome": "Segundo Libro de los Macabeos",
+							"sigla": "2 M",
+							"pagina": 1424
+						},
+						{
+							"nome": "Job",
+							"sigla": "Jb",
+							"pagina": 1484
+						},
+						{
+							"nome": "Salmos",
+							"sigla": "Sal",
+							"pagina": 1579
+						},
+						{
+							"nome": "Proverbios",
+							"sigla": "Pr",
+							"pagina": 1872
+						},
+						{
+							"nome": "Eclesiastés (Qohélet)",
+							"sigla": "Qo",
+							"pagina": 1964
+						},
+						{
+							"nome": "Cantar de los Cantares",
+							"sigla": "Ct",
+							"pagina": 1987
+						},
+						{
+							"nome": "Sabiduría",
+							"sigla": "Sb",
+							"pagina": 2008
+						},
+						{
+							"nome": "Eclesiástico (Sirácida)",
+							"sigla": "Si",
+							"pagina": 2064
+						},
+						{
+							"nome": "Isaías",
+							"sigla": "Is",
+							"pagina": 2214
+						},
+						{
+							"nome": "Jeremías",
+							"sigla": "Jr",
+							"pagina": 2395
+						},
+						{
+							"nome": "Lamentaciones",
+							"sigla": "Lm",
+							"pagina": 2570
+						},
+						{
+							"nome": "Baruc",
+							"sigla": "Ba",
+							"pagina": 2591
+						},
+						{
+							"nome": "Ezequiel",
+							"sigla": "Ez",
+							"pagina": 2612
+						},
+						{
+							"nome": "Daniel",
+							"sigla": "Dn",
+							"pagina": 2743
+						},
+						{
+							"nome": "Oseas",
+							"sigla": "Os",
+							"pagina": 2799
+						},
+						{
+							"nome": "Joel",
+							"sigla": "Jl",
+							"pagina": 2830
+						},
+						{
+							"nome": "Amós",
+							"sigla": "Am",
+							"pagina": 2844
+						},
+						{
+							"nome": "Abdías",
+							"sigla": "Ab",
+							"pagina": 2868
+						},
+						{
+							"nome": "Jonás",
+							"sigla": "Jon",
+							"pagina": 2873
+						},
+						{
+							"nome": "Miqueas",
+							"sigla": "Mi",
+							"pagina": 2880
+						},
+						{
+							"nome": "Nahum",
+							"sigla": "Na",
+							"pagina": 2899
+						},
+						{
+							"nome": "Habacuc",
+							"sigla": "Ha",
+							"pagina": 2908
+						},
+						{
+							"nome": "Sofonías",
+							"sigla": "So",
+							"pagina": 2918
+						},
+						{
+							"nome": "Ageo",
+							"sigla": "Ag",
+							"pagina": 2930
+						},
+						{
+							"nome": "Zacarías",
+							"sigla": "Za",
+							"pagina": 2936
+						},
+						{
+							"nome": "Malaquías",
+							"sigla": "Ml",
+							"pagina": 2964
+						},
+						{
+							"nome": "Evangelio Según San Mateo",
+							"sigla": "Mt",
+							"pagina": 2975
+						},
+						{
+							"nome": "Evangelio Según San Marcos",
+							"sigla": "Mc",
+							"pagina": 3077
+						},
+						{
+							"nome": "Evangelio Según San Lucas",
+							"sigla": "Lc",
+							"pagina": 3145
+						},
+						{
+							"nome": "Evangelio Según San Juan",
+							"sigla": "Jn",
+							"pagina": 3255
+						},
+						{
+							"nome": "Hechos de los Apóstoles",
+							"sigla": "Hch",
+							"pagina": 3332
+						},
+						{
+							"nome": "Carta a los Romanos",
+							"sigla": "Rm",
+							"pagina": 3424
+						},
+						{
+							"nome": "Primera Carta a los Corintios",
+							"sigla": "1 Co",
+							"pagina": 3461
+						},
+						{
+							"nome": "Segunda Carta a los Corintios",
+							"sigla": "2 Co",
+							"pagina": 3496
+						},
+						{
+							"nome": "Carta a los Gálatas",
+							"sigla": "Ga",
+							"pagina": 3522
+						},
+						{
+							"nome": "Carta a los Efesios",
+							"sigla": "Ef",
+							"pagina": 3535
+						},
+						{
+							"nome": "Carta a los Filipenses",
+							"sigla": "Flp",
+							"pagina": 3548
+						},
+						{
+							"nome": "Carta a los Colosenses",
+							"sigla": "Col",
+							"pagina": 3558
+						},
+						{
+							"nome": "Primera Carta a los Tesalonicenses",
+							"sigla": "1 Ts",
+							"pagina": 3568
+						},
+						{
+							"nome": "Segunda Carta a los Tesalonicenses",
+							"sigla": "2 Ts",
+							"pagina": 3577
+						},
+						{
+							"nome": "Primera Carta a Timoteo",
+							"sigla": "1 Tm",
+							"pagina": 3583
+						},
+						{
+							"nome": "Segunda Carta a Timoteo",
+							"sigla": "2 Tm",
+							"pagina": 3595
+						},
+						{
+							"nome": "Carta a Tito",
+							"sigla": "Tt",
+							"pagina": 3603
+						},
+						{
+							"nome": "Carta a Filemón",
+							"sigla": "Flm",
+							"pagina": 3609
+						},
+						{
+							"nome": "Carta a los Hebreos",
+							"sigla": "Hb",
+							"pagina": 3612
+						},
+						{
+							"nome": "Carta de Santiago",
+							"sigla": "St",
+							"pagina": 3642
+						},
+						{
+							"nome": "Primera Carta de San Pedro",
+							"sigla": "1 P",
+							"pagina": 3652
+						},
+						{
+							"nome": "Segunda Carta de San Pedro",
+							"sigla": "2 P",
+							"pagina": 3664
+						},
+						{
+							"nome": "Primera Carta de San Juan",
+							"sigla": "1 Jn",
+							"pagina": 3672
+						},
+						{
+							"nome": "Segunda Carta de San Juan",
+							"sigla": "2 Jn",
+							"pagina": 3683
+						},
+						{
+							"nome": "Tercera Carta de San Juan",
+							"sigla": "3 Jn",
+							"pagina": 3686
+						},
+						{
+							"nome": "Carta de San Judas",
+							"sigla": "Jds",
+							"pagina": 3689
+						},
+						{
+							"nome": "Apocalipsis",
+							"sigla": "Ap",
+							"pagina": 3694
+						}
+					]
+				}
+			],
+			"fontes": [
+				{
+					"codigo": "BH",
+					"citacao": "Biblia Hebraica Stuttgartensia",
+					"referencia": "p. 3737"
+				},
+				{
+					"codigo": "BH",
+					"citacao": "edición de P.C. Beentjes, The Book of Ben Sira in Hebrew",
+					"referencia": "p. 3737"
+				},
+				{
+					"codigo": "LXX",
+					"citacao": "edición de Göttingen",
+					"referencia": "p. 3737"
+				},
+				{
+					"codigo": "GNT",
+					"citacao": "edición crítica de Nestle-Aland27, Novum Testamentum Graece, Stuttgart 1994",
+					"referencia": "p. 3737"
+				},
+				{
+					"codigo": "NV",
+					"citacao": "Neovulgata",
+					"referencia": "p. 3737"
+				}
+			],
+			"citacaoGrupos": [
+				{
+					"nome": "Tradução",
+					"citacoes": [
+						{
+							"citacao": "La traducción castellana está realizada [...] a partir de los textos originales.",
+							"referencia": "p. 3737"
+						}
+					]
 				}
 			]
 		},

@@ -11212,7 +11212,43 @@
 						"pt-br"
 					],
 					"isbn": "978-85-7465-577-2",
-					"formato": "fisico"
+					"formato": "fisico",
+					"aprovacoes": [
+						{
+							"tipo": "Nihil obstat",
+							"nome": "Dom Pedro Carlos Cipollini",
+							"link": "https://www.catholic-hierarchy.org/bishop/bcipol.html",
+							"referencia": "p. 6"
+						},
+						{
+							"tipo": "Imprimatur",
+							"nome": "Dom Walmor Oliveira de Azevedo",
+							"link": "https://www.catholic-hierarchy.org/bishop/bolaz.html",
+							"referencia": "p. 6"
+						}
+					],
+					"livros": [
+						{
+							"nome": "Evangelho segundo São Mateus",
+							"sigla": "Mt",
+							"pagina": 27
+						},
+						{
+							"nome": "Evangelho segundo São Marcos",
+							"sigla": "Mc",
+							"pagina": 251
+						},
+						{
+							"nome": "Evangelho segundo São Lucas",
+							"sigla": "Lc",
+							"pagina": 409
+						},
+						{
+							"nome": "Evangelho segundo São João",
+							"sigla": "Jo",
+							"pagina": 649
+						}
+					]
 				},
 				{
 					"nome": "Atos dos Apóstolos, Cartas Paulinas, Cartas Católicas, Apocalipse de São João",
@@ -11225,7 +11261,149 @@
 						"pt-br"
 					],
 					"isbn": "978-85-7465-623-6",
-					"formato": "fisico"
+					"formato": "fisico",
+					"aprovacoes": [
+						{
+							"tipo": "Nihil obstat",
+							"nome": "Dom Joel Portella Amado",
+							"link": "https://www.catholic-hierarchy.org/bishop/bporama.html",
+							"referencia": "p. 6"
+						},
+						{
+							"tipo": "Imprimatur",
+							"nome": "Dom Jaime Spengler",
+							"link": "https://www.catholic-hierarchy.org/bishop/bspengler.html",
+							"referencia": "p. 6"
+						}
+					],
+					"livros": [
+						{
+							"nome": "Atos dos Apóstolos",
+							"sigla": "At",
+							"pagina": 29
+						},
+						{
+							"nome": "Carta aos Romanos",
+							"sigla": "Rm",
+							"pagina": 225
+						},
+						{
+							"nome": "Primeira Carta aos Coríntios",
+							"sigla": "1Cor",
+							"pagina": 323
+						},
+						{
+							"nome": "Segunda Carta aos Coríntios",
+							"sigla": "2Cor",
+							"pagina": 407
+						},
+						{
+							"nome": "Carta aos Gálatas",
+							"sigla": "Gl",
+							"pagina": 461
+						},
+						{
+							"nome": "Carta aos Efésios",
+							"sigla": "Ef",
+							"pagina": 501
+						},
+						{
+							"nome": "Carta aos Filipenses",
+							"sigla": "Fl",
+							"pagina": 541
+						},
+						{
+							"nome": "Carta aos Colossenses",
+							"sigla": "Cl",
+							"pagina": 573
+						},
+						{
+							"nome": "Primeira Carta aos Tessalonicenses",
+							"sigla": "1Ts",
+							"pagina": 607
+						},
+						{
+							"nome": "Segunda Carta aos Tessalonicenses",
+							"sigla": "2Ts",
+							"pagina": 637
+						},
+						{
+							"nome": "Primeira Carta a Timóteo",
+							"sigla": "1Tm",
+							"pagina": 661
+						},
+						{
+							"nome": "Segunda Carta a Timóteo",
+							"sigla": "2Tm",
+							"pagina": 697
+						},
+						{
+							"nome": "Carta a Tito",
+							"sigla": "Tt",
+							"pagina": 725
+						},
+						{
+							"nome": "Carta a Filêmon",
+							"sigla": "Fm",
+							"pagina": 743
+						},
+						{
+							"nome": "Carta aos Hebreus",
+							"sigla": "Hb",
+							"pagina": 765
+						},
+						{
+							"nome": "Carta de São Tiago",
+							"sigla": "Tg",
+							"pagina": 841
+						},
+						{
+							"nome": "Primeira Carta de São Pedro",
+							"sigla": "1Pd",
+							"pagina": 873
+						},
+						{
+							"nome": "Segunda Carta de São Pedro",
+							"sigla": "2Pd",
+							"pagina": 903
+						},
+						{
+							"nome": "Primeira Carta de São João",
+							"sigla": "1Jo",
+							"pagina": 931
+						},
+						{
+							"nome": "Segunda Carta de São João",
+							"sigla": "2Jo",
+							"pagina": 961
+						},
+						{
+							"nome": "Terceira Carta de São João",
+							"sigla": "3Jo",
+							"pagina": 965
+						},
+						{
+							"nome": "Carta de São Judas",
+							"sigla": "Jd",
+							"pagina": 979
+						},
+						{
+							"nome": "Apocalipse de São João",
+							"sigla": "Ap",
+							"pagina": 1003
+						}
+					]
+				}
+			],
+			"citacaoGrupos": [
+				{
+					"nome": "Tradução",
+					"citacoes": [
+						{
+							"citacao": "Tradução do texto bíblico: Pe. Matos Soares",
+							"referencia": "v. 1, p. 5; v. 2, p. 5"
+						}
+					]
 				}
 			]
 		},
@@ -11237,12 +11415,65 @@
 					"editoras": [
 						"Ignatius"
 					],
+					"edicao": "",
 					"publicacao": "2024",
 					"idiomas": [
 						"en-us"
 					],
 					"isbn": "978-1-58617-613-6",
-					"formato": "fisico"
+					"formato": "fisico",
+					"primeiraEdicao": {
+						"publicacao": "",
+						"referencia": ""
+					},
+					"aprovacoes": [
+						{
+							"tipo": "Imprimi potest",
+							"nome": "",
+							"link": "",
+							"data": "",
+							"referencia": ""
+						},
+						{
+							"tipo": "Nihil obstat",
+							"nome": "",
+							"link": "",
+							"data": "",
+							"referencia": ""
+						},
+						{
+							"tipo": "Imprimatur",
+							"nome": "",
+							"link": "",
+							"data": "",
+							"referencia": ""
+						}
+					],
+					"livros": [
+						{
+							"nome": "",
+							"sigla": "",
+							"pagina": 0
+						}
+					]
+				}
+			],
+			"fontes": [
+				{
+					"codigo": "",
+					"citacao": "",
+					"referencia": ""
+				}
+			],
+			"citacaoGrupos": [
+				{
+					"nome": "",
+					"citacoes": [
+						{
+							"citacao": "",
+							"referencia": ""
+						}
+					]
 				}
 			]
 		},

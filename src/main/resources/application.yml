@@ -1,4 +1,5 @@
 app:
+  dados-local: /data
   biblia:
     importacao:
       sqlite-importa:

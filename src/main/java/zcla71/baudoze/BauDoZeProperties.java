@@ -9,6 +9,8 @@ import lombok.Data;
 @Data
 @ConfigurationProperties(prefix = "app")
 public class BauDoZeProperties {
+	// app.dados-local
+	private String dadosLocal;
 	// app.biblia
 	private PropBiblia biblia;
 	@Data

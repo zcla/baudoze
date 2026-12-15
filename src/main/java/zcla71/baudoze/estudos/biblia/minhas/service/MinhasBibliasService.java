@@ -9,20 +9,23 @@ import org.springframework.stereotype.Service;
 
 import com.fasterxml.jackson.core.exc.StreamReadException;
 import com.fasterxml.jackson.databind.DatabindException;
-import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
+import lombok.AllArgsConstructor;
+import zcla71.baudoze.BauDoZeProperties;
 import zcla71.baudoze.estudos.biblia.minhas.dto.MinhaBiblia;
 import zcla71.baudoze.estudos.biblia.minhas.dto.MinhasBiblias;
 import zcla71.baudoze.estudos.biblia.minhas.dto.TabelaLinha;
 import zcla71.baudoze.estudos.biblia.minhas.dto.Volume;
 
+@AllArgsConstructor
 @Service
 public class MinhasBibliasService {
+	final private BauDoZeProperties appProperties;
+
 	private MinhasBiblias listaTodas() throws StreamReadException, DatabindException, IOException {
 		ObjectMapper mapper = new ObjectMapper();
-		mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false); // TODO Remover depois de completar
-		return mapper.readValue(getClass().getResourceAsStream("/templates/estudos/biblia/minhas/minhasBiblias.json"), MinhasBiblias.class);
+		return mapper.readValue(getClass().getResourceAsStream(appProperties.getDadosLocal() + "/estudos/biblia/minhas/minhasBiblias.json"), MinhasBiblias.class);
 	}
 
 	public MinhaBiblia buscaPorCodigo(String codigo) throws StreamReadException, DatabindException, IOException {

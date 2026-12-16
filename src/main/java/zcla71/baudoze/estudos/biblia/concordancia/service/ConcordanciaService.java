@@ -27,11 +27,6 @@ public class ConcordanciaService {
 			TabelaLinha linhaParte = null;
 
 			for (Titulo titulo : parte.getTitulos()) {
-				// TODO Tirar o if abaixo quando o estudo terminar
-				if (titulo.getTitulo().length() == 0) {
-					continue;
-				}
-
 				TabelaLinha linha = new TabelaLinha();
 				if (linhaParte == null) {
 					linhaParte = linha;

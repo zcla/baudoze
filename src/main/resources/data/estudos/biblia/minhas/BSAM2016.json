@@ -1,0 +1,425 @@
+{
+	"codigo": "BSAM2016",
+	"nome": "Bíblia Sagrada - Edição de Estudos",
+	"volumes": [
+		{
+			"editoras": [
+				"Ave-Maria"
+			],
+			"edicao": "7ª",
+			"publicacao": "2016",
+			"idiomas": [
+				"pt-br"
+			],
+			"isbn": "978-85-276-1302-6",
+			"formato": "fisico",
+			"primeiraEdicao": {
+				"publicacao": "1959?",
+				"referencia": "p. 5"
+			},
+			"aprovacoes": [
+				{
+					"tipo": "Nihil obstat",
+					"nome": "cens. dep.",
+					"referencia": "p. 4"
+				},
+				{
+					"tipo": "Imprimi potest",
+					"nome": "P. Gerardus Jarussi, CMF",
+					"link": "https://www.jornalosemanario.com.br/figuras-ilustres-da-regiao-geraldo-jarussi-pe/",
+					"data": "1971-03-21",
+					"referencia": "p. 4"
+				},
+				{
+					"tipo": "Imprimatur",
+					"nome": "Carolus, Card. Archiep.",
+					"link": "https://www.catholic-hierarchy.org/bishop/bvasm.html",
+					"data": "1957-12-26",
+					"referencia": "p. 4"
+				}
+			],
+			"livros": [
+				{
+					"nome": "Gênesis",
+					"sigla": "Gn",
+					"pagina": 19
+				},
+				{
+					"nome": "Êxodo",
+					"sigla": "Ex",
+					"pagina": 91
+				},
+				{
+					"nome": "Levítico",
+					"sigla": "Lv",
+					"pagina": 150
+				},
+				{
+					"nome": "Números",
+					"sigla": "Nm",
+					"pagina": 190
+				},
+				{
+					"nome": "Deuteronômio",
+					"sigla": "Dt",
+					"pagina": 241
+				},
+				{
+					"nome": "Livro de Josué",
+					"sigla": "Js",
+					"pagina": 294
+				},
+				{
+					"nome": "Livro dos Juízes",
+					"sigla": "Jz",
+					"pagina": 324
+				},
+				{
+					"nome": "Livro de Rute",
+					"sigla": "Rt",
+					"pagina": 357
+				},
+				{
+					"nome": "1º Livro de Samuel (1º dos Reis)",
+					"sigla": "1Sm (1Rs)",
+					"pagina": 366
+				},
+				{
+					"nome": "2º Livro de Samuel (2º dos Reis)",
+					"sigla": "2Sm (2Rs)",
+					"pagina": 408
+				},
+				{
+					"nome": "1º Livro dos Reis (3º dos Reis)",
+					"sigla": "1Rs (3Rs)",
+					"pagina": 442
+				},
+				{
+					"nome": "2º Livro dos Reis (4º dos Reis)",
+					"sigla": "2Rs (4Rs)",
+					"pagina": 485
+				},
+				{
+					"nome": "1º Livro das Crônicas (1º dos Paralipômenos)",
+					"sigla": "1Cr (1Par)",
+					"pagina": 524
+				},
+				{
+					"nome": "2º Livro das Crônicas (2º dos Paralipômenos)",
+					"sigla": "2Cr (2Par)",
+					"pagina": 558
+				},
+				{
+					"nome": "Livro de Esdras (1º de Esdras)",
+					"sigla": "Es (1Es)",
+					"pagina": 597
+				},
+				{
+					"nome": "Livro de Neemias (2º de Esdras)",
+					"sigla": "Ne (2Es)",
+					"pagina": 613
+				},
+				{
+					"nome": "Livro de Tobias",
+					"sigla": "Tb",
+					"pagina": 629
+				},
+				{
+					"nome": "Livro de Judite",
+					"sigla": "Jt",
+					"pagina": 643
+				},
+				{
+					"nome": "Livro de Ester",
+					"sigla": "Est",
+					"pagina": 662
+				},
+				{
+					"nome": "1º Livro dos Macabeus",
+					"sigla": "1Mc",
+					"pagina": 679
+				},
+				{
+					"nome": "2º Livro dos Macabeus",
+					"sigla": "2Mc",
+					"pagina": 721
+				},
+				{
+					"nome": "Livro de Jó",
+					"sigla": "Jó",
+					"pagina": 750
+				},
+				{
+					"nome": "Livro dos Salmos",
+					"sigla": "Sl",
+					"pagina": 797
+				},
+				{
+					"nome": "Livro dos Provérbios",
+					"sigla": "Pr",
+					"pagina": 926
+				},
+				{
+					"nome": "Livro do Eclesiastes (Coélet)",
+					"sigla": "Ecl (Co)",
+					"pagina": 967
+				},
+				{
+					"nome": "Cântico dos Cânticos",
+					"sigla": "Ct",
+					"pagina": 983
+				},
+				{
+					"nome": "Livro da Sabedoria",
+					"sigla": "Sb",
+					"pagina": 997
+				},
+				{
+					"nome": "Livro do Eclesiástico (Sirac)",
+					"sigla": "Eclo (Si)",
+					"pagina": 1028
+				},
+				{
+					"nome": "Isaías",
+					"sigla": "Is",
+					"pagina": 1110
+				},
+				{
+					"nome": "Jeremias",
+					"sigla": "Jr",
+					"pagina": 1204
+				},
+				{
+					"nome": "Lamentações",
+					"sigla": "Lm",
+					"pagina": 1287
+				},
+				{
+					"nome": "Baruc",
+					"sigla": "Br",
+					"pagina": 1297
+				},
+				{
+					"nome": "Ezequiel",
+					"sigla": "Ez",
+					"pagina": 1309
+				},
+				{
+					"nome": "Daniel",
+					"sigla": "Dn",
+					"pagina": 1372
+				},
+				{
+					"nome": "Oseias",
+					"sigla": "Os",
+					"pagina": 1399
+				},
+				{
+					"nome": "Joel",
+					"sigla": "Jl",
+					"pagina": 1415
+				},
+				{
+					"nome": "Amós",
+					"sigla": "Am",
+					"pagina": 1422
+				},
+				{
+					"nome": "Abdias",
+					"sigla": "Ab",
+					"pagina": 1436
+				},
+				{
+					"nome": "Jonas",
+					"sigla": "Jn",
+					"pagina": 1439
+				},
+				{
+					"nome": "Miqueias",
+					"sigla": "Mq",
+					"pagina": 1444
+				},
+				{
+					"nome": "Naum",
+					"sigla": "Na",
+					"pagina": 1456
+				},
+				{
+					"nome": "Habacuc",
+					"sigla": "Hab",
+					"pagina": 1462
+				},
+				{
+					"nome": "Sofonias",
+					"sigla": "Sf",
+					"pagina": 1469
+				},
+				{
+					"nome": "Ageu",
+					"sigla": "Ag",
+					"pagina": 1476
+				},
+				{
+					"nome": "Zacarias",
+					"sigla": "Zc",
+					"pagina": 1481
+				},
+				{
+					"nome": "Malaquias",
+					"sigla": "Ml",
+					"pagina": 1496
+				},
+				{
+					"nome": "Evangelho segundo São Mateus",
+					"sigla": "Mt",
+					"pagina": 1509
+				},
+				{
+					"nome": "Evangelho segundo São Marcos",
+					"sigla": "Mc",
+					"pagina": 1575
+				},
+				{
+					"nome": "Evangelho segundo São Lucas",
+					"sigla": "Lc",
+					"pagina": 1615
+				},
+				{
+					"nome": "Evangelho segundo São João",
+					"sigla": "Jo",
+					"pagina": 1674
+				},
+				{
+					"nome": "Atos dos Apóstolos",
+					"sigla": "At",
+					"pagina": 1734
+				},
+				{
+					"nome": "Carta aos Romanos",
+					"sigla": "Rm",
+					"pagina": 1799
+				},
+				{
+					"nome": "Primeira Carta aos Coríntios",
+					"sigla": "1Cor",
+					"pagina": 1832
+				},
+				{
+					"nome": "Segunda Carta aos Coríntios",
+					"sigla": "2Cor",
+					"pagina": 1864
+				},
+				{
+					"nome": "Carta aos Gálatas",
+					"sigla": "Gl",
+					"pagina": 1885
+				},
+				{
+					"nome": "Carta aos Efésios",
+					"sigla": "Ef",
+					"pagina": 1900
+				},
+				{
+					"nome": "Carta aos Filipenses",
+					"sigla": "Fl",
+					"pagina": 1916
+				},
+				{
+					"nome": "Carta aos Colossenses",
+					"sigla": "Cl",
+					"pagina": 1926
+				},
+				{
+					"nome": "Primeira Carta aos Tessalonicenses",
+					"sigla": "1Ts",
+					"pagina": 1938
+				},
+				{
+					"nome": "Segunda Carta aos Tessalonicenses",
+					"sigla": "2Ts",
+					"pagina": 1949
+				},
+				{
+					"nome": "Primeira Carta a Timóteo",
+					"sigla": "1Tm",
+					"pagina": 1955
+				},
+				{
+					"nome": "Segunda Carta a Timóteo",
+					"sigla": "2Tm",
+					"pagina": 1966
+				},
+				{
+					"nome": "Carta a Tito",
+					"sigla": "Tt",
+					"pagina": 1975
+				},
+				{
+					"nome": "Carta a Filêmon",
+					"sigla": "Fm",
+					"pagina": 1982
+				},
+				{
+					"nome": "Carta aos Hebreus",
+					"sigla": "Hb",
+					"pagina": 1988
+				},
+				{
+					"nome": "Carta de São Tiago",
+					"sigla": "Tg",
+					"pagina": 2012
+				},
+				{
+					"nome": "Primeira Carta de São Pedro",
+					"sigla": "1Pd",
+					"pagina": 2022
+				},
+				{
+					"nome": "Segunda Carta de São Pedro",
+					"sigla": "2Pd",
+					"pagina": 2032
+				},
+				{
+					"nome": "Primeira Carta de São João",
+					"sigla": "1Jo",
+					"pagina": 2038
+				},
+				{
+					"nome": "Segunda Carta de São João",
+					"sigla": "2Jo",
+					"pagina": 2049
+				},
+				{
+					"nome": "Terceira Carta de São João",
+					"sigla": "3Jo",
+					"pagina": 2051
+				},
+				{
+					"nome": "Carta de São Judas",
+					"sigla": "Jd",
+					"pagina": 2053
+				},
+				{
+					"nome": "Apocalipse",
+					"sigla": "Ap",
+					"pagina": 2057
+				}
+			]
+		}
+	],
+	"citacaoGrupos": [
+		{
+			"nome": "Tradução",
+			"citacoes": [
+				{
+					"citacao": "Tradução dos originais grego, hebraico e aramaico mediante a versão dos Monges Beneditinos de Maredsous (Bélgica)",
+					"referencia": "p. 3"
+				},
+				{
+					"citacao": "[...] traduzimos a Bíblia dos Monges de Maredsous, [...]. É uma versão francesa dos originais hebraico, aramaico e grego, [...].",
+					"referencia": "p. 5"
+				}
+			]
+		}
+	]
+}

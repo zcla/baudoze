@@ -1,0 +1,67 @@
+{
+	"codigo": "",
+	"nome": "",
+	"volumes": [
+		{
+			"nome": "(excluir se for volume único)",
+			"editoras": [],
+			"edicao": "",
+			"publicacao": "",
+			"idiomas": [],
+			"isbn": "",
+			"formato": "",
+			"primeiraEdicao": {
+				"publicacao": "",
+				"referencia": ""
+			},
+			"aprovacoes": [
+				{
+					"tipo": "Imprimi potest",
+					"nome": "",
+					"link": "",
+					"data": "",
+					"referencia": ""
+				},
+				{
+					"tipo": "Nihil obstat",
+					"nome": "",
+					"link": "",
+					"data": "",
+					"referencia": ""
+				},
+				{
+					"tipo": "Imprimatur",
+					"nome": "",
+					"link": "",
+					"data": "",
+					"referencia": ""
+				}
+			],
+			"livros": [
+				{
+					"nome": "",
+					"sigla": "",
+					"pagina": 0
+				}
+			]
+		}
+	],
+	"fontes": [
+		{
+			"codigo": "",
+			"citacao": "",
+			"referencia": ""
+		}
+	],
+	"citacaoGrupos": [
+		{
+			"nome": "",
+			"citacoes": [
+				{
+					"citacao": "",
+					"referencia": ""
+				}
+			]
+		}
+	]
+}

@@ -1,7 +1,11 @@
 package zcla71.baudoze.estudos.biblia.minhas.service;
 
+import java.io.BufferedReader;
 import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
 
@@ -14,7 +18,6 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.AllArgsConstructor;
 import zcla71.baudoze.BauDoZeProperties;
 import zcla71.baudoze.estudos.biblia.minhas.dto.MinhaBiblia;
-import zcla71.baudoze.estudos.biblia.minhas.dto.MinhasBiblias;
 import zcla71.baudoze.estudos.biblia.minhas.dto.TabelaLinha;
 import zcla71.baudoze.estudos.biblia.minhas.dto.Volume;
 
@@ -23,25 +26,43 @@ import zcla71.baudoze.estudos.biblia.minhas.dto.Volume;
 public class MinhasBibliasService {
 	final private BauDoZeProperties appProperties;
 
-	private MinhasBiblias listaTodas() throws StreamReadException, DatabindException, IOException {
-		ObjectMapper mapper = new ObjectMapper();
-		return mapper.readValue(getClass().getResourceAsStream(appProperties.getDadosLocal() + "/estudos/biblia/minhas/minhasBiblias.json"), MinhasBiblias.class);
+	private List<MinhaBiblia> listaTodas() throws StreamReadException, DatabindException, IOException {
+		List<MinhaBiblia> result = new ArrayList<>();
+
+		String basePath = appProperties.getDadosLocal() + "/estudos/biblia/minhas";
+		InputStream isArquivos = getClass().getResourceAsStream(basePath);
+		BufferedReader br = new BufferedReader(new InputStreamReader(isArquivos));
+		String arquivo;
+		while ((arquivo = br.readLine()) != null) {
+			if (arquivo.startsWith("_")) {
+				continue;
+			}
+			InputStream isArquivo = getClass().getResourceAsStream(basePath + "/" + arquivo);
+			result.add(new ObjectMapper().readValue(isArquivo, MinhaBiblia.class));
+		}
+
+		result.sort(new Comparator<MinhaBiblia>() {
+			@Override
+			public int compare(MinhaBiblia b1, MinhaBiblia b2) {
+				return b1.getCodigo().compareTo(b2.getCodigo());
+			}
+		});
+
+		return result;
 	}
 
 	public MinhaBiblia buscaPorCodigo(String codigo) throws StreamReadException, DatabindException, IOException {
-		MinhasBiblias minhasBiblias = listaTodas();
-
-		return minhasBiblias.getBiblias().stream().filter(b -> b.getCodigo().equals(codigo)).findFirst().orElseThrow();
+		return listaTodas().stream().filter(b -> b.getCodigo().equals(codigo)).findFirst().orElseThrow();
 	}
 
 	public List<TabelaLinha> getTabela() throws StreamReadException, DatabindException, IOException {
-		MinhasBiblias minhasBiblias = listaTodas();
+		List<MinhaBiblia> minhasBiblias = listaTodas();
 
 		MinhaBiblia ultBiblia = null;
 		TabelaLinha ultLinha = null;
 
 		List<TabelaLinha> result = new ArrayList<>();
-		for (MinhaBiblia biblia : minhasBiblias.getBiblias()) {
+		for (MinhaBiblia biblia : minhasBiblias) {
 			if (biblia.getCodigo().isBlank()) {
 				continue;
 			}

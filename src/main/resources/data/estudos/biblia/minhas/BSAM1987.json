@@ -1,0 +1,424 @@
+{
+	"codigo": "BSAM1987",
+	"nome": "Bíblia Sagrada",
+	"volumes": [
+		{
+			"editoras": [
+				"Ave-Maria"
+			],
+			"edicao": "58ª",
+			"publicacao": "1987",
+			"idiomas": [
+				"pt-br"
+			],
+			"formato": "fisico",
+			"primeiraEdicao": {
+				"publicacao": "1959?",
+				"referencia": "p. 5"
+			},
+			"aprovacoes": [
+				{
+					"tipo": "Nihil obstat",
+					"nome": "cens. dep.",
+					"referencia": "p. 4"
+				},
+				{
+					"tipo": "Imprimi potest",
+					"nome": "P. Gerardus Jarussi, C. M. F.",
+					"link": "https://www.jornalosemanario.com.br/figuras-ilustres-da-regiao-geraldo-jarussi-pe/",
+					"data": "1971-03-21",
+					"referencia": "p. 4"
+				},
+				{
+					"tipo": "Imprimatur",
+					"nome": "Carolus, Card. Archiep.",
+					"link": "https://www.catholic-hierarchy.org/bishop/bvasm.html",
+					"data": "1957-12-26",
+					"referencia": "p. 4"
+				}
+			],
+			"livros": [
+				{
+					"nome": "Gênesis",
+					"sigla": "Gen, Gn",
+					"pagina": 49
+				},
+				{
+					"nome": "Êxodo",
+					"sigla": "Ex",
+					"pagina": 101
+				},
+				{
+					"nome": "Levítico",
+					"sigla": "Lev, Lv",
+					"pagina": 144
+				},
+				{
+					"nome": "Números",
+					"sigla": "Num, Nm",
+					"pagina": 174
+				},
+				{
+					"nome": "Deuteronômio",
+					"sigla": "Deut, Dt",
+					"pagina": 215
+				},
+				{
+					"nome": "Livro de Josué",
+					"sigla": "Jos",
+					"pagina": 253
+				},
+				{
+					"nome": "Livro dos Juízes",
+					"sigla": "Juí, Jz",
+					"pagina": 276
+				},
+				{
+					"nome": "Livro de Rute",
+					"sigla": "Rut",
+					"pagina": 301
+				},
+				{
+					"nome": "I livro de Samuel (I dos Reis)",
+					"sigla": "I Sam (I Re)",
+					"pagina": 305
+				},
+				{
+					"nome": "II livro de Samuel (II dos Reis)",
+					"sigla": "II Sam (II Re)",
+					"pagina": 336
+				},
+				{
+					"nome": "I livro dos Reis (III dos Reis)",
+					"sigla": "I Re (III Re)",
+					"pagina": 365
+				},
+				{
+					"nome": "II livro dos Reis (IV dos Reis)",
+					"sigla": "II Re (IV Re)",
+					"pagina": 397
+				},
+				{
+					"nome": "I livro das Crônicas (I dos Paralipômenos)",
+					"sigla": "I Cron, I Par",
+					"pagina": 429
+				},
+				{
+					"nome": "II livro das Crônicas (II dos Paralipômenos)",
+					"sigla": "II Cron, II Par",
+					"pagina": 457
+				},
+				{
+					"nome": "Livro de Esdras (I de Esdras)",
+					"sigla": "Esd (I Esd)",
+					"pagina": 493
+				},
+				{
+					"nome": "Livro de Neemias (II de Esdras)",
+					"sigla": "Ne (II Esd)",
+					"pagina": 503
+				},
+				{
+					"nome": "Livro de Tobias",
+					"sigla": "Tob, Tb",
+					"pagina": 518
+				},
+				{
+					"nome": "Livro de Judite",
+					"sigla": "Jdt",
+					"pagina": 529
+				},
+				{
+					"nome": "Livro de Ester",
+					"sigla": "Est",
+					"pagina": 543
+				},
+				{
+					"nome": "I livro dos Macabeus",
+					"sigla": "I Mac, I M",
+					"pagina": 556
+				},
+				{
+					"nome": "II livro dos Macabeus",
+					"sigla": "II Mac, II M",
+					"pagina": 589
+				},
+				{
+					"nome": "Livro de Jó",
+					"sigla": "Jó",
+					"pagina": 613
+				},
+				{
+					"nome": "Livro dos Salmos",
+					"sigla": "Sal, Sl",
+					"pagina": 657
+				},
+				{
+					"nome": "Livro dos Provérbios",
+					"sigla": "Prov, Pr",
+					"pagina": 778
+				},
+				{
+					"nome": "Livro do Eclesiastes (Qohélet)",
+					"sigla": "Ecl, Ecle, Qo",
+					"pagina": 816
+				},
+				{
+					"nome": "Cântico dos Cânticos",
+					"sigla": "Cant, Ct",
+					"pagina": 826
+				},
+				{
+					"nome": "Livro da Sabedoria",
+					"sigla": "Sab",
+					"pagina": 835
+				},
+				{
+					"nome": "Livro do Eclesiástico (Sirac)",
+					"sigla": "Ecli, Eclo, Si",
+					"pagina": 862
+				},
+				{
+					"nome": "Isaías",
+					"sigla": "Is",
+					"pagina": 939
+				},
+				{
+					"nome": "Jeremias",
+					"sigla": "Jer, Jr",
+					"pagina": 1032
+				},
+				{
+					"nome": "Lamentações",
+					"sigla": "Lam",
+					"pagina": 1109
+				},
+				{
+					"nome": "Baruc",
+					"sigla": "Bar, Ba",
+					"pagina": 1117
+				},
+				{
+					"nome": "Ezequiel",
+					"sigla": "Ez",
+					"pagina": 1127
+				},
+				{
+					"nome": "Daniel",
+					"sigla": "Dan, Dn",
+					"pagina": 1187
+				},
+				{
+					"nome": "Oséias",
+					"sigla": "Os",
+					"pagina": 1212
+				},
+				{
+					"nome": "Joel",
+					"sigla": "Joel, Jl",
+					"pagina": 1225
+				},
+				{
+					"nome": "Amós",
+					"sigla": "Am",
+					"pagina": 1231
+				},
+				{
+					"nome": "Abdias",
+					"sigla": "Abd, Ab",
+					"pagina": 1242
+				},
+				{
+					"nome": "Jonas",
+					"sigla": "Jon, Jn",
+					"pagina": 1244
+				},
+				{
+					"nome": "Miquéias",
+					"sigla": "Miq, Mi",
+					"pagina": 1247
+				},
+				{
+					"nome": "Naum",
+					"sigla": "Na",
+					"pagina": 1256
+				},
+				{
+					"nome": "Habacuc",
+					"sigla": "Hab, Ha",
+					"pagina": 1259
+				},
+				{
+					"nome": "Sofonias",
+					"sigla": "Sof, So",
+					"pagina": 1264
+				},
+				{
+					"nome": "Ageu",
+					"sigla": "Ag",
+					"pagina": 1268
+				},
+				{
+					"nome": "Zacarias",
+					"sigla": "Zac, Za",
+					"pagina": 1270
+				},
+				{
+					"nome": "Malaquias",
+					"sigla": "Mal, Ml",
+					"pagina": 1280
+				},
+				{
+					"nome": "Evangelho segundo São Mateus",
+					"sigla": "Mat, Mt",
+					"pagina": 1285
+				},
+				{
+					"nome": "Evangelho segundo São Marcos",
+					"sigla": "Mar, Mc",
+					"pagina": 1322
+				},
+				{
+					"nome": "Evangelho segundo São Lucas",
+					"sigla": "Luc, Lc",
+					"pagina": 1345
+				},
+				{
+					"nome": "Evangelho segundo São João",
+					"sigla": "Jo",
+					"pagina": 1383
+				},
+				{
+					"nome": "Atos dos Apóstolos",
+					"sigla": "At",
+					"pagina": 1413
+				},
+				{
+					"nome": "Epístola aos Romanos",
+					"sigla": "Rom, Rm",
+					"pagina": 1449
+				},
+				{
+					"nome": "Primeira epístola aos Coríntios",
+					"sigla": "I Cor, I Co",
+					"pagina": 1465
+				},
+				{
+					"nome": "Segunda epístola aos Coríntios",
+					"sigla": "II Cor, II Co",
+					"pagina": 1481
+				},
+				{
+					"nome": "Epístola aos Gálatas",
+					"sigla": "Gal, Ga",
+					"pagina": 1492
+				},
+				{
+					"nome": "Epístola aos Efésios",
+					"sigla": "Ef",
+					"pagina": 1498
+				},
+				{
+					"nome": "Epístola aos Filipenses",
+					"sigla": "Filip, Flp",
+					"pagina": 1503
+				},
+				{
+					"nome": "Epístola aos Colossenses",
+					"sigla": "Col",
+					"pagina": 1507
+				},
+				{
+					"nome": "Primeira epístola aos Tessalonicenses",
+					"sigla": "I Tess, I Tes",
+					"pagina": 1511
+				},
+				{
+					"nome": "Segunda epístola aos Tessalonicenses",
+					"sigla": "II Tess, II Tes",
+					"pagina": 1515
+				},
+				{
+					"nome": "Primeira epístola a Timóteo",
+					"sigla": "I Tim, I Tm",
+					"pagina": 1517
+				},
+				{
+					"nome": "Segunda epístola a Timóteo",
+					"sigla": "II Tim, II Tm",
+					"pagina": 1521
+				},
+				{
+					"nome": "Epístola a Tito",
+					"sigla": "Tit, Tt",
+					"pagina": 1524
+				},
+				{
+					"nome": "Epístola a Filêmon",
+					"sigla": "Filem, Flm",
+					"pagina": 1526
+				},
+				{
+					"nome": "Epístola aos Hebreus",
+					"sigla": "Heb, Hb",
+					"pagina": 1527
+				},
+				{
+					"nome": "Epístola de São Tiago",
+					"sigla": "Tg, Tia",
+					"pagina": 1539
+				},
+				{
+					"nome": "Primeira epístola de São Pedro",
+					"sigla": "I Pe, I P",
+					"pagina": 1542
+				},
+				{
+					"nome": "Segunda epístola de São Pedro",
+					"sigla": "II Pe, II P",
+					"pagina": 1547
+				},
+				{
+					"nome": "Primeira epístola de São João",
+					"sigla": "I Jo",
+					"pagina": 1550
+				},
+				{
+					"nome": "Segunda epístola de São João",
+					"sigla": "II Jo",
+					"pagina": 1554
+				},
+				{
+					"nome": "Terceira epístola de São João",
+					"sigla": "III Jo",
+					"pagina": 1554
+				},
+				{
+					"nome": "Epístola de São Judas",
+					"sigla": "Jud",
+					"pagina": 1555
+				},
+				{
+					"nome": "Apocalipse",
+					"sigla": "Apoc, Ap",
+					"pagina": 1556
+				}
+			]
+		}
+	],
+	"citacaoGrupos": [
+		{
+			"nome": "Tradução",
+			"citacoes": [
+				{
+					"citacao": "Tradução dos originais mediante a versão dos Monges de Maredsous (Bélgica) pelo Centro Bíblico Católico",
+					"referencia": "p. 3"
+				},
+				{
+					"citacao": "[...] traduzimos a Bíblia dos Monges de Maredsous, [...]. É uma versão francesa dos originais hebraico, aramaico e grego, [...].",
+					"referencia": "p. 5"
+				}
+			]
+		}
+	]
+}

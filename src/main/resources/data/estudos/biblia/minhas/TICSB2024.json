@@ -1,0 +1,421 @@
+{
+	"codigo": "TICSB2024",
+	"nome": "The Ignatius Catholic Study Bible - Revised Standard Version - Second Catholic Edition",
+	"volumes": [
+		{
+			"editoras": [
+				"Ignatius"
+			],
+			"publicacao": "2024",
+			"idiomas": [
+				"en-us"
+			],
+			"isbn": "978-1-58617-613-6",
+			"formato": "fisico",
+			"aprovacoes": [
+				{
+					"tipo": "Nihil obstat",
+					"nome": "Thomas Hanlon, S.T.L., L.S.S., Ph.L.",
+					"referencia": "p. 4"
+				},
+				{
+					"tipo": "Imprimatur",
+					"nome": "Peter W. Bartholome, D.D.",
+					"link": "https://www.catholic-hierarchy.org/bishop/bbartp.html",
+					"data": "1966-05-11",
+					"referencia": "p. 4"
+				},
+				{
+					"tipo": "Nihil obstat",
+					"nome": "Ruth Ohm Sutherland, Ph.D., Censor Deputatus.",
+					"referencia": "p. 4"
+				},
+				{
+					"tipo": "Imprimatur",
+					"nome": "The Most Reverend Salvatore Cordileone",
+					"link": "https://www.catholic-hierarchy.org/bishop/bcordi.html",
+					"data": "2024-05-08",
+					"referencia": "p. 4"
+				}
+			],
+			"livros": [
+				{
+					"nome": "Genesis",
+					"sigla": "Gen",
+					"pagina": 57
+				},
+				{
+					"nome": "Exodus",
+					"sigla": "Ex",
+					"pagina": 125
+				},
+				{
+					"nome": "Leviticus",
+					"sigla": "Lev",
+					"pagina": 181
+				},
+				{
+					"nome": "Numbers",
+					"sigla": "Num",
+					"pagina": 229
+				},
+				{
+					"nome": "Deuteronomy",
+					"sigla": "Deut",
+					"pagina": 283
+				},
+				{
+					"nome": "Joshua",
+					"sigla": "Josh",
+					"pagina": 339
+				},
+				{
+					"nome": "Judges",
+					"sigla": "Judg",
+					"pagina": 375
+				},
+				{
+					"nome": "Ruth",
+					"sigla": "Ruth",
+					"pagina": 411
+				},
+				{
+					"nome": "1 Samuel",
+					"sigla": "1 Sam",
+					"pagina": 421
+				},
+				{
+					"nome": "2 Samuel",
+					"sigla": "2 Sam",
+					"pagina": 465
+				},
+				{
+					"nome": "1 Kings",
+					"sigla": "1 Kings",
+					"pagina": 503
+				},
+				{
+					"nome": "2 Kings",
+					"sigla": "2 Kings",
+					"pagina": 549
+				},
+				{
+					"nome": "1 Chronicles",
+					"sigla": "1 Chron",
+					"pagina": 593
+				},
+				{
+					"nome": "2 Chronicles",
+					"sigla": "2 Chron",
+					"pagina": 631
+				},
+				{
+					"nome": "Ezra",
+					"sigla": "Ezra",
+					"pagina": 679
+				},
+				{
+					"nome": "Nehemiah",
+					"sigla": "Neh",
+					"pagina": 695
+				},
+				{
+					"nome": "Tobit",
+					"sigla": "Tob",
+					"pagina": 717
+				},
+				{
+					"nome": "Judith",
+					"sigla": "Jud",
+					"pagina": 737
+				},
+				{
+					"nome": "Esther",
+					"sigla": "Esther",
+					"pagina": 763
+				},
+				{
+					"nome": "Job",
+					"sigla": "Job",
+					"pagina": 789
+				},
+				{
+					"nome": "Psalms",
+					"sigla": "Ps",
+					"pagina": 833
+				},
+				{
+					"nome": "Proverbs",
+					"sigla": "Prov",
+					"pagina": 963
+				},
+				{
+					"nome": "Ecclesiastes",
+					"sigla": "Eccles",
+					"pagina": 1005
+				},
+				{
+					"nome": "Song of Solomon",
+					"sigla": "Song",
+					"pagina": 1023
+				},
+				{
+					"nome": "Wisdom of Solomon",
+					"sigla": "Wis",
+					"pagina": 1039
+				},
+				{
+					"nome": "Sirach (Ecclesiasticus)",
+					"sigla": "Sir",
+					"pagina": 1073
+				},
+				{
+					"nome": "Isaiah",
+					"sigla": "Is",
+					"pagina": 1169
+				},
+				{
+					"nome": "Jeremiah",
+					"sigla": "Jer",
+					"pagina": 1267
+				},
+				{
+					"nome": "Lamentations",
+					"sigla": "Lam",
+					"pagina": 1353
+				},
+				{
+					"nome": "Baruch",
+					"sigla": "Bar",
+					"pagina": 1367
+				},
+				{
+					"nome": "Ezekiel",
+					"sigla": "Ezek",
+					"pagina": 1383
+				},
+				{
+					"nome": "Daniel",
+					"sigla": "Dan",
+					"pagina": 1451
+				},
+				{
+					"nome": "Hosea",
+					"sigla": "Hos",
+					"pagina": 1485
+				},
+				{
+					"nome": "Joel",
+					"sigla": "Joel",
+					"pagina": 1507
+				},
+				{
+					"nome": "Amos",
+					"sigla": "Amos",
+					"pagina": 1519
+				},
+				{
+					"nome": "Obadiah",
+					"sigla": "Obad",
+					"pagina": 1537
+				},
+				{
+					"nome": "Jonah",
+					"sigla": "Jon",
+					"pagina": 1545
+				},
+				{
+					"nome": "Micah",
+					"sigla": "Mic",
+					"pagina": 1555
+				},
+				{
+					"nome": "Nahum",
+					"sigla": "Nahum",
+					"pagina": 1569
+				},
+				{
+					"nome": "Habakkuk",
+					"sigla": "Hab",
+					"pagina": 1579
+				},
+				{
+					"nome": "Zephaniah",
+					"sigla": "Zeph",
+					"pagina": 1589
+				},
+				{
+					"nome": "Haggai",
+					"sigla": "Hag",
+					"pagina": 1599
+				},
+				{
+					"nome": "Zechariah",
+					"sigla": "Zech",
+					"pagina": 1607
+				},
+				{
+					"nome": "Malachi",
+					"sigla": "Mal",
+					"pagina": 1629
+				},
+				{
+					"nome": "1 Maccabees",
+					"sigla": "1 Mac",
+					"pagina": 1639
+				},
+				{
+					"nome": "2 Maccabees",
+					"sigla": "2 Mac",
+					"pagina": 1681
+				},
+				{
+					"nome": "Matthew",
+					"sigla": "Mt",
+					"pagina": 1725
+				},
+				{
+					"nome": "Mark",
+					"sigla": "Mk",
+					"pagina": 1787
+				},
+				{
+					"nome": "Luke",
+					"sigla": "Lk",
+					"pagina": 1827
+				},
+				{
+					"nome": "John",
+					"sigla": "Jn",
+					"pagina": 1887
+				},
+				{
+					"nome": "Acts of the Apostles",
+					"sigla": "Acts",
+					"pagina": 1935
+				},
+				{
+					"nome": "Romans",
+					"sigla": "Rom",
+					"pagina": 1993
+				},
+				{
+					"nome": "1 Corinthians",
+					"sigla": "1 Cor",
+					"pagina": 2021
+				},
+				{
+					"nome": "2 Corinthians",
+					"sigla": "2 Cor",
+					"pagina": 2049
+				},
+				{
+					"nome": "Galatians",
+					"sigla": "Gal",
+					"pagina": 2069
+				},
+				{
+					"nome": "Ephesians",
+					"sigla": "Eph",
+					"pagina": 2083
+				},
+				{
+					"nome": "Philippians",
+					"sigla": "Phil",
+					"pagina": 2095
+				},
+				{
+					"nome": "Colossians",
+					"sigla": "Col",
+					"pagina": 2103
+				},
+				{
+					"nome": "1 Thessalonians",
+					"sigla": "1 Thess",
+					"pagina": 2113
+				},
+				{
+					"nome": "2 Thessalonians",
+					"sigla": "2 Thess",
+					"pagina": 2121
+				},
+				{
+					"nome": "1 Timothy",
+					"sigla": "1 Tim",
+					"pagina": 2127
+				},
+				{
+					"nome": "2 Timothy",
+					"sigla": "2 Tim",
+					"pagina": 2137
+				},
+				{
+					"nome": "Titus",
+					"sigla": "Tit",
+					"pagina": 2145
+				},
+				{
+					"nome": "Philemon",
+					"sigla": "Philem",
+					"pagina": 2151
+				},
+				{
+					"nome": "Hebrews",
+					"sigla": "Heb",
+					"pagina": 2157
+				},
+				{
+					"nome": "James",
+					"sigla": "Jas",
+					"pagina": 2187
+				},
+				{
+					"nome": "1 Peter",
+					"sigla": "1 Pet",
+					"pagina": 2199
+				},
+				{
+					"nome": "2 Peter",
+					"sigla": "2 Pet",
+					"pagina": 2211
+				},
+				{
+					"nome": "1 John",
+					"sigla": "1 Jn",
+					"pagina": 2219
+				},
+				{
+					"nome": "2 John",
+					"sigla": "2 Jn",
+					"pagina": 2229
+				},
+				{
+					"nome": "3 John",
+					"sigla": "3 Jn",
+					"pagina": 2233
+				},
+				{
+					"nome": "Jude",
+					"sigla": "Jude",
+					"pagina": 2237
+				},
+				{
+					"nome": "Revelation (Apocalypse)",
+					"sigla": "Rev",
+					"pagina": 2245
+				}
+			]
+		}
+	],
+	"citacaoGrupos": [
+		{
+			"nome": "Tradução",
+			"citacoes": [
+				{
+					"citacao": "Translated from the original tongues",
+					"referencia": "p. 3"
+				}
+			]
+		}
+	]
+}

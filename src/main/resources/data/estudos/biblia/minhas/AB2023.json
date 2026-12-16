@@ -1,0 +1,436 @@
+{
+	"codigo": "AB2023",
+	"nome": "A Bíblia",
+	"volumes": [
+		{
+			"editoras": [
+				"Paulinas"
+			],
+			"edicao": "1ª",
+			"publicacao": "2023",
+			"idiomas": [
+				"pt-br"
+			],
+			"isbn": "978-65-5808-213-2",
+			"formato": "fisico",
+			"primeiraEdicao": {
+				"publicacao": "2023",
+				"referencia": "p. 4"
+			},
+			"aprovacoes": [
+				{
+					"tipo": "Nihil obstat",
+					"nome": "Dom Pedro Carlos Cipollini",
+					"link": "https://www.catholic-hierarchy.org/bishop/bcipol.html",
+					"data": "2023-02-07",
+					"referencia": "p. 4"
+				},
+				{
+					"tipo": "Imprimatur",
+					"nome": "Dom Walmor Oliveira de Azevedo",
+					"link": "https://www.catholic-hierarchy.org/bishop/bolaz.html",
+					"data": "2023-02-17",
+					"referencia": "p. 4"
+				},
+				{
+					"tipo": "Imprimatur",
+					"nome": "Dom Joel Portella Amado",
+					"link": "https://www.catholic-hierarchy.org/bishop/bporama.html",
+					"data": "2023-02-17",
+					"referencia": "p. 4"
+				}
+			],
+			"livros": [
+				{
+					"nome": "Gênesis",
+					"sigla": "Gn",
+					"pagina": 15
+				},
+				{
+					"nome": "Êxodo",
+					"sigla": "Ex",
+					"pagina": 84
+				},
+				{
+					"nome": "Levítico",
+					"sigla": "Lv",
+					"pagina": 144
+				},
+				{
+					"nome": "Números",
+					"sigla": "Nm",
+					"pagina": 188
+				},
+				{
+					"nome": "Deuteronômio",
+					"sigla": "Dt",
+					"pagina": 249
+				},
+				{
+					"nome": "Josué",
+					"sigla": "Js",
+					"pagina": 296
+				},
+				{
+					"nome": "Juízes",
+					"sigla": "Jz",
+					"pagina": 331
+				},
+				{
+					"nome": "Rute",
+					"sigla": "Rt",
+					"pagina": 364
+				},
+				{
+					"nome": "1 Samuel",
+					"sigla": "1Sm",
+					"pagina": 371
+				},
+				{
+					"nome": "2 Samuel",
+					"sigla": "2Sm",
+					"pagina": 411
+				},
+				{
+					"nome": "1 Reis",
+					"sigla": "1Rs",
+					"pagina": 445
+				},
+				{
+					"nome": "2 Reis",
+					"sigla": "2Rs",
+					"pagina": 491
+				},
+				{
+					"nome": "1 Crônicas",
+					"sigla": "1Cr",
+					"pagina": 529
+				},
+				{
+					"nome": "2 Crônicas",
+					"sigla": "2Cr",
+					"pagina": 568
+				},
+				{
+					"nome": "Esdras",
+					"sigla": "Esd",
+					"pagina": 617
+				},
+				{
+					"nome": "Neemias",
+					"sigla": "Ne",
+					"pagina": 633
+				},
+				{
+					"nome": "Tobias",
+					"sigla": "Tb",
+					"pagina": 654
+				},
+				{
+					"nome": "Judite",
+					"sigla": "Jt",
+					"pagina": 673
+				},
+				{
+					"nome": "Ester",
+					"sigla": "Est",
+					"pagina": 695
+				},
+				{
+					"nome": "1 Macabeus",
+					"sigla": "1Mc",
+					"pagina": 712
+				},
+				{
+					"nome": "2 Macabeus",
+					"sigla": "2Mc",
+					"pagina": 752
+				},
+				{
+					"nome": "Jó",
+					"sigla": "Jó",
+					"pagina": 782
+				},
+				{
+					"nome": "Salmos",
+					"sigla": "Sl",
+					"pagina": 828
+				},
+				{
+					"nome": "Provérbios",
+					"sigla": "Pr",
+					"pagina": 986
+				},
+				{
+					"nome": "Eclesiastes (Coélet)",
+					"sigla": "Ecl",
+					"pagina": 1028
+				},
+				{
+					"nome": "Cântico dos Cânticos",
+					"sigla": "Ct",
+					"pagina": 1042
+				},
+				{
+					"nome": "Sabedoria",
+					"sigla": "Sb",
+					"pagina": 1051
+				},
+				{
+					"nome": "Eclesiástico (Sirácida)",
+					"sigla": "Eclo",
+					"pagina": 1081
+				},
+				{
+					"nome": "Isaías",
+					"sigla": "Is",
+					"pagina": 1150
+				},
+				{
+					"nome": "Jeremias",
+					"sigla": "Jr",
+					"pagina": 1240
+				},
+				{
+					"nome": "Lamentações",
+					"sigla": "Lm",
+					"pagina": 1328
+				},
+				{
+					"nome": "Baruc",
+					"sigla": "Br",
+					"pagina": 1340
+				},
+				{
+					"nome": "Ezequiel",
+					"sigla": "Ez",
+					"pagina": 1352
+				},
+				{
+					"nome": "Daniel",
+					"sigla": "Dn",
+					"pagina": 1416
+				},
+				{
+					"nome": "Oseias",
+					"sigla": "Os",
+					"pagina": 1445
+				},
+				{
+					"nome": "Joel",
+					"sigla": "Jl",
+					"pagina": 1459
+				},
+				{
+					"nome": "Amós",
+					"sigla": "Am",
+					"pagina": 1466
+				},
+				{
+					"nome": "Abdias",
+					"sigla": "Ab",
+					"pagina": 1478
+				},
+				{
+					"nome": "Jonas",
+					"sigla": "Jn",
+					"pagina": 1482
+				},
+				{
+					"nome": "Miqueias",
+					"sigla": "Mq",
+					"pagina": 1486
+				},
+				{
+					"nome": "Naum",
+					"sigla": "Na",
+					"pagina": 1495
+				},
+				{
+					"nome": "Habacuc",
+					"sigla": "Hab",
+					"pagina": 1500
+				},
+				{
+					"nome": "Sofonias",
+					"sigla": "Sf",
+					"pagina": 1507
+				},
+				{
+					"nome": "Ageu",
+					"sigla": "Ag",
+					"pagina": 1513
+				},
+				{
+					"nome": "Zacarias",
+					"sigla": "Zc",
+					"pagina": 1517
+				},
+				{
+					"nome": "Malaquias",
+					"sigla": "Ml",
+					"pagina": 1530
+				},
+				{
+					"nome": "Mateus",
+					"sigla": "Mt",
+					"pagina": 1539
+				},
+				{
+					"nome": "Marcos",
+					"sigla": "Mc",
+					"pagina": 1596
+				},
+				{
+					"nome": "Lucas",
+					"sigla": "Lc",
+					"pagina": 1628
+				},
+				{
+					"nome": "João",
+					"sigla": "Jo",
+					"pagina": 1686
+				},
+				{
+					"nome": "Atos dos Apóstolos",
+					"sigla": "At",
+					"pagina": 1733
+				},
+				{
+					"nome": "Romanos",
+					"sigla": "Rm",
+					"pagina": 1782
+				},
+				{
+					"nome": "1 Coríntios",
+					"sigla": "1Cor",
+					"pagina": 1803
+				},
+				{
+					"nome": "2 Coríntios",
+					"sigla": "2Cor",
+					"pagina": 1823
+				},
+				{
+					"nome": "Gálatas",
+					"sigla": "Gl",
+					"pagina": 1838
+				},
+				{
+					"nome": "Efésios",
+					"sigla": "Ef",
+					"pagina": 1847
+				},
+				{
+					"nome": "Filipenses",
+					"sigla": "Fl",
+					"pagina": 1855
+				},
+				{
+					"nome": "Colossenses",
+					"sigla": "Cl",
+					"pagina": 1861
+				},
+				{
+					"nome": "1 Tessalonicenses",
+					"sigla": "1Ts",
+					"pagina": 1867
+				},
+				{
+					"nome": "2 Tessalonicenses",
+					"sigla": "2Ts",
+					"pagina": 1873
+				},
+				{
+					"nome": "1 Timóteo",
+					"sigla": "1Tm",
+					"pagina": 1877
+				},
+				{
+					"nome": "2 Timóteo",
+					"sigla": "2Tm",
+					"pagina": 1884
+				},
+				{
+					"nome": "Tito",
+					"sigla": "Tt",
+					"pagina": 1889
+				},
+				{
+					"nome": "Filêmon",
+					"sigla": "Fm",
+					"pagina": 1893
+				},
+				{
+					"nome": "Hebreus",
+					"sigla": "Hb",
+					"pagina": 1895
+				},
+				{
+					"nome": "Tiago",
+					"sigla": "Tg",
+					"pagina": 1910
+				},
+				{
+					"nome": "1 Pedro",
+					"sigla": "1Pd",
+					"pagina": 1916
+				},
+				{
+					"nome": "2 Pedro",
+					"sigla": "2Pd",
+					"pagina": 1923
+				},
+				{
+					"nome": "1 João",
+					"sigla": "1Jo",
+					"pagina": 1928
+				},
+				{
+					"nome": "2 João",
+					"sigla": "2Jo",
+					"pagina": 1935
+				},
+				{
+					"nome": "3 João",
+					"sigla": "3Jo",
+					"pagina": 1937
+				},
+				{
+					"nome": "Judas",
+					"sigla": "Jd",
+					"pagina": 1938
+				},
+				{
+					"nome": "Apocalipse",
+					"sigla": "Ap",
+					"pagina": 1941
+				}
+			]
+		}
+	],
+	"citacaoGrupos": [
+		{
+			"nome": "Tradução",
+			"citacoes": [
+				{
+					"citacao": "A tradução de A Bíblia, feita diretamente do hebraico, aramaico e grego, [...].",
+					"referencia": "p. 5"
+				},
+				{
+					"citacao": "Nesta Bíblia, os livros não pertencentes à Bíblia Hebraica (Tb, Jt, 1Mc, 2Mc, Sb, Eclo, Br) foram traduzidos do grego.",
+					"referencia": "p. 14"
+				}
+			]
+		},
+		{
+			"nome": "Numeração",
+			"citacoes": [
+				{
+					"citacao": "As divisões de capítulos são atribuídas ao arcebispo Estêvão Langton (século XIII), enquanto os versículos procedem do editor Robert Estienne (1551).",
+					"referencia": "p. 7"
+				}
+			]
+		}
+	]
+}

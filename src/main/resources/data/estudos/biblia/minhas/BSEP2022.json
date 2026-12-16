@@ -1,0 +1,408 @@
+{
+	"codigo": "BSEP2022",
+	"nome": "Bíblia Sagrada Edição Pastoral",
+	"volumes": [
+		{
+			"editoras": [
+				"Paulus"
+			],
+			"publicacao": "2022",
+			"idiomas": [
+				"pt-br"
+			],
+			"isbn": "978-85-349-1257-0",
+			"formato": "fisico",
+			"primeiraEdicao": {
+				"publicacao": "1990",
+				"referencia": "pp. 2; 4"
+			},
+			"aprovacoes": [
+				{
+					"tipo": "Imprimatur",
+					"nome": "Luciano Mendes de Almeida",
+					"link": "https://www.catholic-hierarchy.org/bishop/bmenalm.html",
+					"data": "1991-11-26",
+					"referencia": "p. 4"
+				}
+			],
+			"livros": [
+				{
+					"nome": "Gênesis",
+					"sigla": "Gn",
+					"pagina": 14
+				},
+				{
+					"nome": "Êxodo",
+					"sigla": "Ex",
+					"pagina": 66
+				},
+				{
+					"nome": "Levítico",
+					"sigla": "Lv",
+					"pagina": 110
+				},
+				{
+					"nome": "Números",
+					"sigla": "Nm",
+					"pagina": 142
+				},
+				{
+					"nome": "Deuteronômio",
+					"sigla": "Dt",
+					"pagina": 185
+				},
+				{
+					"nome": "Josué",
+					"sigla": "Js",
+					"pagina": 231
+				},
+				{
+					"nome": "Juízes",
+					"sigla": "Jz",
+					"pagina": 256
+				},
+				{
+					"nome": "Rute",
+					"sigla": "Rt",
+					"pagina": 282
+				},
+				{
+					"nome": "1º Samuel",
+					"sigla": "1Sm",
+					"pagina": 288
+				},
+				{
+					"nome": "2º Samuel",
+					"sigla": "2Sm",
+					"pagina": 319
+				},
+				{
+					"nome": "1º Reis",
+					"sigla": "1Rs",
+					"pagina": 347
+				},
+				{
+					"nome": "2º Reis",
+					"sigla": "2Rs",
+					"pagina": 380
+				},
+				{
+					"nome": "1º Crônicas",
+					"sigla": "1Cr",
+					"pagina": 413
+				},
+				{
+					"nome": "2º Crônicas",
+					"sigla": "2Cr",
+					"pagina": 440
+				},
+				{
+					"nome": "Esdras",
+					"sigla": "Esd",
+					"pagina": 475
+				},
+				{
+					"nome": "Neemias",
+					"sigla": "Ne",
+					"pagina": 485
+				},
+				{
+					"nome": "Tobias",
+					"sigla": "Tb",
+					"pagina": 502
+				},
+				{
+					"nome": "Judite",
+					"sigla": "Jt",
+					"pagina": 517
+				},
+				{
+					"nome": "Ester",
+					"sigla": "Est",
+					"pagina": 532
+				},
+				{
+					"nome": "1º Macabeus",
+					"sigla": "1Mc",
+					"pagina": 546
+				},
+				{
+					"nome": "2º Macabeus",
+					"sigla": "2Mc",
+					"pagina": 579
+				},
+				{
+					"nome": "Jó",
+					"sigla": "Jó",
+					"pagina": 606
+				},
+				{
+					"nome": "Salmos",
+					"sigla": "Sl",
+					"pagina": 637
+				},
+				{
+					"nome": "Provérbios",
+					"sigla": "Pr",
+					"pagina": 793
+				},
+				{
+					"nome": "Eclesiastes (Coélet)",
+					"sigla": "Ecl",
+					"pagina": 817
+				},
+				{
+					"nome": "Cântico dos Cânticos",
+					"sigla": "Ct",
+					"pagina": 827
+				},
+				{
+					"nome": "Sabedoria",
+					"sigla": "Sb",
+					"pagina": 839
+				},
+				{
+					"nome": "Eclesiástico (Sirácida)",
+					"sigla": "Eclo",
+					"pagina": 856
+				},
+				{
+					"nome": "Isaías",
+					"sigla": "Is",
+					"pagina": 900
+				},
+				{
+					"nome": "Jeremias",
+					"sigla": "Jr",
+					"pagina": 961
+				},
+				{
+					"nome": "Lamentações",
+					"sigla": "Lm",
+					"pagina": 1018
+				},
+				{
+					"nome": "Baruc",
+					"sigla": "Br",
+					"pagina": 1026
+				},
+				{
+					"nome": "Ezequiel",
+					"sigla": "Ez",
+					"pagina": 1034
+				},
+				{
+					"nome": "Daniel",
+					"sigla": "Dn",
+					"pagina": 1087
+				},
+				{
+					"nome": "Oseias",
+					"sigla": "Os",
+					"pagina": 1109
+				},
+				{
+					"nome": "Joel",
+					"sigla": "Jl",
+					"pagina": 1119
+				},
+				{
+					"nome": "Amós",
+					"sigla": "Am",
+					"pagina": 1123
+				},
+				{
+					"nome": "Abdias",
+					"sigla": "Ab",
+					"pagina": 1132
+				},
+				{
+					"nome": "Jonas",
+					"sigla": "Jn",
+					"pagina": 1134
+				},
+				{
+					"nome": "Miqueias",
+					"sigla": "Mq",
+					"pagina": 1137
+				},
+				{
+					"nome": "Naum",
+					"sigla": "Na",
+					"pagina": 1144
+				},
+				{
+					"nome": "Habacuc",
+					"sigla": "Hab",
+					"pagina": 1147
+				},
+				{
+					"nome": "Sofonias",
+					"sigla": "Sf",
+					"pagina": 1151
+				},
+				{
+					"nome": "Ageu",
+					"sigla": "Ag",
+					"pagina": 1155
+				},
+				{
+					"nome": "Zacarias",
+					"sigla": "Zc",
+					"pagina": 1158
+				},
+				{
+					"nome": "Malaquias",
+					"sigla": "Ml",
+					"pagina": 1169
+				},
+				{
+					"nome": "Mateus",
+					"sigla": "Mt",
+					"pagina": 1181
+				},
+				{
+					"nome": "Marcos",
+					"sigla": "Mc",
+					"pagina": 1222
+				},
+				{
+					"nome": "Lucas",
+					"sigla": "Lc",
+					"pagina": 1249
+				},
+				{
+					"nome": "João",
+					"sigla": "Jo",
+					"pagina": 1291
+				},
+				{
+					"nome": "Atos dos Apóstolos",
+					"sigla": "At",
+					"pagina": 1325
+				},
+				{
+					"nome": "Romanos",
+					"sigla": "Rm",
+					"pagina": 1375
+				},
+				{
+					"nome": "1ª Coríntios",
+					"sigla": "1Cor",
+					"pagina": 1394
+				},
+				{
+					"nome": "2ª Coríntios",
+					"sigla": "2Cor",
+					"pagina": 1411
+				},
+				{
+					"nome": "Gálatas",
+					"sigla": "Gl",
+					"pagina": 1425
+				},
+				{
+					"nome": "Efésios",
+					"sigla": "Ef",
+					"pagina": 1432
+				},
+				{
+					"nome": "Filipenses",
+					"sigla": "Fl",
+					"pagina": 1440
+				},
+				{
+					"nome": "Colossenses",
+					"sigla": "Cl",
+					"pagina": 1446
+				},
+				{
+					"nome": "1ª Tessalonicenses",
+					"sigla": "1Ts",
+					"pagina": 1451
+				},
+				{
+					"nome": "2ª Tessalonicenses",
+					"sigla": "2Ts",
+					"pagina": 1456
+				},
+				{
+					"nome": "1ª Timóteo",
+					"sigla": "1Tm",
+					"pagina": 1459
+				},
+				{
+					"nome": "2ª Timóteo",
+					"sigla": "2Tm",
+					"pagina": 1465
+				},
+				{
+					"nome": "Tito",
+					"sigla": "Tt",
+					"pagina": 1469
+				},
+				{
+					"nome": "Filêmon",
+					"sigla": "Fm",
+					"pagina": 1472
+				},
+				{
+					"nome": "Hebreus",
+					"sigla": "Hb",
+					"pagina": 1475
+				},
+				{
+					"nome": "Tiago",
+					"sigla": "Tg",
+					"pagina": 1489
+				},
+				{
+					"nome": "1ª Pedro",
+					"sigla": "1Pd",
+					"pagina": 1495
+				},
+				{
+					"nome": "2ª Pedro",
+					"sigla": "2Pd",
+					"pagina": 1502
+				},
+				{
+					"nome": "1ª João",
+					"sigla": "1Jo",
+					"pagina": 1506
+				},
+				{
+					"nome": "2ª João",
+					"sigla": "2Jo",
+					"pagina": 1512
+				},
+				{
+					"nome": "3ª João",
+					"sigla": "3Jo",
+					"pagina": 1513
+				},
+				{
+					"nome": "Judas",
+					"sigla": "Jd",
+					"pagina": 1514
+				},
+				{
+					"nome": "Apocalipse",
+					"sigla": "Ap",
+					"pagina": 1517
+				}
+			]
+		}
+	],
+	"citacaoGrupos": [
+		{
+			"nome": "Tradução",
+			"citacoes": [
+				{
+					"citacao": "Conservando a fidelidade aos textos originais, [...]",
+					"referencia": "p. 5"
+				}
+			]
+		}
+	]
+}

@@ -94,6 +94,7 @@ public class CustomErrorController implements ErrorController {
 
     @GetMapping("/error")
     public String handleError(HttpServletRequest request, Model model) {
+        // TODO Não parece estar caindo aqui nunca; sempre cai no BauExceptionHandler
         model.addAttribute("statusCode", request.getAttribute(RequestDispatcher.ERROR_STATUS_CODE));
         ServletWebRequest webRequest = new ServletWebRequest(request);
         if (this.errorAttributes != null) {

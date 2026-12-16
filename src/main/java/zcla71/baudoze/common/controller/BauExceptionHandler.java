@@ -16,7 +16,7 @@ import zcla71.utils.Utils;
 
 @ControllerAdvice
 public class BauExceptionHandler {
-@ExceptionHandler(NoSuchElementException.class)
+    @ExceptionHandler(NoSuchElementException.class)
     public String handleNotFound(NoSuchElementException ex, HttpServletResponse response) throws IOException {
         response.setStatus(HttpStatus.NOT_FOUND.value());
         return "/_erro/404";

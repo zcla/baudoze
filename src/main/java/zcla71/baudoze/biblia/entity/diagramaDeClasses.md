@@ -31,6 +31,15 @@ classDiagram
         +String texto
     }
 
+    class NovaVulgata {
+        +Long id
+        +String livro
+        +String capitulo
+        +String versiculo
+        +String texto
+        +String fonte
+    }
+
     Biblia "0..1" --> "0..*" Livro : biblia / livros
     Livro "0..1" --> "0..*" Capitulo : livro / capitulos
     Capitulo "0..1" --> "0..*" Versiculo : capitulo / versiculos

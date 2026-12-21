@@ -192,6 +192,9 @@
 * get.bible Links para vários downloads de bíblias
   * https://get.bible/blog/post/how-to-access-the-bible-via-api-or-download-the-bible-as-data
 
+* fsspx.org
+  * `html` [la] https://scriptura.fsspx.org/la/vulgata Biblia Sacra juxta Vulgatam Clementinam 1592 (ed. 2005)
+
 ## Catecismo
 
 * http://www.clerus.org/bibliaclerusonline/pt/on.htm

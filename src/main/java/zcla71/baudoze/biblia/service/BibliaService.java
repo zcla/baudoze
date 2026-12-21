@@ -1,5 +1,8 @@
 package zcla71.baudoze.biblia.service;
 
+import java.util.List;
+import java.util.Objects;
+
 import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Service;
 
@@ -8,17 +11,20 @@ import lombok.RequiredArgsConstructor;
 import zcla71.baudoze.biblia.entity.Biblia;
 import zcla71.baudoze.biblia.entity.Capitulo;
 import zcla71.baudoze.biblia.entity.Livro;
+import zcla71.baudoze.biblia.entity.NovaVulgata;
 import zcla71.baudoze.biblia.repository.BibliaRepository;
 import zcla71.baudoze.biblia.repository.CapituloRepository;
 import zcla71.baudoze.biblia.repository.LivroRepository;
+import zcla71.baudoze.biblia.repository.NovaVulgataRepository;
 
 @RequiredArgsConstructor
 @Service
 public class BibliaService {
+	final private BibliaRepository bibliaRepository;
+	final private NovaVulgataRepository novaVulgataRepository;
+
 	// Biblia
 
-	final private BibliaRepository bibliaRepository;
-	
 	@Transactional
 	public void incluir(@NonNull Biblia biblia) {
 		this.bibliaRepository.save(biblia);
@@ -46,5 +52,15 @@ public class BibliaService {
 
 	public Capitulo buscaCapituloPorId(@NonNull Long id) {
 		return this.capituloRepository.findById(id).orElse(null);
+	}
+
+	// Nova Vulgata
+
+	public List<NovaVulgata> buscaNovaVulgata() {
+		return this.novaVulgataRepository.findAll();
+	}
+
+	public void incluir(NovaVulgata novaVulgata) {
+		this.novaVulgataRepository.save(Objects.requireNonNull(novaVulgata));
 	}
 }

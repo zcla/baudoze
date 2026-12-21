@@ -21,6 +21,7 @@ import zcla71.baudoze.BauDoZeProperties.PropBiblia.PropImportacao.PropHtmlImport
 import zcla71.baudoze.biblia.entity.Biblia;
 import zcla71.baudoze.biblia.entity.Capitulo;
 import zcla71.baudoze.biblia.entity.Livro;
+import zcla71.baudoze.biblia.entity.NovaVulgata;
 import zcla71.baudoze.biblia.entity.Versiculo;
 import zcla71.baudoze.biblia.service.BibliaService;
 
@@ -1553,10 +1554,36 @@ Apocalypsis Ioannis (Ap)
 
 		montaEstrutura();
 
+		Biblia biblia = null;
+
 		if (this.bibliaService.buscaBibliaPorCodigo(phi.getCodigo()) == null) {
-			Biblia biblia = fromHtml(phi);
+			if (biblia == null) {
+				biblia = fromHtml(phi);
+			}
 			if (biblia != null) {
 				this.bibliaService.incluir(biblia);
+			}
+		}
+
+		List<NovaVulgata> bibliaNovaVulgata = this.bibliaService.buscaNovaVulgata();
+		if ((bibliaNovaVulgata == null) || (bibliaNovaVulgata.isEmpty())) {
+			if (biblia == null) {
+				biblia = fromHtml(phi);
+			}
+			if (biblia != null) {
+				for (Livro livro : biblia.getLivros()) {
+					for (Capitulo capitulo : livro.getCapitulos()) {
+						for (Versiculo versiculo : capitulo.getVersiculos()) {
+							NovaVulgata novaVulgata = new NovaVulgata();
+							novaVulgata.setLivro(livro.getSigla());
+							novaVulgata.setCapitulo(capitulo.getNumero());
+							novaVulgata.setVersiculo(versiculo.getNumero());
+							novaVulgata.setTexto(versiculo.getTexto());
+							novaVulgata.setFonte(phi.getCodigo());
+							this.bibliaService.incluir(novaVulgata);
+						}
+					}
+				}
 			}
 		}
 	}

@@ -16,7 +16,18 @@ CREATE TABLE IF NOT EXISTS auth_user (
 
 --------- biblia ---------
 
--- Bíblias "genéricas"
+-- Nova Vulgata
+CREATE TABLE IF NOT EXISTS nova_vulgata (
+	id INTEGER PRIMARY KEY,
+	livro TEXT NOT NULL,
+	capitulo TEXT NOT NULL,
+	versiculo TEXT NOT NULL,
+	texto TEXT NOT NULL,
+	fonte TEXT NOT NULL,
+    UNIQUE (livro, capitulo, versiculo)
+);
+
+-- Outras Bíblias
 CREATE TABLE IF NOT EXISTS biblia (
 	id INTEGER PRIMARY KEY,
 	codigo TEXT NOT NULL, -- necessário para a importação
@@ -48,18 +59,7 @@ CREATE TABLE IF NOT EXISTS versiculo (
 	FOREIGN KEY (capitulo_id) REFERENCES capitulo(id)
 );
 
--- Nova Vulgata
-CREATE TABLE IF NOT EXISTS nova_vulgata (
-	id INTEGER PRIMARY KEY,
-	livro TEXT NOT NULL,
-	capitulo TEXT NOT NULL,
-	versiculo TEXT NOT NULL,
-	texto TEXT NOT NULL,
-	fonte TEXT NOT NULL,
-    UNIQUE (livro, capitulo, versiculo)
-);
-
--- TODO Mapeamento Bíblias "genéricas" -> Nova Vulgata
+-- TODO Mapeamento outras Bíblias -> Nova Vulgata
 -- CREATE TABLE IF NOT EXISTS versiculo_nova_vulgata (
 -- 	id INTEGER PRIMARY KEY,
 -- 	versiculo_id INTEGER,

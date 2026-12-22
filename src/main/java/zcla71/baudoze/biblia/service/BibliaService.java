@@ -11,6 +11,7 @@ import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import zcla71.baudoze.biblia.dto.nv.NvCapitulo;
 import zcla71.baudoze.biblia.dto.nv.NvLivro;
+import zcla71.baudoze.biblia.dto.nv.NvVersiculo;
 import zcla71.baudoze.biblia.entity.Biblia;
 import zcla71.baudoze.biblia.entity.Capitulo;
 import zcla71.baudoze.biblia.entity.Livro;
@@ -85,6 +86,12 @@ public class BibliaService {
 		}
 
 		return result;
+	}
+
+	public List<NvVersiculo> buscaNovaVulgata(String livro, String capitulo) {
+		return this.novaVulgataRepository.findByLivroAndCapituloOrderByIdAsc(livro, capitulo).stream()
+				.map(nv -> new NvVersiculo(nv))
+				.toList();
 	}
 
 	public void incluir(NovaVulgata novaVulgata) {

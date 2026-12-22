@@ -8,10 +8,13 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.servlet.ModelAndView;
 
 import lombok.RequiredArgsConstructor;
 import zcla71.baudoze.biblia.dto.nv.NvLivro;
+import zcla71.baudoze.biblia.dto.nv.NvVersiculo;
 import zcla71.baudoze.biblia.entity.Capitulo;
 import zcla71.baudoze.biblia.entity.Livro;
 import zcla71.baudoze.biblia.service.BibliaListaService;
@@ -44,6 +47,14 @@ public class BibliaController extends BauBaseController {
 			"nv", nv
 		));
 		return result;
+	}
+
+	@ResponseBody
+	@GetMapping("/nv/texto")
+	public List<NvVersiculo> novaVulgataTexto(
+			@RequestParam String livro,
+			@RequestParam(required = false, defaultValue = "") String capitulo) {
+		return bibliaService.buscaNovaVulgata(livro, capitulo);
 	}
 
 	@GetMapping("/{idBiblia}")

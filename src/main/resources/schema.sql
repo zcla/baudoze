@@ -23,8 +23,9 @@ CREATE TABLE IF NOT EXISTS nova_vulgata (
 	capitulo TEXT NOT NULL,
 	versiculo TEXT NOT NULL,
 	texto TEXT NOT NULL,
-	fonte TEXT NOT NULL,
-    UNIQUE (livro, capitulo, versiculo)
+	ordem INTEGER NOT NULL,
+    UNIQUE (livro, capitulo, versiculo),
+	UNIQUE (ordem)
 );
 
 -- Outras Bíblias

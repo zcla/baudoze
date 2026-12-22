@@ -27,5 +27,5 @@ public class NovaVulgata {
 
 	private String texto;
 
-	private String fonte;
+	private Long ordem;
 }

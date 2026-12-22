@@ -41,13 +41,45 @@
 							</h2>
 							<div th:id="|livro${livro.sigla}|" class="accordion-collapse collapse">
 								<div class="accordion-body p-2 text-center">
-									<button type="button" class="btn btn-primary btn-sm m-1 p-1" th:each="livro : ${livro.capitulos}" th:text="${livro.numeroDisplay}"></button>
+									<button type="button" class="btn btn-primary btn-sm m-1 p-1" th:each="capitulo : ${livro.capitulos}" th:data-livro="${livro.sigla}" th:data-capitulo="${capitulo.numero}" th:text="${capitulo.numeroDisplay}"></button>
 								</div>
 							</div>
 						</div>
 					</div>
 				</div>
+				<div id="texto" class="col-11"></div>
 			</div>
+			<script>
+				$(function() {
+					$('.accordion-body button[data-livro]').on('click', async function() {
+						const texto = $('#texto');
+						const params = new URLSearchParams({
+							livro: this.dataset.livro,
+							capitulo: this.dataset.capitulo
+						});
+
+						try {
+							const response = await fetch(`/biblias/nv/texto?${params}`);
+							if (!response.ok) {
+								throw new Error(`HTTP ${response.status}`);
+							}
+							const versiculos = await response.json();
+							texto.empty();
+							versiculos.forEach(versiculo => {
+								$('<p>').addClass('mb-2')
+									.append($('<strong>').text(`${versiculo.numero} `))
+									.append(document.createTextNode(versiculo.texto))
+									.appendTo(texto);
+							});
+						} catch (error) {
+							console.error('Erro ao carregar capítulo da Nova Vulgata.', error);
+							texto.empty().append(
+								$('<p>').addClass('text-danger').text('Não foi possível carregar este capítulo.')
+							);
+						}
+					});
+				});
+			</script>
 		</div>
 	</body>
 </html>

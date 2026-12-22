@@ -1566,6 +1566,7 @@ Apocalypsis Ioannis (Ap)
 		}
 
 		List<NovaVulgata> bibliaNovaVulgata = this.bibliaService.listaNovaVulgata();
+		Long ordem = 0L;
 		if ((bibliaNovaVulgata == null) || (bibliaNovaVulgata.isEmpty())) {
 			if (biblia == null) {
 				biblia = fromHtml(phi);
@@ -1579,7 +1580,7 @@ Apocalypsis Ioannis (Ap)
 							novaVulgata.setCapitulo(capitulo.getNumero());
 							novaVulgata.setVersiculo(versiculo.getNumero());
 							novaVulgata.setTexto(versiculo.getTexto());
-							novaVulgata.setFonte(phi.getCodigo());
+							novaVulgata.setOrdem(++ordem);
 							this.bibliaService.incluir(novaVulgata);
 						}
 					}

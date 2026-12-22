@@ -3,7 +3,7 @@
 		xmlns:th="http://www.thymeleaf.org"
 		xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
 		layout:decorate="~{_layouts/base}"
-		th:with="htmlTitle='Bíblias'">
+		th:with="htmlTitle=${data.livro.nome} + ' (' + ${data.livro.sigla} + ')'">
 	<head>
 		<title th:text="${htmlTitle}"></title>
 	</head>
@@ -12,47 +12,42 @@
 			<nav>
 				<ol class="breadcrumb">
 					<li th:replace="~{_fragments :: breadcrumb_index()}"></li>
-					<li th:replace="~{biblia/_fragments :: breadcrumb_index(active=true)}"></li>
+					<li th:replace="~{biblias/_fragments :: breadcrumb_index()}"></li>
+					<li th:replace="~{biblias/_fragments :: breadcrumb_biblias(id=${data.biblia.id}, nome=${data.biblia.nome})}"></li>
+					<li th:replace="~{biblias/_fragments :: breadcrumb_livro(id=${data.livro.id}, nome=${htmlTitle}, active=true)}"></li>
 				</ol>
 			</nav>
 			<h1>
 				<span>
-					<img src="/img/biblia-32.png">
 					<span th:text="${htmlTitle}"></span>
 				</span>
 				<div id="toolbar" class="btn-toolbar float-end d-print-none">
 				</div>
 			</h1>
-			<th:block th:if="${#lists.isEmpty(data.biblias)}">
-				<p>Não há Bíblias cadastradas.</p>
+			<th:block th:if="${#lists.isEmpty(data.capitulos)}">
+				<p>Não há capítulos cadastrados.</p>
 			</th:block>
-			<th:block th:if="${!#lists.isEmpty(data.biblias)}">
+			<th:block th:if="${!#lists.isEmpty(data.capitulos)}">
 				<div id="crudLista" class="mb-3">
 					<table class="table table-sm table-hover">
 						<thead>
 							<tr id="selectTitle">
-								<th>Nome</th>
-								<th>Livros</th>
-								<th>Fonte</th>
+								<th>Capítulo</th>
+								<th>Versículos</th>
 								<th class="botoes d-print-none">
 								</th>
 							</tr>
 						</thead>
 						<tbody>
-							<tr th:each="biblia : ${data.biblias}">
+							<tr th:each="capitulo : ${data.capitulos}">
 								<td>
-									<span th:class="${'fi fi-' + biblia.bandeira}" th:title="${biblia.idioma}"></span>
-									<a th:href="@{'/biblia/' + ${biblia.id}}" th:text="${biblia.nome}"></a>
+									<a th:href="@{'/biblias/livro/capitulo/' + ${capitulo.id}}" th:text="'Capítulo ' + ${capitulo.numero}"></a>
 								</td>
-								<td th:text="${biblia.livros}" class="text-end"></td>
-								<td>
-									<a th:href="${biblia.fonte}" th:text="${biblia.fonteDominio}" target="_blank"></a>
-								</td>
+								<td th:text="${capitulo.versiculos}" class="text-end"></td>
 								<td class="botoes d-print-none">
 									<div class="btn-group" role="group">
 									</div>
 								</td>
-								<!-- TODO Opção de download de um JSON -->
 							</tr>
 						</tbody>
 					</table>

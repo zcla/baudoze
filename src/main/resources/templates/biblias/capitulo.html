@@ -3,7 +3,7 @@
 		xmlns:th="http://www.thymeleaf.org"
 		xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
 		layout:decorate="~{_layouts/base}"
-		th:with="htmlTitle=${data.biblia.nome}">
+		th:with="htmlTitle=${data.livro.sigla} + ' ' + ${data.capitulo.numero}">
 	<head>
 		<title th:text="${htmlTitle}"></title>
 	</head>
@@ -12,40 +12,37 @@
 			<nav>
 				<ol class="breadcrumb">
 					<li th:replace="~{_fragments :: breadcrumb_index()}"></li>
-					<li th:replace="~{biblia/_fragments :: breadcrumb_index()}"></li>
-					<li th:replace="~{biblia/_fragments :: breadcrumb_biblia(id=${data.biblia.id}, nome=${htmlTitle}, active=true)}"></li>
+					<li th:replace="~{biblias/_fragments :: breadcrumb_index()}"></li>
+					<li th:replace="~{biblias/_fragments :: breadcrumb_biblias(id=${data.biblia.id}, nome=${data.biblia.nome})}"></li>
+					<li th:replace="~{biblias/_fragments :: breadcrumb_livro(id=${data.livro.id}, nome=${data.livro.nome} + ' (' + ${data.livro.sigla} + ')')}"></li>
+					<li th:replace="~{biblias/_fragments :: breadcrumb_capitulo(id=${data.capitulo.id}, nome=${htmlTitle}, active=true)}"></li>
 				</ol>
 			</nav>
 			<h1>
 				<span>
-					<span th:class="${'fi fi-' + data.biblia.bandeira}" th:title="${data.biblia.idioma}" style="font-size: 1.75rem;"></span>
 					<span th:text="${htmlTitle}"></span>
 				</span>
 				<div id="toolbar" class="btn-toolbar float-end d-print-none">
 				</div>
 			</h1>
-			<th:block th:if="${#lists.isEmpty(data.livros)}">
-				<p>Não há livros cadastrados.</p>
+			<th:block th:if="${#lists.isEmpty(data.versiculos)}">
+				<p>Não há versículos cadastrados.</p>
 			</th:block>
-			<th:block th:if="${!#lists.isEmpty(data.livros)}">
+			<th:block th:if="${!#lists.isEmpty(data.versiculos)}">
 				<div id="crudLista" class="mb-3">
 					<table class="table table-sm table-hover">
 						<thead>
 							<tr id="selectTitle">
-								<th>Sigla</th>
-								<th>Livro</th>
-								<th>Capítulos</th>
+								<th>Versículo</th>
+								<th>Texto</th>
 								<th class="botoes d-print-none">
 								</th>
 							</tr>
 						</thead>
 						<tbody>
-							<tr th:each="livro : ${data.livros}">
-								<td th:text="${livro.sigla}"></td>
-								<td>
-									<a th:href="@{'/biblia/livro/' + ${livro.id}}" th:text="${livro.nome}"></a>
-								</td>
-								<td th:text="${livro.capitulos}" class="text-end"></td>
+							<tr th:each="versiculo : ${data.versiculos}">
+								<td th:text="${versiculo.numero}"></td>
+								<td th:text="${versiculo.texto}"></td>
 								<td class="botoes d-print-none">
 									<div class="btn-group" role="group">
 									</div>

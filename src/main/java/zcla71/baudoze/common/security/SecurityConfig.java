@@ -25,7 +25,7 @@ public class SecurityConfig {
 				.requestMatchers("/_erro/**").permitAll()
 				.requestMatchers("/error/**").permitAll()
 				// Bíblia
-				.requestMatchers("/biblia/**").permitAll()
+				.requestMatchers("/biblias/**").permitAll()
 				// Estudos
 				.requestMatchers("/estudos/**").permitAll()
 				// Download dos dados públicos

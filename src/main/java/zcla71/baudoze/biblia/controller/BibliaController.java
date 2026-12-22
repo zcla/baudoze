@@ -18,7 +18,7 @@ import zcla71.baudoze.common.controller.BauBaseController;
 
 @RequiredArgsConstructor
 @Controller
-@RequestMapping("/biblia")
+@RequestMapping("/biblias")
 public class BibliaController extends BauBaseController {
 	final private BibliaService bibliaService;
 	final private BibliaListaService bibliaViewService;
@@ -27,7 +27,7 @@ public class BibliaController extends BauBaseController {
 
 	@GetMapping({"", "/"})
 	public ModelAndView biblia() {
-		ModelAndView result = getModelAndView("/biblia/index");
+		ModelAndView result = getModelAndView("/biblias/index");
 		result.addObject("data", Map.of(
 			"biblias", bibliaViewService.listarBiblias()
 		));
@@ -36,7 +36,7 @@ public class BibliaController extends BauBaseController {
 
 	@GetMapping("/{idBiblia}")
 	public ModelAndView bibliaId(@PathVariable @NonNull Long idBiblia) {
-		ModelAndView result = getModelAndView("/biblia/biblia");
+		ModelAndView result = getModelAndView("/biblias/biblia");
 		result.addObject("data", Map.of(
 			"biblia", bibliaViewService.buscarBiblia(idBiblia),
 			"livros", bibliaViewService.listarLivros(idBiblia)
@@ -46,7 +46,7 @@ public class BibliaController extends BauBaseController {
 
 	@GetMapping("/livro/{idLivro}")
 	public ModelAndView livroId(@PathVariable @NonNull Long idLivro) {
-		ModelAndView result = getModelAndView("/biblia/livro");
+		ModelAndView result = getModelAndView("/biblias/livro");
 		Livro livro = bibliaService.buscaLivroPorId(idLivro);
 		Long idBiblia = livro.getBiblia().getId();
 		result.addObject("data", Map.of(
@@ -59,7 +59,7 @@ public class BibliaController extends BauBaseController {
 
 	@GetMapping("/livro/capitulo/{idCapitulo}")
 	public ModelAndView capituloId(@PathVariable @NonNull Long idCapitulo) {
-		ModelAndView result = getModelAndView("/biblia/capitulo");
+		ModelAndView result = getModelAndView("/biblias/capitulo");
 		Capitulo capitulo = bibliaService.buscaCapituloPorId(idCapitulo);
 		Long idLivro = capitulo.getLivro().getId();
 		Long idBiblia = capitulo.getLivro().getBiblia().getId();

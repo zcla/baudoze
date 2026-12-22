@@ -21,8 +21,6 @@
 					<span th:class="${'fi fi-' + data.biblia.bandeira}" th:title="${data.biblia.idioma}" style="font-size: 1.75rem;"></span>
 					<span th:text="${htmlTitle}"></span>
 				</span>
-				<div id="toolbar" class="btn-toolbar float-end d-print-none">
-				</div>
 			</h1>
 			<th:block th:if="${#lists.isEmpty(data.livros)}">
 				<p>Não há livros cadastrados.</p>

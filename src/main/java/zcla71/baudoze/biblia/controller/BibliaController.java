@@ -1,5 +1,6 @@
 package zcla71.baudoze.biblia.controller;
 
+import java.util.List;
 import java.util.Map;
 
 import org.springframework.lang.NonNull;
@@ -10,10 +11,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.servlet.ModelAndView;
 
 import lombok.RequiredArgsConstructor;
+import zcla71.baudoze.biblia.dto.nv.NvLivro;
 import zcla71.baudoze.biblia.entity.Capitulo;
 import zcla71.baudoze.biblia.entity.Livro;
-import zcla71.baudoze.biblia.service.BibliaService;
 import zcla71.baudoze.biblia.service.BibliaListaService;
+import zcla71.baudoze.biblia.service.BibliaService;
 import zcla71.baudoze.common.controller.BauBaseController;
 
 @RequiredArgsConstructor
@@ -30,6 +32,16 @@ public class BibliaController extends BauBaseController {
 		ModelAndView result = getModelAndView("/biblias/index");
 		result.addObject("data", Map.of(
 			"biblias", bibliaViewService.listarBiblias()
+		));
+		return result;
+	}
+
+	@GetMapping("/nv")
+	public ModelAndView novaVulgata() {
+		ModelAndView result = getModelAndView("/biblias/nv");
+		List<NvLivro> nv = bibliaService.buscaNovaVulgata();
+		result.addObject("data", Map.of(
+			"nv", nv
 		));
 		return result;
 	}

@@ -1,5 +1,6 @@
 package zcla71.baudoze.biblia.service;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
@@ -8,6 +9,8 @@ import org.springframework.stereotype.Service;
 
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import zcla71.baudoze.biblia.dto.nv.NvCapitulo;
+import zcla71.baudoze.biblia.dto.nv.NvLivro;
 import zcla71.baudoze.biblia.entity.Biblia;
 import zcla71.baudoze.biblia.entity.Capitulo;
 import zcla71.baudoze.biblia.entity.Livro;
@@ -56,8 +59,32 @@ public class BibliaService {
 
 	// Nova Vulgata
 
-	public List<NovaVulgata> buscaNovaVulgata() {
+	public List<NovaVulgata> listaNovaVulgata() {
 		return this.novaVulgataRepository.findAll();
+	}
+
+	public List<NvLivro> buscaNovaVulgata() {
+		List<NvLivro> result = new ArrayList<>();
+
+		List<NovaVulgata> lista = listaNovaVulgata();
+		NvLivro ultLivro = null;
+		NvCapitulo ultCapitulo = null;
+		for (NovaVulgata nv : lista) {
+			// Livros
+			if (ultLivro == null || !nv.getLivro().equals(ultLivro.getSigla())) {
+				ultLivro = new NvLivro(nv);
+				result.add(ultLivro);
+				ultCapitulo = null;
+			}
+
+			// Capítulos
+			if (ultCapitulo == null || !nv.getCapitulo().equals(ultCapitulo.getNumero())) {
+				ultCapitulo = new NvCapitulo(nv);
+				ultLivro.getCapitulos().add(ultCapitulo);
+			}
+		}
+
+		return result;
 	}
 
 	public void incluir(NovaVulgata novaVulgata) {

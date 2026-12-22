@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-br"
+		xmlns:th="http://www.thymeleaf.org"
+		xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+		layout:decorate="~{_layouts/base}"
+		th:with="htmlTitle='Nova Vulgata - Bibliorum Sacrorum Editio - Editio Typica Altera - Texto'">
+	<head>
+		<title th:text="${htmlTitle}"></title>
+	</head>
+	<body>
+		<div layout:fragment="conteudo">
+			<nav>
+				<ol class="breadcrumb">
+					<li th:replace="~{_fragments :: breadcrumb_index()}"></li>
+					<li th:replace="~{biblias/_fragments :: breadcrumb_index()}"></li>
+					<li class="breadcrumb-item active">
+						<span th:class="${'fi fi-va'}" th:title="la-va"></span>
+						<span>Nova Vulgata - Bibliorum Sacrorum Editio - Editio Typica Altera</span>
+					</li>
+					<li class="breadcrumb-item active">
+						<img src="/img/biblia-texto-16.png">
+						<span>Texto</span>
+					</li>
+				</ol>
+			</nav>
+			<h1>
+				<span>
+					<span th:class="${'fi fi-va'}" th:title="la-va"></span>
+					<span>Nova Vulgata - Bibliorum Sacrorum Editio - Editio Typica Altera /</span>
+					<img src="/img/biblia-texto-32.png">
+					<span>Texto</span>
+				</span>
+			</h1>
+			<div class="row mb-3">
+				<div class="col-1">
+					<div class="accordion">
+						<div class="accordion-item" th:each="livro : ${data.nv}">
+							<h2 class="accordion-header">
+								<button class="accordion-button collapsed p-2" type="button" data-bs-toggle="collapse" th:data-bs-target="|#livro${livro.sigla}|" aria-expanded="true" th:aria-controls="|livro${livro.sigla}|" th:text="${livro.sigla}">
+								</button>
+							</h2>
+							<div th:id="|livro${livro.sigla}|" class="accordion-collapse collapse">
+								<div class="accordion-body p-2 text-center">
+									<button type="button" class="btn btn-primary btn-sm m-1 p-1" th:each="livro : ${livro.capitulos}" th:text="${livro.numeroDisplay}"></button>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</body>
+</html>

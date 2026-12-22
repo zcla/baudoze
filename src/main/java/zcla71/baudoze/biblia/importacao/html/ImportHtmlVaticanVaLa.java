@@ -1565,7 +1565,7 @@ Apocalypsis Ioannis (Ap)
 			}
 		}
 
-		List<NovaVulgata> bibliaNovaVulgata = this.bibliaService.buscaNovaVulgata();
+		List<NovaVulgata> bibliaNovaVulgata = this.bibliaService.listaNovaVulgata();
 		if ((bibliaNovaVulgata == null) || (bibliaNovaVulgata.isEmpty())) {
 			if (biblia == null) {
 				biblia = fromHtml(phi);

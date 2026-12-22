@@ -15,49 +15,70 @@
 					<li th:replace="~{biblias/_fragments :: breadcrumb_index(active=true)}"></li>
 				</ol>
 			</nav>
-			<h1>
-				<span>
-					<img src="/img/biblia-32.png">
-					<span th:text="${htmlTitle}"></span>
-				</span>
-				<div id="toolbar" class="btn-toolbar float-end d-print-none">
+			<div class="row mb-3">
+				<div class="col-sm-3">
+					<div class="card text-center">
+						<h1 class="card-header">
+							<img src="/img/biblia-32.png">
+							<span>Nova Vulgata</span>
+						</h1>
+						<div class="card-body">
+							<figure>
+								<blockquote class="blockquote">
+									<p>Nós com a autoridade desta Carta declaramos e promulgamos como típica a edição da Neovulgata da Bíblia, para ser usada sobretudo na sagrada Liturgia, mas apta também para as outras aplicações que indicamos.</p>
+								</blockquote>
+								<figcaption class="blockquote-footer">
+									João Paulo II, <cite title="Source Title"><a href="https://www.vatican.va/content/john-paul-ii/pt/apost_constitutions/documents/hf_jp-ii_apc_19790425_scripturarum-thesaurus.html" target="_blank">Scripturarum Thesaurus</a></cite>, 25/04/1979.
+								</figcaption>
+							</figure>
+							<a href="/biblias/nv" class="btn btn-primary">Texto</a>
+						</div>
+					</div>
 				</div>
-			</h1>
-			<th:block th:if="${#lists.isEmpty(data.biblias)}">
-				<p>Não há Bíblias cadastradas.</p>
-			</th:block>
-			<th:block th:if="${!#lists.isEmpty(data.biblias)}">
-				<div id="crudLista" class="mb-3">
-					<table class="table table-sm table-hover">
-						<thead>
-							<tr id="selectTitle">
-								<th>Nome</th>
-								<th>Livros</th>
-								<th>Fonte</th>
-								<th class="botoes d-print-none">
-								</th>
-							</tr>
-						</thead>
-						<tbody>
-							<tr th:each="biblia : ${data.biblias}">
-								<td>
-									<span th:class="${'fi fi-' + biblia.bandeira}" th:title="${biblia.idioma}"></span>
-									<a th:href="@{'/biblias/' + ${biblia.id}}" th:text="${biblia.nome}"></a>
-								</td>
-								<td th:text="${biblia.livros}" class="text-end"></td>
-								<td>
-									<a th:href="${biblia.fonte}" th:text="${biblia.fonteDominio}" target="_blank"></a>
-								</td>
-								<td class="botoes d-print-none">
-									<div class="btn-group" role="group">
-									</div>
-								</td>
-								<!-- TODO Opção de download de um JSON -->
-							</tr>
-						</tbody>
-					</table>
+				<div class="col-sm-9">
+					<h1>
+						<span>
+							<img src="/img/biblia-32.png">
+							<span>Outras Bíblias</span>
+						</span>
+					</h1>
+					<th:block th:if="${#lists.isEmpty(data.biblias)}">
+						<p>Não há Bíblias cadastradas.</p>
+					</th:block>
+					<th:block th:if="${!#lists.isEmpty(data.biblias)}">
+						<div id="crudLista" class="mb-3">
+							<table class="table table-sm table-hover">
+								<thead>
+									<tr id="selectTitle">
+										<th>Nome</th>
+										<th>Livros</th>
+										<th>Fonte</th>
+										<th class="botoes d-print-none">
+										</th>
+									</tr>
+								</thead>
+								<tbody>
+									<tr th:each="biblia : ${data.biblias}">
+										<td>
+											<span th:class="${'fi fi-' + biblia.bandeira}" th:title="${biblia.idioma}"></span>
+											<a th:href="@{'/biblias/' + ${biblia.id}}" th:text="${biblia.nome}"></a>
+										</td>
+										<td th:text="${biblia.livros}" class="text-end"></td>
+										<td>
+											<a th:href="${biblia.fonte}" th:text="${biblia.fonteDominio}" target="_blank"></a>
+										</td>
+										<td class="botoes d-print-none">
+											<div class="btn-group" role="group">
+											</div>
+										</td>
+										<!-- TODO Opção de download de um JSON -->
+									</tr>
+								</tbody>
+							</table>
+						</div>
+					</th:block>
 				</div>
-			</th:block>
+			</div>
 		</div>
 	</body>
 </html>

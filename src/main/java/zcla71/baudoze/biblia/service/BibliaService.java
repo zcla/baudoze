@@ -61,7 +61,7 @@ public class BibliaService {
 	// Nova Vulgata
 
 	public List<NovaVulgata> listaNovaVulgata() {
-		return this.novaVulgataRepository.findAll();
+		return this.novaVulgataRepository.findAllByOrderByOrdemAscIdAsc();
 	}
 
 	public List<NvLivro> buscaNovaVulgata() {

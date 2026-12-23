@@ -34,12 +34,12 @@
 			<div class="row mb-3">
 				<div class="col-1">
 					<div class="accordion">
-						<div class="accordion-item" th:each="livro : ${data.nv}">
+						<div class="accordion-item" th:each="livro : ${data.nv}" th:with="livroId=|livro${#strings.replace(livro.sigla, ' ', '_')}|">
 							<h2 class="accordion-header">
-								<button class="accordion-button collapsed p-2" type="button" data-bs-toggle="collapse" th:data-bs-target="|#livro${livro.sigla}|" aria-expanded="true" th:aria-controls="|livro${livro.sigla}|" th:text="${livro.sigla}">
+								<button class="accordion-button collapsed p-2" type="button" data-bs-toggle="collapse" th:data-bs-target="|#${livroId}|" aria-expanded="true" th:aria-controls="${livroId}" th:text="${livro.sigla}">
 								</button>
 							</h2>
-							<div th:id="|livro${livro.sigla}|" class="accordion-collapse collapse">
+							<div th:id="${livroId}" class="accordion-collapse collapse">
 								<div class="accordion-body p-2 text-center">
 									<button type="button" class="btn btn-primary btn-sm m-1 p-1" th:each="capitulo : ${livro.capitulos}" th:data-livro="${livro.sigla}" th:data-capitulo="${capitulo.numero}" th:data-pagina-pdf="${capitulo.paginaPdf}" th:text="${capitulo.numeroDisplay}"></button>
 								</div>

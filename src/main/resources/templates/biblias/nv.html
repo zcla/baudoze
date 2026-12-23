@@ -67,20 +67,20 @@
 			</div>
 			<script>
 				$(function() {
-					$('.accordion-body button[data-livro]').on('click', async function() {
+					async function carregarCapitulo(botao) {
 						window.scrollTo({ top: 0, behavior: 'smooth' });
 
 						const texto = $('#texto');
 						if ($('#sincronizarPdf').prop('checked')) {
 							const pdfLink = $('#pdfNovaVulgataLink');
-							const pdfUrl = `${pdfLink.attr('href').split('#')[0]}#page=${this.dataset.paginaPdf}`;
+							const pdfUrl = `${pdfLink.attr('href').split('#')[0]}#page=${botao.dataset.paginaPdf}`;
 							pdfLink.attr('href', pdfUrl);
 							$('#pdfNovaVulgata').attr('src', pdfUrl);
 						}
 
 						const params = new URLSearchParams({
-							livro: this.dataset.livro,
-							capitulo: this.dataset.capitulo ?? ''
+							livro: botao.dataset.livro,
+							capitulo: botao.dataset.capitulo ?? ''
 						});
 
 						try {
@@ -89,10 +89,32 @@
 								throw new Error(`HTTP ${response.status}`);
 							}
 							const versiculos = await response.json();
-							const referencia = [this.dataset.livro, this.dataset.capitulo ?? '']
+							const referencia = [botao.dataset.livro, botao.dataset.capitulo ?? '']
 								.filter(Boolean)
 								.join(' ');
-							texto.empty().append($('<h2>').text(referencia));
+							const cabecalho = $('<div>')
+								.addClass('d-grid align-items-center mb-2')
+								.css('grid-template-columns', '1fr auto 1fr');
+							const anterior = $('<div>').addClass('text-start');
+							const proximo = $('<div>').addClass('text-end');
+
+							const botoes = Array.from(document.querySelectorAll('.accordion-body button[data-livro]'));
+							const indice = botoes.indexOf(botao);
+							const botaoAnterior = obterBotaoVizinho(botao, botoes, indice, -1);
+							const botaoProximo = obterBotaoVizinho(botao, botoes, indice, 1);
+
+							if (botaoAnterior) {
+								anterior.append(criarBotaoNavegacao(botaoAnterior, 'anterior'));
+							}
+							if (botaoProximo) {
+								proximo.append(criarBotaoNavegacao(botaoProximo, 'proximo'));
+							}
+
+							cabecalho
+								.append(anterior)
+								.append($('<h2>').addClass('mb-0 text-center').text(referencia))
+								.append(proximo);
+							texto.empty().append(cabecalho);
 							versiculos.forEach(versiculo => {
 								$('<p>').addClass('mb-2')
 									.append($('<strong>').text(`${versiculo.numero} `))
@@ -105,6 +127,74 @@
 								$('<p>').addClass('text-danger').text('Não foi possível carregar este capítulo.')
 							);
 						}
+					}
+
+					function obterBotaoVizinho(botao, botoes, indice, direcao) {
+						if (indice >= 0) {
+							const vizinho = botoes[indice + direcao];
+							if (vizinho) {
+								return vizinho;
+							}
+						}
+
+						const accordionItem = botao.closest('.accordion-item');
+						const accordionVizinho = direcao < 0
+							? accordionItem.previousElementSibling
+							: accordionItem.nextElementSibling;
+						if (!accordionVizinho) {
+							return null;
+						}
+
+						const botoesVizinho = accordionVizinho.querySelectorAll('.accordion-body button[data-livro]');
+						return direcao < 0
+							? botoesVizinho[botoesVizinho.length - 1] ?? null
+							: botoesVizinho[0] ?? null;
+					}
+
+					function criarBotaoNavegacao(botaoOriginal, seta) {
+						const botao = $(botaoOriginal).clone(false).removeAttr('id');
+						botao.removeClass('btn-sm m-1 p-1');
+						botao.css({
+							display: 'inline-flex',
+							alignItems: 'center',
+							lineHeight: '1'
+						});
+						const referencia = [botaoOriginal.dataset.livro, botaoOriginal.dataset.capitulo ?? '']
+							.filter(Boolean)
+							.join(' ');
+						botao
+							.attr('aria-label', `Ir para ${referencia}`)
+							.attr('title', referencia)
+							.off('click')
+							.on('click', function(event) {
+								event.preventDefault();
+								const collapse = botaoOriginal.closest('.accordion-collapse');
+								if (collapse) {
+									bootstrap.Collapse.getOrCreateInstance(collapse).show();
+								}
+								carregarCapitulo(botaoOriginal);
+							});
+						botao.empty();
+						if (seta === 'anterior') {
+								botao.append(document.createTextNode(referencia))
+									.append($('<img>').attr({
+										src: '/img/nv-esquerda.png',
+										alt: '',
+										'class': 'ms-3'
+									}));
+						} else {
+								botao.append($('<img>').attr({
+										src: '/img/nv-direita.png',
+										alt: '',
+										'class': 'me-3'
+									}))
+									.append(document.createTextNode(referencia));
+						}
+						return botao;
+					}
+
+					$('.accordion-body button[data-livro]').on('click', function() {
+						carregarCapitulo(this);
 					});
 				});
 			</script>

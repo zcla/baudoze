@@ -1,7 +1,9 @@
 package zcla71.baudoze.biblia.service;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 
 import org.springframework.lang.NonNull;
@@ -16,16 +18,19 @@ import zcla71.baudoze.biblia.entity.Biblia;
 import zcla71.baudoze.biblia.entity.Capitulo;
 import zcla71.baudoze.biblia.entity.Livro;
 import zcla71.baudoze.biblia.entity.NovaVulgata;
+import zcla71.baudoze.biblia.entity.NovaVulgataPdf;
 import zcla71.baudoze.biblia.repository.BibliaRepository;
 import zcla71.baudoze.biblia.repository.CapituloRepository;
 import zcla71.baudoze.biblia.repository.LivroRepository;
 import zcla71.baudoze.biblia.repository.NovaVulgataRepository;
+import zcla71.baudoze.biblia.repository.NovaVulgataPdfRepository;
 
 @RequiredArgsConstructor
 @Service
 public class BibliaService {
 	final private BibliaRepository bibliaRepository;
 	final private NovaVulgataRepository novaVulgataRepository;
+	final private NovaVulgataPdfRepository novaVulgataPdfRepository;
 
 	// Biblia
 
@@ -66,6 +71,10 @@ public class BibliaService {
 
 	public List<NvLivro> buscaNovaVulgata() {
 		List<NvLivro> result = new ArrayList<>();
+		Map<String, Integer> paginasPdf = new HashMap<>();
+		for (NovaVulgataPdf mapeamento : this.novaVulgataPdfRepository.findAll()) {
+			paginasPdf.put(chaveCapitulo(mapeamento.getLivro(), mapeamento.getCapitulo()), mapeamento.getPagina());
+		}
 
 		List<NovaVulgata> lista = listaNovaVulgata();
 		NvLivro ultLivro = null;
@@ -80,12 +89,16 @@ public class BibliaService {
 
 			// Capítulos
 			if (ultCapitulo == null || !nv.getCapitulo().equals(ultCapitulo.getNumero())) {
-				ultCapitulo = new NvCapitulo(nv);
+				ultCapitulo = new NvCapitulo(nv, paginasPdf.get(chaveCapitulo(nv.getLivro(), nv.getCapitulo())));
 				ultLivro.getCapitulos().add(ultCapitulo);
 			}
 		}
 
 		return result;
+	}
+
+	private static String chaveCapitulo(String livro, String capitulo) {
+		return livro + '\u0000' + capitulo;
 	}
 
 	public List<NvVersiculo> buscaNovaVulgata(String livro, String capitulo) {

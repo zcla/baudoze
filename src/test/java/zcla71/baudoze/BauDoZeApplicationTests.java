@@ -2,14 +2,13 @@ package zcla71.baudoze;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.head;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
-import org.hamcrest.Matchers;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
@@ -20,11 +19,17 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.test.web.servlet.MockMvc;
 
+import zcla71.baudoze.biblia.entity.NovaVulgataPdf;
+import zcla71.baudoze.biblia.repository.NovaVulgataPdfRepository;
+
 @AutoConfigureMockMvc
 @SpringBootTest
 class BauDoZeApplicationTests {
 	@Autowired
 	private MockMvc mockMvc;
+
+	@Autowired
+	private NovaVulgataPdfRepository novaVulgataPdfRepository;
 
 	@Test
 	void contextLoads() {
@@ -42,13 +47,25 @@ class BauDoZeApplicationTests {
 	}
 
 	@Test
-	void chapterButtonsRenderTheirEstimatedPdfPages() throws Exception {
-		mockMvc.perform(get("/biblias/nv"))
+	void chapterButtonsRenderStoredPdfPagesWithoutEditorControls() throws Exception {
+		NovaVulgataPdf mapeamento = novaVulgataPdfRepository.findAll().stream()
+				.findFirst()
+				.orElseThrow();
+		MvcResult result = mockMvc.perform(get("/biblias/nv"))
 				.andExpect(status().isOk())
-				.andExpect(content().string(Matchers.containsString(
-						"data-livro=\"Gn\" data-capitulo=\"1\" data-pagina-pdf=\"35\"")))
-				.andExpect(content().string(Matchers.containsString(
-						"data-livro=\"Apc\" data-capitulo=\"22\" data-pagina-pdf=\"2335\"")));
+				.andReturn();
+		Document document = Jsoup.parse(result.getResponse().getContentAsString());
+		Element chapterButton = document.select(".accordion-body button[data-livro]").stream()
+				.filter(button -> button.attr("data-livro").equals(mapeamento.getLivro())
+						&& button.attr("data-capitulo").equals(mapeamento.getCapitulo()))
+				.findFirst()
+				.orElse(null);
+
+		assertNotNull(chapterButton);
+		assertEquals(mapeamento.getPagina().toString(), chapterButton.attr("data-pagina-pdf"));
+		assertNull(document.getElementById("paginaPdfInput"));
+		assertNull(document.getElementById("salvarPaginaPdf"));
+		assertNull(document.getElementById("paginaPdfStatus"));
 	}
 
 	@Test

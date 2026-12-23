@@ -72,10 +72,13 @@
 
 						const texto = $('#texto');
 						if ($('#sincronizarPdf').prop('checked')) {
-							const pdfLink = $('#pdfNovaVulgataLink');
-							const pdfUrl = `${pdfLink.attr('href').split('#')[0]}#page=${botao.dataset.paginaPdf}`;
-							pdfLink.attr('href', pdfUrl);
-							$('#pdfNovaVulgata').attr('src', pdfUrl);
+							const paginaPdf = botao.dataset.paginaPdf;
+							if (paginaPdf) {
+								const pdfLink = $('#pdfNovaVulgataLink');
+								const pdfUrl = `${pdfLink.attr('href').split('#')[0]}#page=${paginaPdf}`;
+								pdfLink.attr('href', pdfUrl);
+								$('#pdfNovaVulgata').attr('src', pdfUrl);
+							}
 						}
 
 						const params = new URLSearchParams({

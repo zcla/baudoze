@@ -28,6 +28,13 @@ CREATE TABLE IF NOT EXISTS nova_vulgata (
 	UNIQUE (ordem)
 );
 
+CREATE TABLE IF NOT EXISTS nova_vulgata_pdf (
+	livro TEXT NOT NULL,
+	capitulo TEXT NOT NULL,
+	pagina INTEGER NOT NULL,
+    UNIQUE (livro, capitulo)
+);
+
 -- Outras Bíblias
 CREATE TABLE IF NOT EXISTS biblia (
 	id INTEGER PRIMARY KEY,

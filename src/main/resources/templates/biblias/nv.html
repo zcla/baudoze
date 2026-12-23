@@ -41,7 +41,7 @@
 							</h2>
 							<div th:id="|livro${livro.sigla}|" class="accordion-collapse collapse">
 								<div class="accordion-body p-2 text-center">
-									<button type="button" class="btn btn-primary btn-sm m-1 p-1" th:each="capitulo : ${livro.capitulos}" th:data-livro="${livro.sigla}" th:data-capitulo="${capitulo.numero}" th:text="${capitulo.numeroDisplay}"></button>
+									<button type="button" class="btn btn-primary btn-sm m-1 p-1" th:each="capitulo : ${livro.capitulos}" th:data-livro="${livro.sigla}" th:data-capitulo="${capitulo.numero}" th:data-pagina-pdf="${capitulo.paginaPdf}" th:text="${capitulo.numeroDisplay}"></button>
 								</div>
 							</div>
 						</div>
@@ -49,10 +49,15 @@
 				</div>
 				<div id="texto" class="col-6"></div>
 				<div class="col-5">
-					<p class="mb-2">
-						<a href="/biblias/nv/pdf/NV-BSE-ETA-1986.pdf" target="_blank" rel="noopener">Abrir PDF em outra aba</a>
-					</p>
+					<div class="d-flex align-items-center gap-3 mb-2">
+						<a id="pdfNovaVulgataLink" href="/biblias/nv/pdf/NV-BSE-ETA-1986.pdf" target="_blank" rel="noopener">Abrir PDF em outra aba</a>
+						<div class="form-check mb-0">
+							<input id="sincronizarPdf" class="form-check-input" type="checkbox" checked>
+							<label class="form-check-label" for="sincronizarPdf">Sincronizar PDF com capítulo</label>
+						</div>
+					</div>
 					<iframe
+						id="pdfNovaVulgata"
 						class="w-100 border-0"
 						style="height: 80vh;"
 						src="/biblias/nv/pdf/NV-BSE-ETA-1986.pdf"
@@ -63,10 +68,19 @@
 			<script>
 				$(function() {
 					$('.accordion-body button[data-livro]').on('click', async function() {
+						window.scrollTo({ top: 0, behavior: 'smooth' });
+
 						const texto = $('#texto');
+						if ($('#sincronizarPdf').prop('checked')) {
+							const pdfLink = $('#pdfNovaVulgataLink');
+							const pdfUrl = `${pdfLink.attr('href').split('#')[0]}#page=${this.dataset.paginaPdf}`;
+							pdfLink.attr('href', pdfUrl);
+							$('#pdfNovaVulgata').attr('src', pdfUrl);
+						}
+
 						const params = new URLSearchParams({
 							livro: this.dataset.livro,
-							capitulo: this.dataset.capitulo
+							capitulo: this.dataset.capitulo ?? ''
 						});
 
 						try {
@@ -75,7 +89,10 @@
 								throw new Error(`HTTP ${response.status}`);
 							}
 							const versiculos = await response.json();
-							texto.empty();
+							const referencia = [this.dataset.livro, this.dataset.capitulo ?? '']
+								.filter(Boolean)
+								.join(' ');
+							texto.empty().append($('<h2>').text(referencia));
 							versiculos.forEach(versiculo => {
 								$('<p>').addClass('mb-2')
 									.append($('<strong>').text(`${versiculo.numero} `))

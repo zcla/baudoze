@@ -33,7 +33,7 @@
 			</h1>
 			<div class="row mb-3">
 				<div class="col-1">
-					<div class="accordion">
+					<div id="listaLivros" class="accordion">
 						<div class="accordion-item" th:each="livro : ${data.nv}" th:with="livroId=|livro${#strings.replace(livro.sigla, ' ', '_')}|">
 							<h2 class="accordion-header">
 								<button class="accordion-button collapsed p-2" type="button" data-bs-toggle="collapse" th:data-bs-target="|#${livroId}|" aria-expanded="true" th:aria-controls="${livroId}" th:text="${livro.sigla}">
@@ -59,7 +59,7 @@
 					<iframe
 						id="pdfNovaVulgata"
 						class="w-100 border-0"
-						style="height: 80vh;"
+						style="height: calc(100vh - 14rem);"
 						src="/biblias/nv/pdf/NV-BSE-ETA-1986.pdf"
 						title="Nova Vulgata - Bibliorum Sacrorum Editio - Editio Typica Altera, PDF">
 					</iframe>
@@ -68,6 +68,7 @@
 			<script>
 				$(function() {
 					async function carregarCapitulo(botao) {
+						manterCapituloVisivel(botao);
 						window.scrollTo({ top: 0, behavior: 'smooth' });
 
 						const texto = $('#texto');
@@ -199,6 +200,29 @@
 					$('.accordion-body button[data-livro]').on('click', function() {
 						carregarCapitulo(this);
 					});
+
+					function manterCapituloVisivel(botao) {
+						const listaLivros = document.getElementById('listaLivros');
+						const collapse = botao.closest('.accordion-collapse');
+
+						const rolarParaCapitulo = () => {
+							const botaoRect = botao.getBoundingClientRect();
+							const listaRect = listaLivros.getBoundingClientRect();
+							if (botaoRect.top < listaRect.top) {
+								listaLivros.scrollTop -= listaRect.top - botaoRect.top;
+							} else if (botaoRect.bottom > listaRect.bottom) {
+								listaLivros.scrollTop += botaoRect.bottom - listaRect.bottom;
+							}
+						};
+
+						if (collapse && !collapse.classList.contains('show')) {
+							collapse.addEventListener('shown.bs.collapse', rolarParaCapitulo, { once: true });
+							bootstrap.Collapse.getOrCreateInstance(collapse).show();
+							return;
+						}
+
+						rolarParaCapitulo();
+					}
 				});
 			</script>
 		</div>

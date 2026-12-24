@@ -12,3 +12,4 @@
 - Sempre apresente apenas um plano a princípio, e só o implemente após confirmação do usuário.
 - Implemente somente o escopo confirmado. Se o escopo necessário mudar, apresente um plano atualizado e aguarde nova confirmação.
 - Inspeções somente de leitura e planejamento são permitidos antes da confirmação.
+- Nunca se preocupe com a interface para uso em celulares. O projeto será utilizado exclusivamente em computadores.

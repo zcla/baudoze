@@ -15,13 +15,9 @@ import zcla71.baudoze.biblia.dto.nv.NvCapitulo;
 import zcla71.baudoze.biblia.dto.nv.NvLivro;
 import zcla71.baudoze.biblia.dto.nv.NvVersiculo;
 import zcla71.baudoze.biblia.entity.Biblia;
-import zcla71.baudoze.biblia.entity.Capitulo;
-import zcla71.baudoze.biblia.entity.Livro;
 import zcla71.baudoze.biblia.entity.NovaVulgata;
 import zcla71.baudoze.biblia.entity.NovaVulgataPdf;
 import zcla71.baudoze.biblia.repository.BibliaRepository;
-import zcla71.baudoze.biblia.repository.CapituloRepository;
-import zcla71.baudoze.biblia.repository.LivroRepository;
 import zcla71.baudoze.biblia.repository.NovaVulgataRepository;
 import zcla71.baudoze.biblia.repository.NovaVulgataPdfRepository;
 
@@ -45,22 +41,6 @@ public class BibliaService {
 
 	public Biblia buscaBibliaPorId(@NonNull Long id) {
 		return this.bibliaRepository.findById(id).orElse(null);
-	}
-
-	// Livro
-
-	final private LivroRepository livroRepository;
-
-	public Livro buscaLivroPorId(@NonNull Long id) {
-		return this.livroRepository.findById(id).orElse(null);
-	}
-
-	// Capítulo
-
-	final private CapituloRepository capituloRepository;
-
-	public Capitulo buscaCapituloPorId(@NonNull Long id) {
-		return this.capituloRepository.findById(id).orElse(null);
 	}
 
 	// Nova Vulgata

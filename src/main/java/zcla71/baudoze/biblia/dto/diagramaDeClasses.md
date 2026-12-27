@@ -15,15 +15,19 @@ classDiagram
         +Long bibliaId
         +String sigla
         +String nome
-        +Integer capitulos
     }
 
-    class CapituloLista {
+    class LivroNavegacao {
         +Long id
-        +Long bibliaId
+        +String sigla
+        +String nome
+        +List~CapituloNavegacao~ capitulos
+    }
+
+    class CapituloNavegacao {
+        +Long id
         +Long livroId
         +String numero
-        +Integer versiculos
     }
 
     class VersiculoLista {
@@ -34,4 +38,6 @@ classDiagram
         +String numero
         +String texto
     }
+
+    LivroNavegacao "1" *-- "0..*" CapituloNavegacao : capitulos
 ```

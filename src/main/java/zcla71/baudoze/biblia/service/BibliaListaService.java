@@ -1,16 +1,20 @@
 package zcla71.baudoze.biblia.service;
 
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import org.springframework.stereotype.Service;
 
 import lombok.RequiredArgsConstructor;
 import zcla71.baudoze.biblia.dto.BibliaLista;
-import zcla71.baudoze.biblia.dto.CapituloLista;
+import zcla71.baudoze.biblia.dto.CapituloNavegacao;
 import zcla71.baudoze.biblia.dto.LivroLista;
+import zcla71.baudoze.biblia.dto.LivroNavegacao;
 import zcla71.baudoze.biblia.dto.VersiculoLista;
 import zcla71.baudoze.biblia.repository.BibliaListaRepository;
-import zcla71.baudoze.biblia.repository.CapituloListaRepository;
+import zcla71.baudoze.biblia.repository.CapituloRepository;
 import zcla71.baudoze.biblia.repository.LivroListaRepository;
 import zcla71.baudoze.biblia.repository.VersiculoListaRepository;
 
@@ -35,31 +39,25 @@ public class BibliaListaService {
 	// LivroLista
 
 	final private LivroListaRepository livroListaRepository;
+	final private CapituloRepository capituloRepository;
 
 	public List<LivroLista> listarLivros(Long idBiblia) {
 		return this.livroListaRepository.findByBibliaId(idBiblia);
 	}
 
-	public LivroLista buscarLivro(Long idBiblia, Long idLivro) {
-		return listarLivros(idBiblia).stream()
-				.filter(l -> l.getId().equals(idLivro))
-				.findFirst()
-				.orElse(null);
-	}
-
-	// CapituloLista
-
-	final private CapituloListaRepository capituloListaRepository;
-
-	public List<CapituloLista> listarCapitulos(Long idLivro) {
-		return this.capituloListaRepository.findByLivroId(idLivro);
-	}
-
-	public CapituloLista buscarCapitulo(Long idLivro, Long idCapitulo) {
-		return listarCapitulos(idLivro).stream()
-				.filter(c -> c.getId().equals(idCapitulo))
-				.findFirst()
-				.orElse(null);
+	public List<LivroNavegacao> listarLivrosNavegacao(Long idBiblia) {
+		List<LivroLista> livros = listarLivros(idBiblia);
+		Map<Long, List<CapituloNavegacao>> capitulosPorLivro = new HashMap<>();
+		livros.forEach(livro -> capitulosPorLivro.put(livro.getId(), new ArrayList<>()));
+		this.capituloRepository.findNavegacaoByBibliaId(idBiblia)
+				.forEach(capitulo -> capitulosPorLivro.get(capitulo.livroId()).add(capitulo));
+		return livros.stream()
+				.map(livro -> new LivroNavegacao(
+						livro.getId(),
+						livro.getSigla(),
+						livro.getNome(),
+						capitulosPorLivro.get(livro.getId())))
+				.toList();
 	}
 
 	// VersiculoLista

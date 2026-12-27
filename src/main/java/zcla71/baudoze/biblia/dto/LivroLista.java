@@ -15,5 +15,4 @@ public class LivroLista {
 	private Long bibliaId;
 	private String sigla;
 	private String nome;
-	private Integer capitulos;
 }

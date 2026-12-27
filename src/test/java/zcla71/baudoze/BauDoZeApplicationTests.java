@@ -6,8 +6,12 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.util.List;
 
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
@@ -18,9 +22,16 @@ import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMock
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.web.servlet.mvc.method.RequestMappingInfo;
+import org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping;
 
+import zcla71.baudoze.biblia.dto.BibliaLista;
+import zcla71.baudoze.biblia.dto.CapituloNavegacao;
+import zcla71.baudoze.biblia.dto.LivroNavegacao;
 import zcla71.baudoze.biblia.entity.NovaVulgataPdf;
+import zcla71.baudoze.biblia.repository.BibliaListaRepository;
 import zcla71.baudoze.biblia.repository.NovaVulgataPdfRepository;
+import zcla71.baudoze.biblia.service.BibliaListaService;
 
 @AutoConfigureMockMvc
 @SpringBootTest
@@ -31,8 +42,53 @@ class BauDoZeApplicationTests {
 	@Autowired
 	private NovaVulgataPdfRepository novaVulgataPdfRepository;
 
+	@Autowired
+	private BibliaListaRepository bibliaListaRepository;
+
+	@Autowired
+	private BibliaListaService bibliaListaService;
+
+	@Autowired
+	private RequestMappingHandlerMapping requestMappingHandlerMapping;
+
 	@Test
 	void contextLoads() {
+	}
+
+	@Test
+	void biblePageRendersAllChaptersInDatabaseOrder() throws Exception {
+		BibliaLista biblia = bibliaListaRepository.findAll().get(0);
+		List<LivroNavegacao> livrosEsperados = bibliaListaService.listarLivrosNavegacao(biblia.getId());
+		List<CapituloNavegacao> capitulosEsperados = livrosEsperados.stream()
+				.flatMap(livro -> livro.capitulos().stream())
+				.toList();
+		assertFalse(capitulosEsperados.isEmpty());
+
+		MvcResult result = mockMvc.perform(get("/biblias/" + biblia.getId()))
+				.andExpect(status().isOk())
+				.andReturn();
+		Document document = Jsoup.parse(result.getResponse().getContentAsString());
+		List<Element> botoesCapitulos = document.select("#listaLivros button[data-capitulo-id]").stream().toList();
+		List<Long> capitulosRenderizados = botoesCapitulos.stream()
+				.map(button -> Long.valueOf(button.attr("data-capitulo-id")))
+				.toList();
+		List<String> numerosRenderizados = botoesCapitulos.stream()
+				.map(Element::text)
+				.toList();
+
+		assertEquals(capitulosEsperados.stream().map(CapituloNavegacao::id).toList(), capitulosRenderizados);
+		assertEquals(capitulosEsperados.stream().map(CapituloNavegacao::numero).toList(), numerosRenderizados);
+
+		CapituloNavegacao primeiroCapitulo = capitulosEsperados.get(0);
+		LivroNavegacao livroEsperado = livrosEsperados.stream()
+				.filter(livro -> livro.id().equals(primeiroCapitulo.livroId()))
+				.findFirst()
+				.orElseThrow();
+		Element botaoCapitulo = document.selectFirst(
+				"#listaLivros button[data-capitulo-id=" + primeiroCapitulo.id() + "]");
+		Element accordionItem = botaoCapitulo.closest(".accordion-item");
+		assertEquals(livroEsperado.nome(),
+				accordionItem.selectFirst(".accordion-body .nome-livro").text());
 	}
 
 	@Test
@@ -44,6 +100,30 @@ class BauDoZeApplicationTests {
 		mockMvc.perform(get("/"))
 				.andExpect(status().isOk())
 				.andExpect(header().string("X-Frame-Options", "DENY"));
+	}
+
+	@Test
+	void removedBookPageRouteIsNotRegistered() {
+		assertFalse(requestMappingHandlerMapping.getHandlerMethods().keySet().stream()
+				.map(RequestMappingInfo::getPatternValues)
+				.anyMatch(patterns -> patterns.contains("/biblias/livro/{idLivro}")));
+	}
+
+	@Test
+	void removedChapterPageRouteIsNotRegistered() {
+		assertFalse(requestMappingHandlerMapping.getHandlerMethods().keySet().stream()
+				.map(RequestMappingInfo::getPatternValues)
+				.anyMatch(patterns -> patterns.contains("/biblias/livro/capitulo/{idCapitulo}")));
+	}
+
+	@Test
+	void chapterTextEndpointUsesTheShortRoute() {
+		assertFalse(requestMappingHandlerMapping.getHandlerMethods().keySet().stream()
+				.map(RequestMappingInfo::getPatternValues)
+				.anyMatch(patterns -> patterns.contains("/biblias/livro/capitulo/{idCapitulo}/texto")));
+		assertTrue(requestMappingHandlerMapping.getHandlerMethods().keySet().stream()
+				.map(RequestMappingInfo::getPatternValues)
+				.anyMatch(patterns -> patterns.contains("/biblias/capitulo/{idCapitulo}")));
 	}
 
 	@Test

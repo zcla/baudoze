@@ -22,7 +22,6 @@ import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMock
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.test.web.servlet.MockMvc;
-import org.springframework.web.servlet.mvc.method.RequestMappingInfo;
 import org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping;
 
 import zcla71.baudoze.biblia.dto.BibliaLista;
@@ -73,11 +72,11 @@ class BauDoZeApplicationTests {
 				.map(button -> Long.valueOf(button.attr("data-capitulo-id")))
 				.toList();
 		List<String> numerosRenderizados = botoesCapitulos.stream()
-				.map(Element::text)
+				.map(botao -> botao.text())
 				.toList();
 
-		assertEquals(capitulosEsperados.stream().map(CapituloNavegacao::id).toList(), capitulosRenderizados);
-		assertEquals(capitulosEsperados.stream().map(CapituloNavegacao::numero).toList(), numerosRenderizados);
+		assertEquals(capitulosEsperados.stream().map(capitulo -> capitulo.id()).toList(), capitulosRenderizados);
+		assertEquals(capitulosEsperados.stream().map(capitulo -> capitulo.numero()).toList(), numerosRenderizados);
 
 		CapituloNavegacao primeiroCapitulo = capitulosEsperados.get(0);
 		LivroNavegacao livroEsperado = livrosEsperados.stream()
@@ -105,24 +104,24 @@ class BauDoZeApplicationTests {
 	@Test
 	void removedBookPageRouteIsNotRegistered() {
 		assertFalse(requestMappingHandlerMapping.getHandlerMethods().keySet().stream()
-				.map(RequestMappingInfo::getPatternValues)
+				.map(mapping -> mapping.getPatternValues())
 				.anyMatch(patterns -> patterns.contains("/biblias/livro/{idLivro}")));
 	}
 
 	@Test
 	void removedChapterPageRouteIsNotRegistered() {
 		assertFalse(requestMappingHandlerMapping.getHandlerMethods().keySet().stream()
-				.map(RequestMappingInfo::getPatternValues)
+				.map(mapping -> mapping.getPatternValues())
 				.anyMatch(patterns -> patterns.contains("/biblias/livro/capitulo/{idCapitulo}")));
 	}
 
 	@Test
 	void chapterTextEndpointUsesTheShortRoute() {
 		assertFalse(requestMappingHandlerMapping.getHandlerMethods().keySet().stream()
-				.map(RequestMappingInfo::getPatternValues)
+				.map(mapping -> mapping.getPatternValues())
 				.anyMatch(patterns -> patterns.contains("/biblias/livro/capitulo/{idCapitulo}/texto")));
 		assertTrue(requestMappingHandlerMapping.getHandlerMethods().keySet().stream()
-				.map(RequestMappingInfo::getPatternValues)
+				.map(mapping -> mapping.getPatternValues())
 				.anyMatch(patterns -> patterns.contains("/biblias/capitulo/{idCapitulo}")));
 	}
 

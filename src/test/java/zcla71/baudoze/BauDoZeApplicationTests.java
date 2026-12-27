@@ -27,8 +27,9 @@ import org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandl
 import zcla71.baudoze.biblia.dto.BibliaLista;
 import zcla71.baudoze.biblia.dto.CapituloNavegacao;
 import zcla71.baudoze.biblia.dto.LivroNavegacao;
+import zcla71.baudoze.biblia.dto.VersiculoLista;
 import zcla71.baudoze.biblia.entity.NovaVulgataPdf;
-import zcla71.baudoze.biblia.repository.BibliaListaRepository;
+import zcla71.baudoze.biblia.repository.LivroRepository;
 import zcla71.baudoze.biblia.repository.NovaVulgataPdfRepository;
 import zcla71.baudoze.biblia.service.BibliaListaService;
 
@@ -42,7 +43,7 @@ class BauDoZeApplicationTests {
 	private NovaVulgataPdfRepository novaVulgataPdfRepository;
 
 	@Autowired
-	private BibliaListaRepository bibliaListaRepository;
+	private LivroRepository livroRepository;
 
 	@Autowired
 	private BibliaListaService bibliaListaService;
@@ -56,7 +57,7 @@ class BauDoZeApplicationTests {
 
 	@Test
 	void biblePageRendersAllChaptersInDatabaseOrder() throws Exception {
-		BibliaLista biblia = bibliaListaRepository.findAll().get(0);
+		BibliaLista biblia = bibliaListaService.listarBiblias().get(0);
 		List<LivroNavegacao> livrosEsperados = bibliaListaService.listarLivrosNavegacao(biblia.getId());
 		List<CapituloNavegacao> capitulosEsperados = livrosEsperados.stream()
 				.flatMap(livro -> livro.capitulos().stream())
@@ -88,6 +89,42 @@ class BauDoZeApplicationTests {
 		Element accordionItem = botaoCapitulo.closest(".accordion-item");
 		assertEquals(livroEsperado.nome(),
 				accordionItem.selectFirst(".accordion-body .nome-livro").text());
+	}
+
+	@Test
+	void bibleListsKeepTheirExplicitOrder() {
+		List<BibliaLista> biblias = bibliaListaService.listarBiblias();
+		List<String> nomesBiblias = biblias.stream()
+				.map(biblia -> biblia.getNome())
+				.toList();
+		assertEquals(nomesBiblias.stream().sorted().toList(), nomesBiblias);
+		for (BibliaLista biblia : biblias) {
+			assertEquals((long) livroRepository.findByBiblia_IdOrderByIdAsc(biblia.getId()).size(),
+					biblia.getLivros().longValue());
+		}
+
+		List<LivroNavegacao> livros = bibliaListaService.listarLivrosNavegacao(biblias.get(0).getId());
+		List<Long> idsLivros = livros.stream()
+				.map(livro -> livro.id())
+				.toList();
+		assertEquals(idsLivros.stream().sorted().toList(), idsLivros);
+
+		CapituloNavegacao capitulo = livros.stream()
+				.flatMap(livro -> livro.capitulos().stream())
+				.findFirst()
+				.orElseThrow();
+		Long idCapitulo = capitulo.id();
+		List<VersiculoLista> versiculos = bibliaListaService.listarVersiculos(idCapitulo);
+		assertFalse(versiculos.isEmpty());
+		VersiculoLista primeiroVersiculo = versiculos.get(0);
+		assertEquals(capitulo.id(), primeiroVersiculo.getCapituloId());
+		assertEquals(capitulo.livroId(), primeiroVersiculo.getLivroId());
+		assertEquals(biblias.get(0).getId(), primeiroVersiculo.getBibliaId());
+
+		List<Long> idsVersiculos = versiculos.stream()
+				.map(versiculo -> versiculo.getId())
+				.toList();
+		assertEquals(idsVersiculos.stream().sorted().toList(), idsVersiculos);
 	}
 
 	@Test

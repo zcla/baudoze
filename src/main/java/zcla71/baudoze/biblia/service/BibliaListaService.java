@@ -10,23 +10,23 @@ import org.springframework.stereotype.Service;
 import lombok.RequiredArgsConstructor;
 import zcla71.baudoze.biblia.dto.BibliaLista;
 import zcla71.baudoze.biblia.dto.CapituloNavegacao;
-import zcla71.baudoze.biblia.dto.LivroLista;
 import zcla71.baudoze.biblia.dto.LivroNavegacao;
 import zcla71.baudoze.biblia.dto.VersiculoLista;
-import zcla71.baudoze.biblia.repository.BibliaListaRepository;
+import zcla71.baudoze.biblia.entity.Livro;
+import zcla71.baudoze.biblia.repository.BibliaRepository;
 import zcla71.baudoze.biblia.repository.CapituloRepository;
-import zcla71.baudoze.biblia.repository.LivroListaRepository;
-import zcla71.baudoze.biblia.repository.VersiculoListaRepository;
+import zcla71.baudoze.biblia.repository.LivroRepository;
+import zcla71.baudoze.biblia.repository.VersiculoRepository;
 
 @RequiredArgsConstructor
 @Service
 public class BibliaListaService {
 	// BibliaLista
 
-	final private BibliaListaRepository bibliaListaRepository;
+	final private BibliaRepository bibliaRepository;
 
 	public List<BibliaLista> listarBiblias() {
-		return this.bibliaListaRepository.findAll();
+		return this.bibliaRepository.findListaOrderByNome();
 	}
 
 	public BibliaLista buscarBiblia(Long idBiblia) {
@@ -36,17 +36,17 @@ public class BibliaListaService {
 				.orElse(null);
 	}
 
-	// LivroLista
+	// Livro
 
-	final private LivroListaRepository livroListaRepository;
+	final private LivroRepository livroRepository;
 	final private CapituloRepository capituloRepository;
 
-	public List<LivroLista> listarLivros(Long idBiblia) {
-		return this.livroListaRepository.findByBibliaId(idBiblia);
+	public List<Livro> listarLivros(Long idBiblia) {
+		return this.livroRepository.findByBiblia_IdOrderByIdAsc(idBiblia);
 	}
 
 	public List<LivroNavegacao> listarLivrosNavegacao(Long idBiblia) {
-		List<LivroLista> livros = listarLivros(idBiblia);
+		List<Livro> livros = listarLivros(idBiblia);
 		Map<Long, List<CapituloNavegacao>> capitulosPorLivro = new HashMap<>();
 		livros.forEach(livro -> capitulosPorLivro.put(livro.getId(), new ArrayList<>()));
 		this.capituloRepository.findNavegacaoByBibliaId(idBiblia)
@@ -62,9 +62,9 @@ public class BibliaListaService {
 
 	// VersiculoLista
 
-	final private VersiculoListaRepository versiculoListaRepository;
+	final private VersiculoRepository versiculoRepository;
 
 	public List<VersiculoLista> listarVersiculos(Long idCapitulo) {
-		return this.versiculoListaRepository.findByCapituloId(idCapitulo);
+		return this.versiculoRepository.findListaByCapituloId(idCapitulo);
 	}
 }

@@ -1,16 +1,11 @@
 package zcla71.baudoze.biblia.dto;
 
-import org.hibernate.annotations.Immutable;
-
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
+import lombok.AllArgsConstructor;
 import lombok.Data;
 
 @Data
-@Entity
-@Immutable
+@AllArgsConstructor
 public class VersiculoLista {
-	@Id
 	private Long id;
 	private Long bibliaId;
 	private Long livroId;

@@ -10,7 +10,9 @@ import java.util.List;
 import org.junit.jupiter.api.Test;
 
 import zcla71.baudoze.biblia.dto.nv.NvCapitulo;
+import zcla71.baudoze.biblia.dto.nv.NvCapituloSelecao;
 import zcla71.baudoze.biblia.dto.nv.NvLivro;
+import zcla71.baudoze.biblia.dto.nv.NvLivroSelecao;
 import zcla71.baudoze.biblia.entity.NovaVulgata;
 import zcla71.baudoze.biblia.entity.NovaVulgataPdf;
 import zcla71.baudoze.biblia.repository.BibliaRepository;
@@ -47,6 +49,21 @@ class BibliaServiceTest {
 
 		NvCapitulo capitulo = capitulo(livros, "Gen", "1");
 		assertEquals(42, capitulo.getPaginaPdf());
+	}
+
+	@Test
+	void groupsNovaVulgataChaptersForSelectionInCanonicalOrder() {
+		when(novaVulgataRepository.findCapitulosSelecao()).thenReturn(List.of(
+				new NvCapituloSelecao("Gen", "1", 1L),
+				new NvCapituloSelecao("Gen", "2", 51L),
+				new NvCapituloSelecao("Ex", "1", 1546L),
+				new NvCapituloSelecao("Abd", "", 24800L)));
+
+		assertEquals(List.of(
+				new NvLivroSelecao("Gen", List.of("1", "2")),
+				new NvLivroSelecao("Ex", List.of("1")),
+				new NvLivroSelecao("Abd", List.of(""))),
+				service.buscaNovaVulgataSelecao());
 	}
 
 	private static NovaVulgata novaVulgata(Long id, String livro, String capitulo, Long ordem) {

@@ -2,6 +2,7 @@ package zcla71.baudoze.biblia.service;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -12,7 +13,9 @@ import org.springframework.stereotype.Service;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import zcla71.baudoze.biblia.dto.nv.NvCapitulo;
+import zcla71.baudoze.biblia.dto.nv.NvCapituloSelecao;
 import zcla71.baudoze.biblia.dto.nv.NvLivro;
+import zcla71.baudoze.biblia.dto.nv.NvLivroSelecao;
 import zcla71.baudoze.biblia.dto.nv.NvVersiculo;
 import zcla71.baudoze.biblia.entity.Biblia;
 import zcla71.baudoze.biblia.entity.NovaVulgata;
@@ -75,6 +78,17 @@ public class BibliaService {
 		}
 
 		return result;
+	}
+
+	public List<NvLivroSelecao> buscaNovaVulgataSelecao() {
+		Map<String, List<String>> capitulosPorLivro = new LinkedHashMap<>();
+		for (NvCapituloSelecao capitulo : this.novaVulgataRepository.findCapitulosSelecao()) {
+			capitulosPorLivro.computeIfAbsent(capitulo.livro(), livro -> new ArrayList<>())
+					.add(capitulo.capitulo());
+		}
+		return capitulosPorLivro.entrySet().stream()
+				.map(entrada -> new NvLivroSelecao(entrada.getKey(), entrada.getValue()))
+				.toList();
 	}
 
 	private static String chaveCapitulo(String livro, String capitulo) {

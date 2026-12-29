@@ -92,6 +92,21 @@ class BauDoZeApplicationTests {
 	}
 
 	@Test
+	void biblePageOffersNovaVulgataBookAndChapterSelections() throws Exception {
+		BibliaLista biblia = bibliaListaService.listarBiblias().get(0);
+		MvcResult result = mockMvc.perform(get("/biblias/" + biblia.getId()))
+				.andExpect(status().isOk())
+				.andReturn();
+		Document document = Jsoup.parse(result.getResponse().getContentAsString());
+
+		assertFalse(document.select("#livroNovaVulgata option[data-capitulos]").isEmpty());
+		Element capituloUnico = document.selectFirst("#livroNovaVulgata option[value=Abd]");
+		assertNotNull(capituloUnico);
+		assertEquals("", capituloUnico.attr("data-capitulos"));
+		assertTrue(document.getElementById("capituloNovaVulgata").hasAttr("disabled"));
+	}
+
+	@Test
 	void bibleListsKeepTheirExplicitOrder() {
 		List<BibliaLista> biblias = bibliaListaService.listarBiblias();
 		List<String> nomesBiblias = biblias.stream()

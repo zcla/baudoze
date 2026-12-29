@@ -48,10 +48,100 @@
 						</div>
 					</div>
 					<div id="texto" class="col-6"></div>
-					<div class="col-5"></div>
+					<div class="col-5">
+						<div class="row g-2 align-items-center mb-2" style="height: 2.5rem;">
+							<div class="col">
+								<select id="livroNovaVulgata" class="form-select" aria-label="Livro da Nova Vulgata">
+									<option value="">Selecione um livro</option>
+									<option th:each="livro : ${data.livrosNovaVulgata}"
+											th:value="${livro.sigla}"
+											th:data-capitulos="${#strings.listJoin(livro.capitulos, ',')}"
+											th:text="${livro.sigla}"></option>
+								</select>
+							</div>
+							<div class="col">
+								<select id="capituloNovaVulgata" class="form-select" aria-label="Capítulo da Nova Vulgata" disabled>
+									<option value="">Selecione um livro</option>
+								</select>
+							</div>
+						</div>
+						<div id="textoNovaVulgata">
+							<p>Selecione um livro e capítulo da Nova Vulgata.</p>
+						</div>
+					</div>
 				</div>
 				<script>
 					$(function() {
+						const livroNovaVulgata = document.getElementById('livroNovaVulgata');
+						const capituloNovaVulgata = document.getElementById('capituloNovaVulgata');
+						const textoNovaVulgata = $('#textoNovaVulgata');
+						let sequenciaCarregamentoNovaVulgata = 0;
+
+						async function carregarCapituloNovaVulgata() {
+							const sequencia = ++sequenciaCarregamentoNovaVulgata;
+							const livro = livroNovaVulgata.value;
+							const capitulo = capituloNovaVulgata.value;
+							const params = new URLSearchParams({ livro, capitulo });
+							textoNovaVulgata.empty().append($('<p>').text('Carregando...'));
+							try {
+								const response = await fetch(`/biblias/nv/texto?${params}`);
+								if (!response.ok) {
+									throw new Error(`HTTP ${response.status}`);
+								}
+								const versiculos = await response.json();
+								if (sequencia !== sequenciaCarregamentoNovaVulgata) {
+									return;
+								}
+								textoNovaVulgata.empty();
+								if (versiculos.length === 0) {
+									textoNovaVulgata.append($('<p>').text('Não há versículos cadastrados.'));
+									return;
+								}
+								versiculos.forEach(versiculo => {
+									$('<p>').addClass('mb-2')
+										.append($('<strong>').text(`${versiculo.numero} `))
+										.append(document.createTextNode(versiculo.texto))
+										.appendTo(textoNovaVulgata);
+								});
+							} catch (error) {
+								if (sequencia !== sequenciaCarregamentoNovaVulgata) {
+									return;
+								}
+								console.error('Erro ao carregar capítulo da Nova Vulgata.', error);
+								textoNovaVulgata.empty().append(
+									$('<p>').addClass('text-danger').text('Não foi possível carregar este capítulo.')
+								);
+							}
+						}
+
+						livroNovaVulgata.addEventListener('change', function() {
+							const opcaoLivro = livroNovaVulgata.selectedOptions[0];
+							if (!livroNovaVulgata.value) {
+								sequenciaCarregamentoNovaVulgata++;
+								capituloNovaVulgata.replaceChildren(new Option('Selecione um livro', ''));
+								capituloNovaVulgata.disabled = true;
+								textoNovaVulgata.empty().append(
+									$('<p>').text('Selecione um livro e capítulo da Nova Vulgata.')
+								);
+								return;
+							}
+
+							const capitulos = (opcaoLivro.getAttribute('data-capitulos') ?? '').split(',');
+							capituloNovaVulgata.replaceChildren();
+							capitulos.forEach(numero => {
+								capituloNovaVulgata.add(new Option(numero, numero));
+							});
+							capituloNovaVulgata.disabled = capitulos.length === 1;
+							capituloNovaVulgata.selectedIndex = 0;
+							carregarCapituloNovaVulgata();
+						});
+
+						capituloNovaVulgata.addEventListener('change', function() {
+							if (livroNovaVulgata.value && capituloNovaVulgata.selectedIndex >= 0) {
+								carregarCapituloNovaVulgata();
+							}
+						});
+
 						async function carregarCapitulo(botao) {
 							manterCapituloVisivel(botao);
 							window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -70,7 +160,10 @@
 								const botaoProximo = obterBotaoVizinho(botoes, indice, 1);
 								const cabecalho = $('<div>')
 									.addClass('d-grid align-items-center mb-2')
-									.css('grid-template-columns', '1fr auto 1fr');
+									.css({
+										'grid-template-columns': '1fr auto 1fr',
+										height: '2.5rem'
+									});
 								const anterior = $('<div>').addClass('text-start');
 								const proximo = $('<div>').addClass('text-end');
 

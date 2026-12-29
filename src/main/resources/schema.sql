@@ -67,12 +67,12 @@ CREATE TABLE IF NOT EXISTS versiculo (
 	FOREIGN KEY (capitulo_id) REFERENCES capitulo(id)
 );
 
--- TODO Mapeamento outras Bíblias -> Nova Vulgata
--- CREATE TABLE IF NOT EXISTS versiculo_nova_vulgata (
--- 	id INTEGER PRIMARY KEY,
--- 	versiculo_id INTEGER,
--- 	nova_vulgata_id INTEGER,
--- 	FOREIGN KEY (versiculo_id) REFERENCES versiculo(id),
--- 	FOREIGN KEY (nova_vulgata_id) REFERENCES nova_vulgata(id),
--- 	UNIQUE (versiculo_id, nova_vulgata_id)
--- );
+-- Mapeamento outras Bíblias -> Nova Vulgata
+CREATE TABLE IF NOT EXISTS versiculo_nova_vulgata (
+	id INTEGER PRIMARY KEY,
+	versiculo_id INTEGER,
+	nova_vulgata_id INTEGER,
+	FOREIGN KEY (versiculo_id) REFERENCES versiculo(id),
+	FOREIGN KEY (nova_vulgata_id) REFERENCES nova_vulgata(id),
+	UNIQUE (versiculo_id, nova_vulgata_id)
+);

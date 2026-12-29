@@ -63,7 +63,8 @@ public class BibliaController extends BauBaseController {
 		ModelAndView result = getModelAndView("/biblias/biblia");
 		result.addObject("data", Map.of(
 			"biblia", bibliaListaService.buscarBiblia(idBiblia),
-			"livros", bibliaListaService.listarLivrosNavegacao(idBiblia)
+			"livros", bibliaListaService.listarLivrosNavegacao(idBiblia),
+			"livrosNovaVulgata", bibliaService.buscaNovaVulgataSelecao()
 		));
 		return result;
 	}

@@ -14,6 +14,18 @@ CREATE TABLE IF NOT EXISTS auth_user (
 	UNIQUE (provider, subject)
 );
 
+CREATE TABLE IF NOT EXISTS auth_role (
+	role TEXT PRIMARY KEY
+);
+
+CREATE TABLE IF NOT EXISTS auth_user_role (
+	auth_user_id INTEGER NOT NULL,
+	role TEXT NOT NULL,
+	PRIMARY KEY (auth_user_id, role),
+	FOREIGN KEY (auth_user_id) REFERENCES auth_user(id),
+	FOREIGN KEY (role) REFERENCES auth_role(role)
+);
+
 --------- biblia ---------
 
 -- Nova Vulgata

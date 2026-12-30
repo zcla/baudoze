@@ -1,0 +1,1 @@
+INSERT OR IGNORE INTO auth_role (role) VALUES ('ADMIN');

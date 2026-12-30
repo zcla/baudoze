@@ -47,8 +47,9 @@
 							</div>
 						</div>
 					</div>
-					<div id="texto" class="col-6"></div>
-					<div class="col-5">
+					<div id="outraBiblia" class="col-5"></div>
+					<div id="mapeamento" class="col-1"></div>
+					<div id="novaVulgata" class="col-5">
 						<div class="row g-2 align-items-center mb-2" style="height: 2.5rem;">
 							<div class="col">
 								<select id="livroNovaVulgata" class="form-select" aria-label="Livro da Nova Vulgata">
@@ -146,7 +147,7 @@
 							manterCapituloVisivel(botao);
 							window.scrollTo({ top: 0, behavior: 'smooth' });
 
-							const texto = $('#texto');
+							const texto = $('#outraBiblia');
 							try {
 								const response = await fetch(`/biblias/capitulo/${encodeURIComponent(botao.dataset.capituloId)}`);
 								if (!response.ok) {

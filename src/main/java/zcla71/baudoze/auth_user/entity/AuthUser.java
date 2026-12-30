@@ -9,19 +9,26 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Instant;
 import java.util.Collection;
+import java.util.LinkedHashSet;
 import java.util.Map;
+import java.util.Set;
 
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.oauth2.core.oidc.OidcIdToken;
 import org.springframework.security.oauth2.core.oidc.OidcUserInfo;
 import org.springframework.security.oauth2.core.oidc.user.OidcUser;
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
 import jakarta.persistence.Transient;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -71,7 +78,14 @@ public class AuthUser implements OidcUser {
 	@Override
 	@Transient
 	public Collection<? extends GrantedAuthority> getAuthorities() {
-		return delegate.getAuthorities();
+		Set<GrantedAuthority> result = new LinkedHashSet<>();
+		if (delegate != null) {
+			result.addAll(delegate.getAuthorities());
+		}
+		for (AuthRole role : this.roles) {
+			result.add(new SimpleGrantedAuthority(role.getAuthority()));
+		}
+		return result;
 	}
 
 	@Override
@@ -103,6 +117,13 @@ public class AuthUser implements OidcUser {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
+
+	@ManyToMany(fetch = FetchType.LAZY)
+	@JoinTable(
+			name = "auth_user_role",
+			joinColumns = @JoinColumn(name = "auth_user_id"),
+			inverseJoinColumns = @JoinColumn(name = "role"))
+	private Set<AuthRole> roles = new LinkedHashSet<>();
 
 	private String provider; // Provedor: google, keycloak, github, ...
 

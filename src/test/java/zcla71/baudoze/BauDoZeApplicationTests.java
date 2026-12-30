@@ -10,8 +10,15 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.Mockito.doReturn;
+import static org.mockito.Mockito.mock;
 
+import java.time.Instant;
 import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Set;
+import java.util.UUID;
 
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
@@ -20,10 +27,22 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.oauth2.core.oidc.user.OidcUser;
+import org.springframework.test.util.ReflectionTestUtils;
 import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping;
 
+import jakarta.persistence.EntityManager;
+import zcla71.baudoze.auth_user.entity.AuthRole;
+import zcla71.baudoze.auth_user.entity.AuthUser;
+import zcla71.baudoze.auth_user.repository.AuthRoleRepository;
+import zcla71.baudoze.auth_user.repository.AuthUserRepository;
+import zcla71.baudoze.auth_user.service.AuthUserService;
+import zcla71.baudoze.biblia.controller.BibliaController;
 import zcla71.baudoze.biblia.dto.BibliaLista;
 import zcla71.baudoze.biblia.dto.CapituloNavegacao;
 import zcla71.baudoze.biblia.dto.LivroNavegacao;
@@ -47,6 +66,21 @@ class BauDoZeApplicationTests {
 
 	@Autowired
 	private BibliaListaService bibliaListaService;
+
+	@Autowired
+	private BibliaController bibliaController;
+
+	@Autowired
+	private AuthUserRepository authUserRepository;
+
+	@Autowired
+	private AuthRoleRepository authRoleRepository;
+
+	@Autowired
+	private AuthUserService authUserService;
+
+	@Autowired
+	private EntityManager entityManager;
 
 	@Autowired
 	private RequestMappingHandlerMapping requestMappingHandlerMapping;
@@ -107,6 +141,102 @@ class BauDoZeApplicationTests {
 	}
 
 	@Test
+	void biblePageEnablesMappingEditorOnlyForAdminRole() {
+		long idBiblia = bibliaListaService.listarBiblias().get(0).getId().longValue();
+		AuthUser admin = new AuthUser();
+		admin.setId(42L);
+		admin.setRoles(Set.of(new AuthRole(AuthRole.ADMIN)));
+		AuthUser regularUser = new AuthUser();
+		regularUser.setId(1L);
+		regularUser.setRoles(Set.of());
+
+		assertEquals(Boolean.TRUE, biblePageData(idBiblia, admin).get("podeEditarMapeamento"));
+		assertEquals(Boolean.FALSE, biblePageData(idBiblia, regularUser).get("podeEditarMapeamento"));
+		assertEquals(Boolean.FALSE, biblePageData(idBiblia, null).get("podeEditarMapeamento"));
+	}
+
+	@Test
+	void authUserAuthoritiesPreserveOidcAuthoritiesAndAddApplicationRoles() {
+		AuthUser authUser = new AuthUser();
+		authUser.setRoles(Set.of(new AuthRole(AuthRole.ADMIN)));
+		OidcUser oidcUser = mock(OidcUser.class);
+		doReturn(List.of(new SimpleGrantedAuthority("SCOPE_profile")))
+				.when(oidcUser).getAuthorities();
+		ReflectionTestUtils.setField(authUser, "delegate", oidcUser);
+
+		Set<String> authorities = new java.util.HashSet<>();
+		for (GrantedAuthority authority : authUser.getAuthorities()) {
+			authorities.add(authority.getAuthority());
+		}
+
+		assertEquals(Set.of("SCOPE_profile", "ROLE_ADMIN"), authorities);
+	}
+
+	@Test
+	@Transactional
+	void authUserRolesArePersistedAndLoadedWithTheUser() {
+		AuthRole adminRole = authRoleRepository.findById(AuthRole.ADMIN).orElseThrow();
+		AuthUser authUser = new AuthUser();
+		authUser.setProvider("test");
+		authUser.setSubject(UUID.randomUUID().toString());
+		authUser.setCriadoEm(Instant.now());
+		authUser.setRoles(Set.of(adminRole));
+		authUserRepository.saveAndFlush(authUser);
+		entityManager.clear();
+
+		AuthUser loadedUser = authUserRepository
+				.findByProviderAndSubject(authUser.getProvider(), authUser.getSubject())
+				.orElseThrow();
+
+		assertTrue(loadedUser.getRoles().stream().anyMatch(role -> AuthRole.ADMIN.equals(role.getRole())));
+		assertTrue(loadedUser.getAuthorities().stream()
+				.anyMatch(authority -> "ROLE_ADMIN".equals(authority.getAuthority())));
+	}
+
+	@Test
+	@Transactional
+	void firstLoginPromotesOldestUserOnlyWhenNoAdminExists() {
+		assertTrue(authRoleRepository.existsById(AuthRole.ADMIN));
+		entityManager.createNativeQuery("DELETE FROM auth_user_role").executeUpdate();
+		entityManager.flush();
+		entityManager.clear();
+		authUserRepository.deleteAllInBatch();
+		entityManager.flush();
+		entityManager.clear();
+
+		AuthUser oldestUser = new AuthUser();
+		oldestUser.setProvider("bootstrap-test");
+		oldestUser.setSubject(UUID.randomUUID().toString());
+		oldestUser.setCriadoEm(Instant.now());
+		oldestUser = authUserRepository.saveAndFlush(oldestUser);
+
+		AuthUser loggingInUser = new AuthUser();
+		loggingInUser.setProvider("bootstrap-test");
+		loggingInUser.setSubject(UUID.randomUUID().toString());
+		loggingInUser.setCriadoEm(Instant.now());
+		loggingInUser = authUserRepository.saveAndFlush(loggingInUser);
+
+		OidcUser oidcUser = mock(OidcUser.class);
+		doReturn(loggingInUser.getSubject()).when(oidcUser).getSubject();
+		doReturn("http://127.0.0.1:1/profile").when(oidcUser).getPicture();
+
+		AuthUser loggedIn = authUserService.buscarPorProviderEOidcUser("bootstrap-test", oidcUser);
+		authUserService.buscarPorProviderEOidcUser("bootstrap-test", oidcUser);
+		entityManager.flush();
+		entityManager.clear();
+
+		AuthUser promotedUser = authUserRepository
+				.findById(Objects.requireNonNull(oldestUser.getId()))
+				.orElseThrow();
+		AuthUser unchangedUser = authUserRepository
+				.findById(Objects.requireNonNull(loggingInUser.getId()))
+				.orElseThrow();
+		assertTrue(promotedUser.getRoles().stream().anyMatch(role -> AuthRole.ADMIN.equals(role.getRole())));
+		assertTrue(unchangedUser.getRoles().isEmpty());
+		assertEquals(loggingInUser.getId(), loggedIn.getId());
+	}
+
+	@Test
 	void bibleListsKeepTheirExplicitOrder() {
 		List<BibliaLista> biblias = bibliaListaService.listarBiblias();
 		List<String> nomesBiblias = biblias.stream()
@@ -140,6 +270,15 @@ class BauDoZeApplicationTests {
 				.map(versiculo -> versiculo.getId())
 				.toList();
 		assertEquals(idsVersiculos.stream().sorted().toList(), idsVersiculos);
+	}
+
+	private Map<?, ?> biblePageData(long idBiblia, AuthUser authUser) {
+		Object data = bibliaController
+				.bibliaId(Objects.requireNonNull(Long.valueOf(idBiblia)), authUser)
+				.getModel()
+				.get("data");
+		assertTrue(data instanceof Map<?, ?>);
+		return (Map<?, ?>) data;
 	}
 
 	@Test

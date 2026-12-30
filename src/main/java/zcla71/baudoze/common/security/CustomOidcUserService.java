@@ -5,7 +5,6 @@ import org.springframework.security.oauth2.client.oidc.userinfo.OidcUserService;
 import org.springframework.security.oauth2.core.oidc.user.OidcUser;
 import org.springframework.stereotype.Component;
 
-import zcla71.baudoze.auth_user.entity.AuthUser;
 import zcla71.baudoze.auth_user.service.AuthUserService;
 
 @Component
@@ -18,13 +17,9 @@ public class CustomOidcUserService extends OidcUserService {
 
 	@Override
 	public OidcUser loadUser(OidcUserRequest userRequest) {
-		AuthUser authUser = authUserService.buscarPorProviderEOidcUser(
+		return authUserService.buscarPorProviderEOidcUser(
 				userRequest.getClientRegistration().getRegistrationId(),
 				super.loadUser(userRequest)
 		);
-
-		authUserService.registrarLogin(authUser);
-
-		return authUser;
 	}
 }

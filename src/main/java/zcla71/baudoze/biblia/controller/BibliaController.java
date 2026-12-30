@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Map;
 
 import org.springframework.lang.NonNull;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -13,6 +14,8 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.servlet.ModelAndView;
 
 import lombok.RequiredArgsConstructor;
+import zcla71.baudoze.auth_user.entity.AuthRole;
+import zcla71.baudoze.auth_user.entity.AuthUser;
 import zcla71.baudoze.biblia.dto.VersiculoLista;
 import zcla71.baudoze.biblia.dto.nv.NvVersiculo;
 import zcla71.baudoze.biblia.service.BibliaListaService;
@@ -59,14 +62,23 @@ public class BibliaController extends BauBaseController {
 	// Outras Bíblias
 
 	@GetMapping("/{idBiblia}")
-	public ModelAndView bibliaId(@PathVariable @NonNull Long idBiblia) {
+	public ModelAndView bibliaId(
+			@PathVariable @NonNull Long idBiblia,
+			@AuthenticationPrincipal AuthUser authUser) {
 		ModelAndView result = getModelAndView("/biblias/biblia");
 		result.addObject("data", Map.of(
 			"biblia", bibliaListaService.buscarBiblia(idBiblia),
 			"livros", bibliaListaService.listarLivrosNavegacao(idBiblia),
-			"livrosNovaVulgata", bibliaService.buscaNovaVulgataSelecao()
+			"livrosNovaVulgata", bibliaService.buscaNovaVulgataSelecao(),
+			"podeEditarMapeamento", podeEditarMapeamento(authUser)
 		));
 		return result;
+	}
+
+	private static boolean podeEditarMapeamento(AuthUser authUser) {
+		return authUser != null && authUser.getAuthorities().stream()
+				.map(authority -> authority.getAuthority())
+				.anyMatch(("ROLE_" + AuthRole.ADMIN)::equals);
 	}
 
 	@ResponseBody

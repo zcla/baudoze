@@ -11,9 +11,15 @@ classDiagram
         +String imagemContentType
         +Instant criadoEm
         +Instant ultimoLoginEm
+        +Set~AuthRole~ roles
         +OidcUser delegate
         +setDelegate(String, OidcUser)
         +registrarLogin()
+    }
+
+    class AuthRole {
+        +String role
+        +getAuthority()
     }
 
     class OidcUser {
@@ -22,4 +28,5 @@ classDiagram
 
     AuthUser ..|> OidcUser
     AuthUser --> "0..1" OidcUser : delegate
+    AuthUser "*" -- "*" AuthRole : roles
 ```

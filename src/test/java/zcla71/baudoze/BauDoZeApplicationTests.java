@@ -138,6 +138,13 @@ class BauDoZeApplicationTests {
 		assertNotNull(capituloUnico);
 		assertEquals("", capituloUnico.attr("data-capitulos"));
 		assertTrue(document.getElementById("capituloNovaVulgata").hasAttr("disabled"));
+		Element sincronizacao = document.getElementById("sincronizarCapitulos");
+		assertNotNull(sincronizacao);
+		assertTrue(sincronizacao.hasAttr("checked"));
+		assertTrue(sincronizacao.hasAttr("disabled"));
+		assertNotNull(document.selectFirst("#mapeamento #sincronizarCapitulos"));
+		assertNull(document.selectFirst("#novaVulgata #sincronizarCapitulos"));
+		assertNull(document.getElementById("statusSincronizacaoCapitulos"));
 	}
 
 	@Test

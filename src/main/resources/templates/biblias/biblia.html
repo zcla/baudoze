@@ -48,7 +48,12 @@
 						</div>
 					</div>
 					<div id="outraBiblia" class="col-5"></div>
-					<div id="mapeamento" class="col-1"></div>
+					<div id="mapeamento" class="col-1">
+						<div class="form-check mb-2">
+							<input id="sincronizarCapitulos" class="form-check-input" type="checkbox" checked disabled>
+							<label class="form-check-label" for="sincronizarCapitulos">Sincronizar capítulos</label>
+						</div>
+					</div>
 					<div id="novaVulgata" class="col-5">
 						<div class="row g-2 align-items-center mb-2" style="height: 2.5rem;">
 							<div class="col">
@@ -75,8 +80,12 @@
 					$(function() {
 						const livroNovaVulgata = document.getElementById('livroNovaVulgata');
 						const capituloNovaVulgata = document.getElementById('capituloNovaVulgata');
+						const sincronizarCapitulos = document.getElementById('sincronizarCapitulos');
 						const textoNovaVulgata = $('#textoNovaVulgata');
 						let sequenciaCarregamentoNovaVulgata = 0;
+						let sequenciaCarregamentoOutraBiblia = 0;
+						let botaoCapituloOutraBibliaSelecionado = null;
+						let ultimaOrigemSelecao = null;
 
 						async function carregarCapituloNovaVulgata() {
 							const sequencia = ++sequenciaCarregamentoNovaVulgata;
@@ -124,6 +133,7 @@
 								textoNovaVulgata.empty().append(
 									$('<p>').text('Selecione um livro e capítulo da Nova Vulgata.')
 								);
+								atualizarDisponibilidadeSincronizacao();
 								return;
 							}
 
@@ -133,17 +143,33 @@
 								capituloNovaVulgata.add(new Option(numero, numero));
 							});
 							capituloNovaVulgata.disabled = capitulos.length === 1;
-							capituloNovaVulgata.selectedIndex = 0;
+							ultimaOrigemSelecao = 'novaVulgata';
+							const indiceCapituloOutraBiblia = capitulosPodemSerSincronizados()
+									? obterIndiceCapituloOutraBiblia()
+									: null;
+							capituloNovaVulgata.selectedIndex = indiceCapituloOutraBiblia ?? 0;
+							atualizarDisponibilidadeSincronizacao();
 							carregarCapituloNovaVulgata();
 						});
 
 						capituloNovaVulgata.addEventListener('change', function() {
 							if (livroNovaVulgata.value && capituloNovaVulgata.selectedIndex >= 0) {
+								ultimaOrigemSelecao = 'novaVulgata';
 								carregarCapituloNovaVulgata();
+								if (sincronizacaoDisponivel()) {
+									sincronizarOutraBibliaComNovaVulgata();
+								}
+							}
+						});
+
+						sincronizarCapitulos.addEventListener('change', function() {
+							if (sincronizacaoDisponivel()) {
+								sincronizarCapituloSelecionado();
 							}
 						});
 
 						async function carregarCapitulo(botao) {
+							const sequencia = ++sequenciaCarregamentoOutraBiblia;
 							manterCapituloVisivel(botao);
 							window.scrollTo({ top: 0, behavior: 'smooth' });
 
@@ -154,6 +180,9 @@
 									throw new Error(`HTTP ${response.status}`);
 								}
 								const versiculos = await response.json();
+								if (sequencia !== sequenciaCarregamentoOutraBiblia) {
+									return;
+								}
 								const referencia = `${botao.dataset.livro} ${botao.dataset.capitulo}`;
 								const botoes = Array.from(document.querySelectorAll('.accordion-body button[data-capitulo-id]'));
 								const indice = botoes.indexOf(botao);
@@ -191,11 +220,97 @@
 										.appendTo(texto);
 								});
 							} catch (error) {
+								if (sequencia !== sequenciaCarregamentoOutraBiblia) {
+										return;
+								}
 								console.error('Erro ao carregar capítulo da Bíblia.', error);
 								texto.empty().append(
 									$('<p>').addClass('text-danger').text('Não foi possível carregar este capítulo.')
 								);
 							}
+						}
+
+						function selecionarCapituloOutraBiblia(botao) {
+							botaoCapituloOutraBibliaSelecionado = botao;
+							ultimaOrigemSelecao = 'outraBiblia';
+							atualizarDisponibilidadeSincronizacao();
+							carregarCapitulo(botao);
+							if (sincronizacaoDisponivel()) {
+								sincronizarNovaVulgataComOutraBiblia();
+							}
+						}
+
+						function obterBotoesDoLivroSelecionado() {
+							const itemLivro = botaoCapituloOutraBibliaSelecionado?.closest('.accordion-item');
+							return itemLivro
+								? Array.from(itemLivro.querySelectorAll('.accordion-body button[data-capitulo-id]'))
+								: [];
+						}
+
+						function obterCapitulosNovaVulgataSelecionados() {
+							const opcaoLivro = livroNovaVulgata.selectedOptions[0];
+							if (!livroNovaVulgata.value || !opcaoLivro) {
+								return [];
+							}
+							return (opcaoLivro.getAttribute('data-capitulos') ?? '').split(',');
+						}
+
+						function obterIndiceCapituloOutraBiblia() {
+							if (!botaoCapituloOutraBibliaSelecionado) {
+								return null;
+							}
+							const indice = obterBotoesDoLivroSelecionado().indexOf(botaoCapituloOutraBibliaSelecionado);
+							return indice >= 0 ? indice : null;
+						}
+
+						function capitulosPodemSerSincronizados() {
+							const quantidadeCapitulosOutraBiblia = obterBotoesDoLivroSelecionado().length;
+							return quantidadeCapitulosOutraBiblia > 0
+									&& quantidadeCapitulosOutraBiblia === obterCapitulosNovaVulgataSelecionados().length;
+						}
+
+						function sincronizacaoDisponivel() {
+							return sincronizarCapitulos.checked
+									&& !sincronizarCapitulos.disabled
+									&& capitulosPodemSerSincronizados();
+						}
+
+						function atualizarDisponibilidadeSincronizacao() {
+							const quantidadeCapitulosOutraBiblia = obterBotoesDoLivroSelecionado().length;
+							const quantidadeCapitulosNovaVulgata = obterCapitulosNovaVulgataSelecionados().length;
+							const disponivel = quantidadeCapitulosOutraBiblia > 0
+									&& quantidadeCapitulosOutraBiblia === quantidadeCapitulosNovaVulgata;
+							sincronizarCapitulos.disabled = !disponivel;
+						}
+
+						function sincronizarCapituloSelecionado() {
+							if (ultimaOrigemSelecao === 'outraBiblia' && botaoCapituloOutraBibliaSelecionado) {
+								sincronizarNovaVulgataComOutraBiblia();
+							} else if (ultimaOrigemSelecao === 'novaVulgata') {
+								sincronizarOutraBibliaComNovaVulgata();
+							}
+						}
+
+						function sincronizarNovaVulgataComOutraBiblia() {
+							const indice = obterIndiceCapituloOutraBiblia();
+							if (indice === null || indice >= capituloNovaVulgata.options.length) {
+								return;
+							}
+							ultimaOrigemSelecao = 'outraBiblia';
+							capituloNovaVulgata.selectedIndex = indice;
+							carregarCapituloNovaVulgata();
+						}
+
+						function sincronizarOutraBibliaComNovaVulgata() {
+							const botoes = obterBotoesDoLivroSelecionado();
+							const indice = capituloNovaVulgata.selectedIndex;
+							if (indice < 0 || indice >= botoes.length) {
+								return;
+							}
+							ultimaOrigemSelecao = 'novaVulgata';
+							botaoCapituloOutraBibliaSelecionado = botoes[indice];
+							atualizarDisponibilidadeSincronizacao();
+							carregarCapitulo(botaoCapituloOutraBibliaSelecionado);
 						}
 
 						function obterBotaoVizinho(botoes, indice, direcao) {
@@ -224,7 +339,7 @@
 									if (collapse) {
 										bootstrap.Collapse.getOrCreateInstance(collapse).show();
 									}
-									carregarCapitulo(botaoOriginal);
+									selecionarCapituloOutraBiblia(botaoOriginal);
 								});
 							botao.empty();
 							if (seta === 'anterior') {
@@ -246,7 +361,7 @@
 						}
 
 						$('.accordion-body button[data-capitulo-id]').on('click', function() {
-							carregarCapitulo(this);
+							selecionarCapituloOutraBiblia(this);
 						});
 
 						function manterCapituloVisivel(botao) {
